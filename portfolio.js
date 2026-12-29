@@ -196,7 +196,7 @@ const gameRevisions=[
 const storyPanels=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
 '<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('hook')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('family')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('twist')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('iterate')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
-'<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작·게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,000<span>+</span></b><small>2개월 만에 5천 명 돌파</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
+'<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작·게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,105</b><small>2개월 만에 5천 명 돌파 · 12.29 기준</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
 
 function visualPlans(i,d){
  const n=appNotes[[2,3,0,1][i]], contribution=['정보 구조 · 시안 제안 · 구현·납품','정보 구조 · 반응형 구현 · 기관 제안','큐브 · 체험 · 다국어 설계','조회 연동 · 최신성 검증'][i]
@@ -646,23 +646,25 @@ gallery('#details',detailNames.map(n=>n.split(' · ')[0]),(stage,i)=>{
 })
 let totals={
   "youtube": {
-    "views": 3205831,
-    "followers": 5000,
-    "followersDate": "2026-12-28",
-    "date": "2026-12-21"
+    "views": 4091354,
+    "followers": 5105,
+    "likes": 30808,
+    "date": "2026-12-29",
+    "followersDate": "2026-12-29",
+    "videos": 82
   },
   "instagram": {
-    "views": 1150000,
-    "followers": 1027,
-    "date": "2026-12-21",
-    "viewsDate": "2026-12-19"
+    "views": 1370000,
+    "followers": 1123,
+    "likes": 3500,
+    "date": "2026-12-29",
+    "viewsDate": "2026-12-29"
   },
   "tiktok": {
-    "views": 296171,
-    "followers": 615,
-    "likes": 5782,
-    "date": "2026-12-21",
-    "videos": 69
+    "views": 421600,
+    "followers": 678,
+    "likes": 7700,
+    "date": "2026-12-29"
   }
 }
 const number=n=>n.toLocaleString('ko-KR'),views=n=>Number((n/10000).toFixed(1)).toLocaleString('ko-KR')+'만'
@@ -674,9 +676,9 @@ function renderStats(){
    const row=[y,i,t][k]
    el.style.setProperty('--ratio',(100*row.views/Math.max(y.views,i.views,t.views))+'%');el.querySelector('strong').textContent=(k?'약 '+views(row.views):number(row.views))+'회'
    el.querySelector('b').textContent=(k?'팔로워 ':row.followers===5000?'2개월 만에 구독자 ':'구독자 ')+number(row.followers)+'명'+(!k&&row.followers===5000?' 달성':'')
-   el.querySelector(':scope > span').textContent=Number.isFinite(row.likes)?'좋아요 '+number(row.likes)+'개':''
+   el.querySelector(':scope > span').textContent=Number.isFinite(row.likes)?'좋아요 '+(k===0?'약 ':'')+number(row.likes)+'개':''
  })
- $('.metrics .note').textContent='누적 조회수는 '+y.date+' 공개 프로필 기준 · 유튜브 구독자 5,000명 및 단일 영상 최고 62만 회는 2026.12.28 운영 기록 기준 · 인스타그램 조회수는 '+i.viewsDate+' 운영 기록, 틱톡은 공개 영상 '+t.videos+'편의 조회수 표시값 합계입니다.'
+ $('.metrics .note').textContent="2026.12.29 운영 기록 기준 · 세 채널 합계 조회수 약 5,882,954회, 좋아요 약 42,008개, 구독자·팔로워 6,906명(중복 포함). 유튜브 좋아요는 영상 82개 표시값 합산으로 근사치이며, 단일 영상 최고 62만 회는 12.28 기록 기준입니다."
 }
 async function refreshStats(){
  try{
