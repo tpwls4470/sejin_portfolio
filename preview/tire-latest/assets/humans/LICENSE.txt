@@ -1,0 +1,6 @@
+MakeHuman base mesh, body shape targets, default rig and skin weights: CC0 1.0 Universal.
+Source: https://github.com/makehumancommunity/makehuman (commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482)
+Skin, eye and hair maps / meshes: MakeHuman system assets, CC0.
+Source: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Character morphing, mesh optimization, animation retargeting, corner uniform design and gloves adapted for Tire Fight.

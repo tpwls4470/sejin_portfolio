@@ -85,7 +85,7 @@ const studies=[
 "물체 충돌과 내구도를 바탕으로 파편과 재질별 효과음을 연결하고 공간별 발소리를 다르게 구현했습니다.",
 "실제 물체의 움직임과 게임 예시를 조사해 AI 프롬프트를 반복 수정했습니다. 잡기·투척·충돌의 물리 상호작용과 다양한 도구를 점진적으로 개선했습니다.",
 "가상 공간의 손맛은 물체 간 상호작용과 소리의 타이밍에서 만들어진다는 점을 확인했습니다."],
-['타이어 파이트','1 대 1 대전 · 웹 게임',"한 타이어에 한 발을 넣고 펀치와 회피로 겨루는 1대1 복싱 게임입니다.","1인 프로젝트 · 대전 규칙 · AI 기반 3D 선수 구현 · 조작 설계","3일","웹 게임 공개",'preview/fight.html','게임 시작',
+['타이어 파이트','1 대 1 대전 · 웹 게임',"한 타이어에 한 발을 넣고 펀치와 회피로 겨루는 1대1 복싱 게임입니다.","1인 프로젝트 · 대전 규칙 · AI 기반 3D 선수 구현 · 조작 설계","3일","웹 게임 공개",'preview/tire-latest/index.html','게임 시작',
 "블랙컴뱃의 타이어 난타전을 보고 액션 강사 경험을 살려 가상 경기로 기획했습니다. 인간형 3D 모델의 관절 움직임, 타격 접촉과 회피 판정이 어려웠습니다.",
 "한 발을 타이어에 넣고 빠지면 실격되는 규칙으로 가까운 거리에서 공방을 이어갑니다. 관중과 경기장 연출로 몰입감을 높였습니다.",
 "선수 등장 → 발 고정 → 근접 공방 → 타격·회피 → 승패",
@@ -251,7 +251,7 @@ function resetGames(){all('.backPlay').forEach(syncPlay)}
 document.addEventListener('visibilitychange',resetGames)
 function gameCase(box,i,d,order,action){
  box.classList.add('gameChapter')
- const n=i-4, clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/t.webm'],posters=['art/deep.jpg','preview/s.jpg','preview/t.jpg']
+ const n=i-4, clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/tire-play-71067f3.webm'],posters=['art/deep.jpg','preview/s.jpg','preview/tire-play-71067f3.jpg']
  const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
  box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+action+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button><button class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button></div>'+gameNote(i,d,action)+'</div></div></div>'
  box.querySelectorAll('.backPlay').forEach(back=>playing.observe(back))
@@ -291,7 +291,7 @@ const liveObserver=new IntersectionObserver(entries=>entries.forEach(({target,is
 }),{rootMargin:'220px 0px'})
 function showLive(i){
  const el=$('#screen'+i),d=studies[i],mobile=i===3
- el.innerHTML='<a target="_blank" rel="noopener" href="'+d[6]+'" aria-label="'+d[0]+' 새 창에서 열기"><div class="device '+(mobile?'phone':'')+'" data-title="'+d[0]+'" data-url="'+(mobile?'preview/subcheck.html':i===6?'preview/tire.html':d[6])+'" '+(mobile?'data-mobile="yes"':'')+'></div></a>'
+ el.innerHTML='<a target="_blank" rel="noopener" href="'+d[6]+'" aria-label="'+d[0]+' 새 창에서 열기"><div class="device '+(mobile?'phone':'')+'" data-title="'+d[0]+'" data-url="'+(mobile?'preview/subcheck.html':i===6?'preview/tire-latest/index.html':d[6])+'" '+(mobile?'data-mobile="yes"':'')+'></div></a>'
  const container=el.querySelector('.device')
  observer.observe(container);liveObserver.observe(container)
 }
@@ -346,7 +346,7 @@ const programs=[
  ['예술인경력정보시스템','WEB · 04','신청부터 증명서 출력까지','https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'],
  ['심해 해루질','GAME · 05','잠수하고 채집해 장비를 키우는 바다 탐험','art/deep.jpg'],
  ['스트레스룸','GAME · 06','사물을 던지고 부수는 1인칭 액션','preview/s.jpg'],
- ['타이어 파이트','GAME · 07','타이어에 한 발씩 넣고 겨루는 복싱','preview/t.jpg']
+ ['타이어 파이트','GAME · 07','타이어에 한 발씩 넣고 겨루는 복싱','preview/tire-play-71067f3.jpg']
 ]
 const strip=$('.strip')
 strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
