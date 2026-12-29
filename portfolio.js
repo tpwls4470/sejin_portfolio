@@ -176,7 +176,7 @@ const appNotes=[
   state:'기관 제안 미채택 · 실제 사용자 관점의 기획과 직접 제안을 경험'}
 
 ]
-function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div>'}
+function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<div class="diagramCopy"><b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div></div>'}
 function diagramFlow(steps,cls=''){return '<div class="diagramFlow '+cls+'">'+steps.map((s,k)=>'<div class="flowStep"><small>'+String(k+1).padStart(2,'0')+'</small>'+inkIcon(s[0])+'<b>'+s[1]+'</b></div>').join('')+'</div>'}
 function fixDiagram(fixes){
  return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<b>'+b+'</b></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</div></div>').join('')+'</div>'
@@ -192,7 +192,7 @@ const gameRevisions=[
 const storyPanels=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
 '<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
-'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,000</b><small>유튜브 구독자 달성</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
+'<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작·게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,000<span>+</span></b><small>2개월 만에 5천 명 돌파</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
 
 function visualPlans(i,d){
  const n=appNotes[[2,3,0,1][i]], contribution=['정보 구조 · 시안 제안 · 구현·납품','정보 구조 · 반응형 구현 · 기관 제안','큐브 · 체험 · 다국어 설계','조회 연동 · 최신성 검증'][i]
@@ -494,6 +494,8 @@ function toggleNav(open){navBtn.setAttribute('aria-expanded',open);mainNav.class
 navBtn.onclick=()=>toggleNav(!mainNav.classList.contains('show'))
 document.addEventListener('click',e=>{if(e.target!==navBtn)toggleNav(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)})
+const landingLogos=["<svg aria-hidden=\"true\" viewBox=\"0 0 220 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n            <rect x=\"2\" y=\"2\" width=\"216\" height=\"80\" rx=\"8\" fill=\"#D51224\"/>\n            <rect x=\"6\" y=\"6\" width=\"208\" height=\"72\" rx=\"6\" fill=\"#FFFFFF\"/>\n            <text x=\"110\" y=\"46\" text-anchor=\"middle\" fill=\"#D51224\" font-family=\"Oswald, Impact, sans-serif\" font-weight=\"700\" font-size=\"38\" letter-spacing=\"1.5\">FIVE GUYS</text>\n            <rect x=\"18\" y=\"53\" width=\"184\" height=\"20\" rx=\"4\" fill=\"#D51224\"/>\n            <text x=\"110\" y=\"67\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"Oswald, sans-serif\" font-weight=\"700\" font-size=\"12.5\" letter-spacing=\"2.2\">BURGERS and FRIES</text>\n          </svg>","<svg class=\"brandDyson\" viewBox=\"0 0 99 37.7\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"dyson\"><path fill=\"currentColor\" d=\"M14,18.7c0,2.5-2,4.5-4.5,4.5c-2.5,0-4.5-2-4.5-4.5c0-2.5,2-4.5,4.5-4.5l4.5,0L14,18.7z M19,0.2H14v9.1c-1.7,0-3.4,0-4.5,0c-5.2,0-9.4,4.2-9.4,9.4c0,5.2,4.2,9.4,9.4,9.4c5.2,0,9.4-4.2,9.4-9.4c0-2.6,0-9.4,0-9.4L19,0.2z\" /><path fill=\"currentColor\" d=\"M68.7,23.2c2.5,0,4.5-2,4.5-4.5c0-2.5-2-4.5-4.5-4.5c-2.5,0-4.5,2-4.5,4.5C64.3,21.2,66.3,23.2,68.7,23.2 M59.4,18.7c0-5.2,4.2-9.4,9.4-9.4c5.2,0,9.4,4.2,9.4,9.4c0,5.2-4.2,9.4-9.4,9.4C63.6,28.1,59.4,23.9,59.4,18.7\" /><path fill=\"currentColor\" d=\"M93.9,18.7c0-2.4-2-4.4-4.4-4.4c-2.4,0-4.4,2-4.4,4.4c0,1.2,0,9,0,9c-2.5,0-4.9,0-4.9,0s0-6.4,0-9c0-5.2,4.2-9.4,9.4-9.4c5.2,0,9.4,4.2,9.4,9.4c0,2.6,0,9,0,9s-2.4,0-4.9,0C93.9,27.7,93.9,19.9,93.9,18.7\" /><path fill=\"currentColor\" d=\"M47.9,15.5c-0.7-0.5-0.5-1.3,0.7-1.6c1.5-0.4,4.1-0.1,6.3,0.9l2.3-3.2c-1-0.8-3.2-1.9-6.4-2.1c0,0-5.4-0.7-7.6,3.4c0,0-1.9,3.8,1.9,6.2c2.3,1.4,6.3,2,7.6,2.6c1,0.6,0.7,1.7-0.8,2c-2.6,0.6-6-0.9-7.1-1.7l-2.4,3.3c1.6,1.2,3.6,2.3,6.8,2.8c0,0,5.1,0.9,7.9-2.6c0.5-0.6,2.8-4.9-1.8-7.4C52.9,16.8,49.1,16.2,47.9,15.5\" /><path fill=\"currentColor\" d=\"M24.9,31.3c0.2,0.1,2.5,1.7,4.7,1.7c5.4,0.1,5.7-5.5,5.7-6.8c-1,1.1-3.1,1.8-4.4,1.8c-5.2,0-9.3-4-9.3-9.2c0-2.6,0-9.1,0-9.1s2.4,0,4.9,0c0,0,0,8,0,9.1c0,2.4,2,4.4,4.4,4.4c2.4,0,4.4-2,4.4-4.4c0-1,0-9.1,0-9.1c2.5,0,4.9,0,4.9,0l0,9.1c0,8.1,0.4,16.4-7.5,18.3c-5.9,1.4-10.1-2.3-10.4-2.5L24.9,31.3z\" /></svg>","<span class=\"metaBrand\"><svg  viewBox=\"0 0 24 14\" fill=\"none\" aria-hidden=\"true\">\n            <path d=\"M5.5 11.5C3.01472 11.5 1 9.48528 1 7C1 4.51472 3.01472 2.5 5.5 2.5C8.5 2.5 10.5 7 12 7C13.5 7 15.5 2.5 18.5 2.5C20.9853 2.5 23 4.51472 23 7C23 9.48528 20.9853 11.5 18.5 11.5C15.5 11.5 13.5 7 12 7C10.5 7 8.5 11.5 5.5 11.5Z\" stroke=\"#1687f5\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          </svg><span>Meta <b>AI</b></span></span>","<img src=\"https://tpwls4470.github.io/GODIVA/logos/godiva_logo_horizontal_gold_transparent.png\" alt=\"\">","<img src=\"https://tpwls4470.github.io/BIBIGO/logos/bibigo-official.svg\" alt=\"\">"];
+
 const sequence=[1,3,4,0,2];projects.splice(0,5,...sequence.map(i=>projects[i]));sites.splice(0,5,...sequence.map(i=>sites[i]));
 function gallery(id,items,render){
  const root=$(id),list=root.querySelector('.choice'),stage=root.querySelector('.single')
@@ -519,16 +521,72 @@ function gallery(id,items,render){
  root.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);list.children[active].focus({preventScroll:true})}}
  select(0)
 }
-gallery('#work',projects.map(p=>p[1]),(stage,i)=>{
- const [key,title]=projects[i],source=key==='dy'?'art/dyson.webp':key==='meta'?sites[i]+'assets/01_hero_meta_ai_glasses.webp':''
- stage.innerHTML='<button class="print"><img alt="'+title+'" '+(source?'src="'+source+'"':'data-k="'+key+'"')+'></button><div class="legend"><b>'+['버거 토핑과 소스 조합','청소기 헤드와 흡입력','안경으로 본 촬영 장면','모찌 초콜릿의 단면','왕교자와 저녁 식탁'][i]+'</b><a target="_blank" rel="noopener" href="'+sites[i]+'">사이트 보기 ↗</a></div>'
- const btn=stage.querySelector('button')
- btn.setAttribute('aria-label',title+(source?' 사이트 열기':key==='five'?' 체험하기':' 전체 시안 보기'))
- btn.onclick=()=>source?window.open(sites[i],'_blank','noopener'):openArt(key,title)
+
+const landingRoot=$('#work'),landingShow=landingRoot.querySelector('.showroom'),landingNav=landingShow.querySelector('.choice'),landingStage=landingShow.querySelector('.single')
+landingRoot.classList.add('landingJourney')
+landingNav.classList.add('brandRail')
+landingStage.innerHTML='<div class="landingHud"><span class="landingCount">01 / 05</span><div class="landingMeter" aria-hidden="true"><i></i></div><a class="landingVisit" target="_blank" rel="noopener">사이트 열기 ↗</a></div><div class="landingFrame"><div class="landingLoading">랜딩페이지 준비 중…</div></div><div class="landingFoot"><span>스크롤하면 페이지가 내려가고 다음 브랜드로 이어집니다.</span><span class="landingPercent" aria-live="off">0%</span></div>'
+const landingViewport=landingStage.querySelector('.landingFrame'),landingCache=new Map()
+let landingAt=-1,landingRatio=0,landingManual=0
+function landingFrame(i){
+ if(landingCache.has(i))return landingCache.get(i)
+ const f=document.createElement('iframe');f.src=sites[i];f.title=projects[i][1]+' 실제 랜딩페이지';f.width=1920;f.height=1080;f.tabIndex=-1;f.loading='eager';f.setAttribute('aria-hidden','true')
+ f.style.visibility='hidden';f.onload=()=>{f.dataset.loaded='true';try{const d=f.contentDocument,style=d.createElement('style');style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';d.head.append(style)}catch{};if(i===landingAt)driveLanding()}
+ landingViewport.append(f);landingCache.set(i,f)
+ return f
+}
+function driveLanding(){
+ if(landingAt<0)return
+ const f=landingCache.get(landingAt);if(!f)return
+ if(f.dataset.loaded==='true'){
+  landingViewport.querySelector('.landingLoading').hidden=true
+  try{
+    const doc=f.contentDocument, win=f.contentWindow, scroll=doc.scrollingElement
+    if(!scroll)return
+    const distance=Math.max(0,scroll.scrollHeight-win.innerHeight)
+    const y=Math.round(distance*landingRatio)
+    if(Math.abs(scroll.scrollTop-y)>2)win.scrollTo({top:y,behavior:'instant'})
+  }catch{}
+ }
+}
+function chooseLanding(i,q){
+ landingRatio=q
+ if(landingAt!==i){
+  landingAt=i
+  landingNav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+  landingStage.querySelector('.landingCount').textContent=String(i+1).padStart(2,'0')+' / 05'
+  landingStage.querySelector('.landingVisit').href=sites[i]
+  landingStage.querySelector('.landingVisit').setAttribute('aria-label',projects[i][1]+' 실제 사이트 새 창 열기')
+  const active=landingFrame(i)
+  landingCache.forEach((f,k)=>{f.style.visibility=k===i?'visible':'hidden';if(k!==i&&Math.abs(k-i)>1){f.remove();landingCache.delete(k)}})
+  active.style.visibility='visible'
+  landingViewport.querySelector('.landingLoading').hidden=active.dataset.loaded==='true'
+ }
+ // Preload the adjacent brand just before its turn so the transition does not flash.
+ if(!calm&&q>.76&&i<4)landingFrame(i+1)
+ landingStage.querySelector('.landingMeter i').style.width=q*100+'%'
+ landingStage.querySelector('.landingPercent').textContent=Math.round(q*100)+'%'
+ driveLanding()
+}
+function landingScroll(){
+ const r=landingRoot.getBoundingClientRect()
+ if(r.top>innerHeight+250||r.bottom<0)return
+ if(calm){chooseLanding(landingManual,0);return}
+ const headerHeight=$('header').offsetHeight
+ const total=Math.max(1,landingRoot.offsetHeight-landingShow.offsetHeight)
+ const raw=Math.min(4.999999,Math.max(0,5*(headerHeight-r.top)/total))
+ const i=Math.floor(raw),phase=Math.min(1,Math.max(0,(raw-i-.035)/.93))
+ chooseLanding(i,phase)
+}
+projects.forEach((p,i)=>{
+ const btn=document.createElement('button');btn.type='button';btn.className='brandSelector';btn.innerHTML=landingLogos[i];btn.title=p[1];btn.setAttribute('aria-label',p[1]+' 랜딩페이지 선택');btn.setAttribute('aria-pressed',String(i===0))
+ btn.onclick=()=>{landingManual=i;if(calm){chooseLanding(i,0);return}const t=landingRoot.getBoundingClientRect().top+scrollY-$('header').offsetHeight+(landingRoot.offsetHeight-landingShow.offsetHeight)*i/5+2;scrollTo({top:t,behavior:'smooth'})}
+ landingNav.append(btn)
 })
+new ResizeObserver(()=>{landingViewport.style.setProperty('--landingScale',landingViewport.clientWidth/1920);driveLanding()}).observe(landingViewport)
 gallery('#details',detailNames.map(n=>n.split(' · ')[0]),(stage,i)=>{
  const name=detailNames[i]
- stage.innerHTML='<button class="print"><img src="art/p'+i+'.webp" alt="'+name+'"></button><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
+ stage.innerHTML='<div class="detailPair"><div class="detailHero"><small>대표 화면</small><button class="print"><img src="art/p'+i+'.webp" alt="'+name+' 대표 이미지"></button></div><div class="detailOverview"><small>전체 구성</small><button class="fullDetail" aria-label="'+name+' 전체 상세페이지 확대"><img loading="lazy" src="art/d'+i+'.webp" alt="'+name+' 전체 상세페이지"></button></div></div><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
  stage.querySelectorAll('button').forEach(b=>b.onclick=()=>openArt('d'+i,name))
 })
 let totals={
@@ -579,19 +637,20 @@ async function refreshStats(){
 }
 renderStats();refreshStats();setInterval(()=>{if(!document.hidden)refreshStats()},3600000)
 const popPhotos=Array.from({length:6},(_,i)=>'folio/pop-'+i+'.webp')
-$('#screen2').innerHTML='<a href="'+studies[2][6]+'" target="_blank" rel="noopener" aria-label="성수팝 앱 열기"><div class="mobileHome"></div><small>2026.11.25 기준 · 성수팝 열기 ↗</small></a>'
+$('#screen2').innerHTML='<a href="'+studies[2][6]+'" target="_blank" rel="noopener" aria-label="성수팝 앱 열기"><div class="mobileHome"><div class="phoneViewport"></div></div><small>2026.11.25 기준 · 성수팝 열기 ↗</small></a>'
 const previews=all('.mobileHome,.miniPhone')
 const sendState=node=>node.querySelector('iframe')?.contentWindow?.postMessage({kind:'portfolio',play:node.dataset.visible==='true'&&!calm},location.origin)
 const homeObserver=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
  target.dataset.visible=String(isIntersecting)
- if(isIntersecting&&!target.firstElementChild){
+ const well=target.querySelector('.phoneViewport')||target
+ if(isIntersecting&&!well.querySelector('iframe')){
  const frame=document.createElement('iframe')
  frame.width=390;frame.height=820
  frame.title='성수팝 모바일 홈 · 2026.11.25'
  frame.tabIndex=-1
  frame.src='preview/seongsu.html?v=12#home'
- frame.onload=()=>sendState(target)
- target.append(frame)
+ frame.onload=()=>{sendState(target);try{const style=frame.contentDocument.createElement('style');style.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';frame.contentDocument.head.append(style)}catch{}}
+ well.append(frame)
  fit(target)
  }
  sendState(target)
@@ -892,6 +951,7 @@ function draw(){
  if(renderCover())return
  collections()
  exhibit()
+ landingScroll()
  for(const chapter of all('.gameChapter')){
   const stage=chapter.querySelector('.gameStage'),strip=chapter.querySelector('.gameStrip')
   const x=calm||innerWidth<=900?0:phase(clamp((64-chapter.getBoundingClientRect().top)/Math.max(1,chapter.offsetHeight-stage.offsetHeight)),.22,.9)
