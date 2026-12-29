@@ -112,10 +112,111 @@ function frame(i,mob){
  const w=mob?390:1440,h=mob?830:920
  return '<div class="device '+(mob?'phone':'')+'"><iframe tabindex="-1" loading="lazy" title="'+studies[i][0]+' 구현 화면" width="'+w+'" height="'+h+'" src="'+studies[i][6]+'"></iframe></div>'
 }
+const inkIcons={
+ people:'M8 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8M2 25v-2q0-6 6-6t6 6v2M23 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 25v-2q0-6 6-6t6 6v2',
+ globe:'M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26M3 16h26M16 3q-13 13 0 26q13-13 0-26',
+ clock:'M16 3a13 13 0 1 0 .1 0M16 8v9l6 3',
+ cube:'M16 2L29 9v15l-13 7L3 24V9zM3 9l13 8 13-8M16 17v14M9 5l13 8M9 13v14M22 13v15',
+ shop:'M4 13h24l2-7H2zM5 13v15h22V13M12 28V18h8v10M10 6l-1 7m13-7 1 7',
+ gift:'M3 13h26v7H3zM6 20v10h20V20M16 13v17M16 13Q5 12 7 5q2-5 9 8M16 13q11-1 9-8q-2-5-9 8',
+ refresh:'M27 12A12 12 0 0 0 5 8l-2 5M3 6v7h7M5 20A12 12 0 0 0 27 24l2-5M29 26v-7h-7',
+ spark:'M16 1l3 11 11 4-11 4-3 11-3-11L2 16l11-4zM25 3v6M22 6h6',
+ ticket:'M3 9h26v5q-7 2 0 5v5H3v-5q7-2 0-5zM19 9v15M14 14l-5 5M9 14h.3m4.7 5h.3',
+ phone:'M10 2h12q4 0 4 4v20q0 4-4 4H10q-4 0-4-4V6q0-4 4-4M12 6h8M14 26h4',
+ login:'M18 3h11v26H18M2 16h17M13 9l7 7-7 7',
+ cart:'M2 4h4l4 17h16l4-13H7M12 25a2.5 2.5 0 1 0 .1 0M25 25a2.5 2.5 0 1 0 .1 0',
+ card:'M3 6h26v21H3zM3 12h26M8 21h8M23 18h2',
+ gauge:'M3 25a13 13 0 1 1 26 0M4 25h24M16 21l7-10M16 21a2 2 0 1 0 .1 0M8 13l3 3M16 6v4',
+ plus:'M16 3a13 13 0 1 0 .1 0M16 9v14M9 16h14',
+ plug:'M11 3v8M21 3v8M8 11h16v6q0 7-8 7t-8-7zM16 24v6',
+ chart:'M3 3v26h26M8 24v-7h5v7M17 24V11h5v13M26 24V5',
+ heart:'M16 28L4 16Q-3 6 8 4q5-1 8 6 3-7 8-6 11 2 4 12z',
+ film:'M2 6h28v22H2zM8 2v7M24 2v7M13 13l8 5-8 5z',
+ face:'M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26M10 12v1M22 12v1M10 20q6 7 12 0M6 18h2M24 18h2',
+ calendar:'M3 6h26v23H3zM3 12h26M9 2v8M23 2v8M8 18h4m5 0h5M8 24h4m5 0h5',
+ menu:'M4 5h24v22H4zM4 11h24M9 16h14M9 22h9',
+ image:'M3 4h26v24H3zM5 24l8-10 6 7 4-5 5 8M23 9a3 3 0 1 0 .1 0',
+ wine:'M11 2h10v4h-3v8q5 2 5 7v9H9v-9q0-5 5-7V6h-3zM10 20h12M10 26h12',
+ note:'M5 2h16l6 6v22H5zM21 2v7h6M9 14h14M9 19h14M9 24h10',
+ check:'M16 3a13 13 0 1 0 .1 0M8 16l5 5 11-12',
+ fish:'M4 16q12-15 23 0Q16 31 4 16l-3-7v14zM21 14h1',
+ wave:'M2 10q5-7 10 0t10 0t10 0M2 18q5-7 10 0t10 0t10 0M2 26q5-7 10 0t10 0t10 0',
+ sound:'M3 12h6l8-7v22l-8-7H3zM22 10q7 6 0 12M26 5q12 11 0 22',
+ box:'M4 8l12-6 12 6v17l-12 6-12-6zM4 8l12 6 12-6M16 14v17',
+ person:'M16 3a5 5 0 1 0 .1 0M16 13v9M5 18l11-5 11 5M16 22l-7 8M16 22l7 8',
+ glove:'M6 17V9q0-3 3-2l3 6V5q1-4 4 0v7l3-7q2-2 4 1l-1 8q6-6 7 0l-6 10v5H11v-6z',
+ levels:'M3 28h7v-8h7v-8h7V4h5M26 1l3 3-3 4',
+ arrow:'M3 16q13-2 26 0M21 8l8 8-8 8'
+}
+function inkIcon(key){return '<svg class="inkIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="'+inkIcons[key]+'"/><path class="inkEcho" transform="translate(.6 -.4)" d="'+inkIcons[key]+'"/></svg>'}
+const appNotes=[
+ {target:[['globe','해외 관광객','한국 뷰티·패션에 관심'],['people','국내 팝업 방문객','시간·거리 제약']],pain:[['clock','예약·긴 웨이팅'],['shop','한정 상품·체험 기회 놓침']],intent:'현장에 못 가도 팝업을 발견·체험하고 상품 구매 흐름까지 이어지도록.',
+  fixes:[['calendar','행사 정보 조사·갱신 부담','refresh','2주 단위 큐레이션','운영 계획',false],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트·미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기·쿠폰 리워드','리워드 기획',false]],
+  steps:[['phone','인트로'],['login','로그인 화면'],['cube','브랜드 큐브'],['shop','이벤트·체험'],['gift','상품 상세'],['cart','장바구니·구매']],
+  concept:['성수 골목 배경','딥 그린·라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],fixNote:'한·영 언어 전환으로 외국인 접근성을 높였습니다.',state:'한·영 전환 · 큐브·체험·장바구니 구현 / 실제 로그인·결제·쿠폰 연동 전'},
+ {target:[['card','월·연간 구독자','OTT·쇼핑·AI 서비스'],['gauge','AI 다중 구독자','크레딧·시간·주간 한도']],pain:[['clock','해지 시점 놓침'],['gauge','잔여량을 서비스별 확인']],intent:'이번 달 구독료와 남은 AI 사용량을 앱 하나에서 확인하도록.',
+  fixes:[['card','원치 않는 구독 갱신','calendar','결제일·구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량·확인 시점 통합','일부 서비스 조회 확인'],['plug','API·Chrome 확장 연결 부담','refresh','동의 기반 연결·새로고침','다른 서비스 연동 진행 중',false]],
+  steps:[['phone','홈 대시보드'],['plus','서비스 등록'],['plug','연결·새로고침'],['gauge','사용량 상세'],['chart','구독료·결제일'],['calendar','구독 관리']],
+  concept:['스카이 블루·화이트','딥 블루','잔량 게이지·비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],fixNote:'확인되지 않은 사용량은 추정하지 않고 표시를 보류합니다.',state:'ChatGPT Codex·Work 공유 한도, Kling 크레딧 등 일부 조회·동기화 테스트 / 전체 연동 진행 중'},
+ {target:[['gift','개인 구매 고객','선물·모임·데일리'],['people','기업·행사 담당자','예산과 수량에 맞는 상품']],pain:[['menu','복잡한 메뉴·낮은 가독성'],['image','큰 팝업·불완전한 상품 누끼']],intent:'와인의 품종을 몰라도 목적과 가격으로 원하는 상품을 쉽게 찾도록.',
+  fixes:[['menu','복잡한 메뉴·정보 밀집','menu','목적 중심 메뉴·홈 섹션','정보 구조 개편'],['image','큰 팝업·상품 누끼 불량','image','팝업 크기·배너·누끼 정돈','시각적 가독성 개선'],['wine','상품 선택 기준 부족','gift','목적·가격별 탐색','와인·프리미엄·양주·베스트 분리']],
+  steps:[['shop','홈·히어로'],['gift','구매 목적'],['card','가격대'],['wine','상품 비교'],['note','상세 정보'],['cart','장바구니']],
+  concept:['버건디·아이보리','정돈된 상품 누끼','목적별 카테고리'],colors:['#752b42','#dfcbb8','#f7f3ed'],
+  fixNote:'제안서 분석: 기존 9개 상위 메뉴 → 구매 목적 중심 5개 메뉴 제안.',
+  proposal:['와인','위스키','코냑','샴페인','기타 주류','선물세트','할인','올리브오일','대량 구매'],
+  proposed:['와인','양주','선물·행사','프리미엄','B2B·대량구매'],
+  delivery:[['note','문제 분석'],['image','시안 전달'],['check','고객사 확정'],['check','웹 납품']],
+  state:'고객사 시안 확정 → 반응형 웹 납품 완료 · 관리자 체험판은 별도'},
+ {target:[['person','첫 신청 예술인','지원금·활동 증명'],['note','등록 예술인','경력 조회·증명서 발급']],pain:[['menu','홈 화면에 모든 정보 밀집'],['clock','등록·신청 경로 찾기 어려움']],intent:'직접 지원금을 신청하며 겪은 불편을 팀에 제안해 필요한 업무부터 보이도록 재설계.',
+  fixes:[['menu','스크롤 없는 정보 밀집 홈','menu','스크롤·업무별 섹션','정보 우선순위 분리'],['note','신청·조회·출력 경로 혼재','check','핵심 업무 바로가기','목적에 맞게 진입'],['image','서비스 목적 전달 부족','image','예술인 사진·히어로 문구','당신의 작업은 경력으로 남습니다']],
+  steps:[['phone','홈·히어로'],['note','업무 선택'],['check','신청 유형'],['person','신청 정보'],['image','증빙 자료'],['check','확인']],
+  concept:['예술적 시안','공공기관형 시안','명확한 정보 위계'],colors:['#405c80','#e6c66d','#f7f5f0'],
+  delivery:[['people','팀에 제안'],['image','시안 2종'],['phone','기관 연락'],['note','결과 확인']],
+  fixNote:'팀장이 기관에 직접 연락했으며, 이미 디자인 사업이 진행 중이라는 답변을 받았습니다.',
+  state:'기관 제안 미채택 · 실제 사용자 관점의 기획과 직접 제안을 경험'}
+
+]
+function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div>'}
+function diagramFlow(steps,cls=''){return '<div class="diagramFlow '+cls+'">'+steps.map((s,k)=>'<div class="flowStep"><small>'+String(k+1).padStart(2,'0')+'</small>'+inkIcon(s[0])+'<b>'+s[1]+'</b></div>').join('')+'</div>'}
+function fixDiagram(fixes){
+ return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<b>'+b+'</b></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</div></div>').join('')+'</div>'
+}
+function processLine(steps){return '<div class="processLine">'+steps.map(([icon,label])=>'<span>'+inkIcon(icon)+'<b>'+label+'</b></span>').join('')+'</div>'}
+function menuProposal(n){
+ return '<div class="menuProposal"><div><small>기존 메뉴</small><strong>9개</strong><div>'+n.proposal.map(v=>'<span>'+v+'</span>').join('')+'</div></div>'+inkIcon('arrow')+'<div><small>PDF 개편 제안</small><strong>5개</strong><div>'+n.proposed.map(v=>'<span>'+v+'</span>').join('')+'</div></div></div>'
+}
+const gameRevisions=[
+ {title:'바닷속을 직접 탐험하고 채집하는 재미',intent:'해루질 유튜브에서 시작한 아이디어. 직접 바다에 들어가기 어려워도 심해를 탐험하고 바다의 소리와 채집을 경험하도록.',fixes:[['wave','수중 빛·질감 표현','image','수중 레퍼런스·3D 연출',''],['fish','생물 외형·헤엄·공격','fish','생물 동작·포획 개선',''],['sound','수중 체험감 부족','sound','물소리·도구별 효과음','']],loop:'탐험 → 발견 → 집게·채집망·작살 → 채집'},
+ {title:'가상 공간에서 느끼는 파괴의 손맛',intent:'오프라인 스트레스 해소 룸에서 착안. 집·사무실·폐허·창고에서 물건을 부수거나 도미노를 즐기도록.',fixes:[['box','잡기·던지기·내려치기','glove','물리 조작 반복 개선',''],['box','물체 간 충돌 표현','spark','파편·재질별 타격음',''],['refresh','단조로운 반복 플레이','cube','도미노·다양한 도구','']],loop:'장소 선택 → 잡기 → 투척·타격 → 파손'},
+ {title:'한 발을 고정한 채 펼치는 근접 공방',intent:'블랙컴뱃의 타이어 난타전과 액션 강사 경험을 바탕으로, 가까운 거리에서 쉼 없이 겨루는 게임을 기획.',fixes:[['person','인간형 3D 동작 구현','person','관절 분리·자연스러운 포즈',''],['glove','타격 접촉·회피 판정','check','타점과 접촉 판정 개선',''],['levels','복잡한 키보드 조작','levels','레벨별 기술 해금','']],loop:'발 고정 → 펀치·회피 → 타격 판정 → 승패'}]
+const storyPanels=[
+'<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
+'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
+'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,000</b><small>유튜브 구독자 달성</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
+
+function visualPlans(i,d){
+ const n=appNotes[[2,3,0,1][i]]
+ const goal='<h4>기획의도 · 타깃</h4><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div>'
+ const fixes=fixDiagram(n.fixes)+(n.proposal?menuProposal(n):'<p class="stateNote">'+n.fixNote+'</p>')
+ const style='<h4>사용 흐름</h4>'+diagramFlow(n.steps)+'<div class="lookNote"><div class="swatches">'+n.colors.map(c=>'<i style="--swatch:'+c+'"></i>').join('')+'</div><div><h4>비주얼 콘셉트</h4><p>'+n.concept.join(' · ')+'</p></div></div>'+(n.delivery?'<h4>'+(i===0?'제안부터 납품까지':'리디자인 제안 과정')+'</h4>'+processLine(n.delivery):'')+'<p class="stateNote">'+n.state+'</p>'
+ return '<div class="visualPlans"><div class="planTabs" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획·대상','문제와 해결','구조·콘셉트'].map((s,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" data-vtab="'+k+'">'+s+'</button>').join('')+'</div>'+[goal,fixes,style].map((s,k)=>'<section class="planPanel" role="tabpanel" '+(k?'hidden':'')+'>'+s+'</section>').join('')+'</div>'
+}
+function gameNote(i,d,action){
+ const n=gameRevisions[i-4]
+ return '<div class="gameMemo"><small>'+d[0]+' / 작업 노트</small><h3>'+n.title+'</h3><p>'+n.intent+'</p><div class="gameMeta"><span>1인 프로젝트</span><span>3일</span><span>Gemini · ChatGPT</span></div>'+fixDiagram(n.fixes)+'<div class="gameLoop">'+inkIcon('arrow')+'<b>'+n.loop+'</b></div>'+action+'</div>'
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-vtab]');if(!button)return
+ const box=button.closest('.visualPlans'),idx=Number(button.dataset.vtab)
+ box.querySelectorAll('[data-vtab]').forEach((b,k)=>b.setAttribute('aria-selected',String(k===idx)))
+ box.querySelectorAll('.planPanel').forEach((p,k)=>p.hidden=k!==idx)
+})
+
 const original=['https://seoulwines.com/','https://www.kawfartist.kr/hkor/userMain/hkorMain.do?sso=ok']
 function redesign(box,i,d,order){
  box.classList.add('remake','remake'+i)
  box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+(i?'':' <a href="https://seoul-wine-admin-preview.vercel.app/admin/" target="_blank" rel="noopener">관리자 ↗</a>')+'<br><button class="readCase">설계 과정과 회고 ＋</button></div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div></div></div>'
+ box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+visualPlans(i,d)+'</div>')
  const machine=box.querySelector('.machine'),buttons=box.querySelectorAll('.switches button'),caption=box.querySelector('.delta')
  let after=true,mob=false
  function update(){
@@ -145,19 +246,13 @@ function syncPlay(target){
 function resetGames(){all('.backPlay').forEach(syncPlay)}
 document.addEventListener('visibilitychange',resetGames)
 function gameCase(box,i,d,order,action){
- box.classList.add('playcase')
- const n=i-4
- box.innerHTML='<div class="backPlay" aria-hidden="true" data-name="'+d[0]+'" data-game="'+n+'"></div><div class="gameIntro"><div><small>0'+(order+1)+'　/　'+d[1]+' · 실제 플레이'+'</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p><div class="gameSteps">'+briefs[i].slice(2,5).map(w=>'<span>'+w+'</span>').join('')+'</div>'+action+'<button class="readPlay">설계 보기 ＋</button></div><button class="pausePlay">Ⅱ　재생 멈춤</button></div>'
- const back=box.querySelector('.backPlay'),pause=box.querySelector('.pausePlay')
- const clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/t.webm'];const posters=['art/deep.jpg','preview/s.jpg','preview/t.jpg'];back.innerHTML='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
- playing.observe(back)
- pause.onclick=()=>{const stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)}
- box.querySelector('.readPlay').onclick=()=>{
- $('#title').textContent=d[0]+' · 프로젝트 기록'
- $('#pager').replaceChildren()
- $('#media').innerHTML='<div class="studyCopy gameNotes"><p>'+d.slice(3,6).join('　/　')+'</p>'+summaryPanel(i,d)+'</div>'
- modal.showModal();modal.scrollTop=0
- }
+ box.classList.add('gameChapter')
+ const n=i-4, clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/t.webm'],posters=['art/deep.jpg','preview/s.jpg','preview/t.jpg']
+ const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
+ box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+action+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button><button class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button></div>'+gameNote(i,d,action)+'</div></div></div>'
+ box.querySelectorAll('.backPlay').forEach(back=>playing.observe(back))
+ box.querySelectorAll('.pausePlay').forEach(pause=>pause.onclick=()=>{const back=pause.closest('.gamePane').querySelector('.backPlay'),stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)})
+ box.querySelector('.goNote').onclick=()=>{if(calm||innerWidth<=900)box.querySelector('.gameExplain').scrollIntoView({behavior:calm?'instant':'smooth'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-box.querySelector('.gameStage').offsetHeight-64,behavior:'smooth'})}
 }
 function fit(el){const f=el.querySelector('iframe');if(f)f.style.transform='scale('+parseFloat(getComputedStyle(f.parentNode).width)/Number(f.width)+')'}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
@@ -176,8 +271,8 @@ const briefs=[
  ['인간형 3D 동작과 접촉·회피 판정','관절 분리·자연스러운 움직임·타격 판정 개선','한 발 고정','펀치·회피','승패 판정','레벨별 기술 해금으로 단계적 조작 학습']
 ]
 function summaryPanel(i,d){
- const b=briefs[i]
- return '<div class="route" aria-label="사용 흐름">'+b.slice(2,5).map((v,k)=>'<div><small>0'+(k+1)+'</small><strong>'+v+'</strong></div>').join('')+'</div><table class="matrix"><tbody>'+['문제','설계','핵심','도구'].map((l,k)=>'<tr><th scope="row">'+l+'</th><td>'+(k===3?toolsUsed[i]:b[[0,1,5][k]])+'</td></tr>').join('')+'</tbody></table><details class="notes"><summary>설계 과정과 회고</summary>'+['문제 발견','화면과 경험','','핵심 로직','어려움과 설계 결정','회고'].map((l,k)=>l?'<div><strong>'+l+'</strong><p>'+d[8+k]+'</p></div>':'').join('')+'</details>'
+ if(i<4)return visualPlans(i,d);
+ return gameNote(i,d,'');
 }
 const liveObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(isIntersecting&&!target.firstElementChild){
@@ -212,6 +307,9 @@ const menu=document.createElement('div');menu.className='caseMenu';host.append(m
  
  box.querySelectorAll('.studyHead,.insight').forEach(x=>reveal.observe(x))
 })
+// Position the marketing case between the mobile apps and redesigns.
+$('#case1').after($('#story'),$('#channelMetrics'))
+all('.words article').forEach((el,i)=>{el.innerHTML=storyPanels[i];el.querySelector('h3')?.classList.add('storyHeading')})
 const caseLinks=all('.caseMenu a'),boxes=all('.study')
 let currentCase=-1
 function highlight(){
@@ -456,7 +554,7 @@ let totals={
 const number=n=>n.toLocaleString('ko-KR'),views=n=>Number((n/10000).toFixed(1)).toLocaleString('ko-KR')+'만'
 function renderStats(){
  const {youtube:y,instagram:i,tiktok:t}=totals
- $('#combined').textContent=views(y.views+i.views+t.views)
+ $('#combined').textContent=views(y.views+i.views+t.views);$('#highlightTotal').textContent=$('#combined').textContent
  $('#audience').textContent=number(y.followers+i.followers+t.followers)
  all('.socialRow').forEach((el,k)=>{
    const row=[y,i,t][k]
@@ -508,9 +606,9 @@ function motionDesign(){
  effects=gsap.context(()=>{
  gsap.from('.catalog h2',{x:65,opacity:0,duration:.75,scrollTrigger:{trigger:'.catalog',start:'top 86%'}})
  for(const el of all('.remakeInner,.gameIntro'))gsap.from(el.children,{y:36,opacity:0,duration:.82,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}})
- gsap.from('#results .total',{scale:.7,xPercent:-5,opacity:0,transformOrigin:'left',scrollTrigger:{trigger:'#results',start:'top 92%',end:'top 28%',scrub:.35}})
+ gsap.from('#channelMetrics .total',{scale:.7,xPercent:-5,opacity:0,transformOrigin:'left',scrollTrigger:{trigger:'#channelMetrics',start:'top 92%',end:'top 28%',scrub:.35}})
  for(const group of all('.studyBody')){
- gsap.from(group.querySelectorAll('.route>div,.matrix tr'),{y:18,opacity:0,duration:.52,stagger:.085,ease:'power2.out',scrollTrigger:{trigger:group.querySelector('.route'),start:'top 94%',once:true}})
+ gsap.from(group.querySelectorAll('.visualPlans'),{y:18,opacity:0,duration:.52,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 94%',once:true}})
  }
  for(const scene of all('.showroom')){
  gsap.from(scene.querySelectorAll('.choice button'),{x:-28,opacity:0,stagger:.07,duration:.55,scrollTrigger:{trigger:scene,start:'top 88%',once:true}})
@@ -561,7 +659,7 @@ const photos=all('.photo'),chapters=all('.words article'),frames=all('.frames im
 const clamp=x=>Math.max(0,Math.min(1,x)),progress=el=>clamp(-el.getBoundingClientRect().top/Math.max(1,el.offsetHeight-el.firstElementChild.offsetHeight))
 
 // Independent, compositor-driven intro. Distances are measured in screen heights.
-const cover=$('.prologue'),aperture=$('.aperture'),sheet=$('.profileSheet'),field=$('.field')
+const cover=$('.prologue'),aperture=$('.aperture'),sheet=$('.highlightSheet'),field=$('.field')
 const renderCover=(()=>{
  const jump=$('.unseal'),lens=$('.lens'),shade=$('.nightWash')
  const controls=all('.folioLabel,.coverTools'),motion=$('#introMotion')
@@ -782,7 +880,7 @@ const renderCover=(()=>{
    if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(frame)}
    return !calm
  }
- jump.onclick=()=>calm?$('#profile').scrollIntoView():scrollTo({top:h*1.055,behavior:'smooth'})
+ jump.onclick=()=>calm?$('#results').scrollIntoView():scrollTo({top:h*1.055,behavior:'smooth'})
 
  addEventListener('resize',()=>{needsSize=true})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
@@ -793,6 +891,12 @@ function draw(){
  if(renderCover())return
  collections()
  exhibit()
+ for(const chapter of all('.gameChapter')){
+  const stage=chapter.querySelector('.gameStage'),strip=chapter.querySelector('.gameStrip')
+  const x=calm||innerWidth<=900?0:phase(clamp((64-chapter.getBoundingClientRect().top)/Math.max(1,chapter.offsetHeight-stage.offsetHeight)),.22,.9)
+  strip.style.transform=x?'translate3d('+(-50*x)+'%,0,0)':'none'
+ }
+
  const s=calm?0:clamp((progress(story)-.09)/.82)*2
  story.style.setProperty("--chapter",s*50+"%")
  frames.forEach((el,i)=>{el.style.clipPath='inset('+(i?100*(1-clamp((s-i+.8)/.6)):0)+'% 0 0 0)';el.style.transform='scale('+(1+.025*clamp(s-i))+')'})
@@ -803,7 +907,7 @@ function draw(){
 let scheduled=false
 function refresh(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw()})}}
 function mode(){document.body.classList.toggle('calm',calm);document.documentElement.style.scrollBehavior=calm?'auto':'smooth';$('#motion').textContent=calm?'모션 켜기':'모션 끄기';draw();motionDesign()}
-$('#motion').onclick=()=>{let el=all('main section').find(x=>x===cover?document.body.classList.contains('inCover'):x.getBoundingClientRect().bottom>100);calm=!calm;mode();if(el)(el===sheet?$('#profile'):el).scrollIntoView({behavior:'instant'})}
+$('#motion').onclick=()=>{let el=all('main section').find(x=>x===cover?document.body.classList.contains('inCover'):x.getBoundingClientRect().bottom>100);calm=!calm;mode();if(el)(el===sheet?$('#results'):el).scrollIntoView({behavior:'instant'})}
 mode();addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);addEventListener('pageshow',refresh)
 for(let i of [0,1,2])fetch('covers'+i+'.json').then(r=>r.json()).then(data=>{Object.assign(covers,data);hydrate()}).catch(async()=>{Object.assign(covers,await(full??=resources()));hydrate()})
 
@@ -816,3 +920,4 @@ if(/^#case[0-6]$/.test(location.hash)) {
 
 
 $('#copyMail').onclick=async()=>{const b=$('#copyMail'),note=b.querySelector('small');try{await navigator.clipboard.writeText('tpwls4146@naver.com');note.textContent='복사했어요!';setTimeout(()=>note.textContent='클릭하면 복사돼요',2500)}catch{location.href='mailto:tpwls4146@naver.com'}}
+

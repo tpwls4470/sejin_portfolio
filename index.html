@@ -286,16 +286,16 @@ body .openingText h1 b{display:block;font-family:var(--title)!important;font-wei
 #screen2 small{display:block;margin:22px 0 0;color:#244750}
 #popInfo{scroll-margin-top:142px}
 body:not(.calm) #popfilm{height:285svh}
-body #results{padding:clamp(92px,9vw,170px) 0;background:#122a49;color:#f6fcff}
-#results .bar{margin:20px 0 4vw}
-#results h2{color:#f6fcff}
-#results .total{color:#93dfde}
-#results .stat strong,#results .stat b{font-size:clamp(18px,2vw,36px)}
-#results .stat{padding:24px 0}
-#results .stat u{background:#81ced3}
-#results .note{color:#c4d3ea}
-#results .total+p{margin:0 0 28px}
-#results .stat:nth-of-type(3){margin-top:24px}
+body #channelMetrics{padding:clamp(92px,9vw,170px) 0;background:#122a49;color:#f6fcff}
+#channelMetrics .bar{margin:20px 0 4vw}
+#channelMetrics h2{color:#f6fcff}
+#channelMetrics .total{color:#93dfde}
+#channelMetrics .stat strong,#channelMetrics .stat b{font-size:clamp(18px,2vw,36px)}
+#channelMetrics .stat{padding:24px 0}
+#channelMetrics .stat u{background:#81ced3}
+#channelMetrics .note{color:#c4d3ea}
+#channelMetrics .total+p{margin:0 0 28px}
+#channelMetrics .stat:nth-of-type(3){margin-top:24px}
 @media(max-width:760px){
 .openingGrid{grid-template-columns:100%;align-content:center;justify-items:center;gap:4svh;padding:96px 0 44px}
 .openingText{text-align:center}
@@ -306,7 +306,7 @@ body #results{padding:clamp(92px,9vw,170px) 0;background:#122a49;color:#f6fcff}
 .ellipses{width:min(100%,52svh);left:0}
 .mobileHome{width:min(48vw,21svh);border-width:5px;border-radius:20px}
 .previewLabel{bottom:-7px;font-size:14px}
-#results .stat{padding:18px 0}
+#channelMetrics .stat{padding:18px 0}
 }
 
 .profileSheet{background:linear-gradient(115deg,#fff,#f0f6fc);color:#172f51}
@@ -493,14 +493,14 @@ body .folioLabel h1{font:850 clamp(16px,1.36vw,26px)/1 var(--title)!important;le
  body .folioLabel h1{font-size:14px!important}
 }
 @media(max-width:359px){.coverTools{font-size:12px;gap:7px}.folioLabel svg{width:16px}}
-body.inCover:not(.calm) .profileSheet{position:fixed;top:0;left:0;width:100%;height:100svh;overflow:hidden;pointer-events:none;will-change:transform;visibility:hidden}
-body.inCover:not(.calm) #profile{min-height:100svh}
+body.inCover:not(.calm) .highlightSheet{position:fixed;top:0;left:0;width:100%;height:100svh;overflow:hidden;pointer-events:none;will-change:transform;visibility:hidden}
+body.inCover:not(.calm) #results{min-height:100svh}
 .inCover header:not(:focus-within){visibility:hidden;transform:translateY(-110%)}
-#profile{position:relative;margin-top:-100svh;scroll-margin-top:-64px;pointer-events:none}
+#results{position:relative;margin-top:-100svh;scroll-margin-top:-64px;pointer-events:none}
 .profileSheet{min-height:100svh;transform-origin:50% 50svh;pointer-events:auto}
 body .profileSheet{padding:clamp(82px,10svh,135px) 0 48px}
 .calm .prologue{height:100svh}
-.calm #profile{margin-top:0}
+.calm #results{margin-top:0}
 @media(min-width:901px){
 .profileSheet .cvGrid{gap:4svh 4vw}
 .profileSheet .portrait{width:min(72%,300px,35svh)}
@@ -552,10 +552,10 @@ body .profileSheet{padding:clamp(82px,10svh,135px) 0 48px}
  .profileSheet .cvGrid{gap:15px 4%}
 }
 </style><style>
-#results .reach{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin:24px 0 clamp(28px,5vw,70px)}
-#results .total{font:850 clamp(60px,10vw,164px)/1 var(--title);letter-spacing:-.065em;margin:0}
-#results .reach strong{display:block;font:700 clamp(32px,4.4vw,76px)/1 var(--title);letter-spacing:-.05em}
-#results .reach p{margin:12px 0 0;color:#d5e4f5;font-size:clamp(15px,1.15vw,19px)}
+#channelMetrics .reach{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin:24px 0 clamp(28px,5vw,70px)}
+#channelMetrics .total{font:850 clamp(60px,10vw,164px)/1 var(--title);letter-spacing:-.065em;margin:0}
+#channelMetrics .reach strong{display:block;font:700 clamp(32px,4.4vw,76px)/1 var(--title);letter-spacing:-.05em}
+#channelMetrics .reach p{margin:12px 0 0;color:#d5e4f5;font-size:clamp(15px,1.15vw,19px)}
 .channels{border-bottom:1px solid #ffffff36}
 .socialRow{display:grid;grid-template-columns:25% 28% 25% 22%;align-items:center;border-top:1px solid #ffffff36;padding:22px 0;font-size:clamp(16px,1.42vw,25px)}
 .socialRow a{display:flex;align-items:center;gap:10px;width:max-content;border-radius:99px;padding:11px 18px;border:1px solid #9adfde6e;font-size:clamp(16px,1.14vw,20px);font-weight:700;transition:background .2s,color .2s}
@@ -565,7 +565,7 @@ body .profileSheet{padding:clamp(82px,10svh,135px) 0 48px}
 .socialRow>span{text-align:right;color:#93dfde}
 .socialRow small{color:#acc6d7;font-size:14px;display:block}
 .socialRow strong{font-size:1.28em}
-#results .note{font-size:15px;line-height:1.65;margin:20px 0}
+#channelMetrics .note{font-size:15px;line-height:1.65;margin:20px 0}
 #projects,#banners{padding:0;position:relative;overflow:visible;scroll-margin-top:-64px}
 #projects{background:linear-gradient(170deg,#f4f8fd 0%,#e3eef8 75%,#f8faff);height:485svh;color:#10294d}
 .showPin,.coverPin{height:100svh;min-height:440px;position:sticky;top:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(84px,13svh,150px) 0 6svh;gap:3svh}
@@ -625,9 +625,9 @@ body.calm :is(.showPin,.coverPin){position:relative}
 .outLinks a:hover{color:#13777f;border-color:currentColor}
 .endLine{position:absolute;bottom:4vh;left:6%;right:6%;display:flex;justify-content:space-between;font-size:14px}
 @media(max-width:820px){
- #results .reach{align-items:start;flex-direction:column;gap:16px}
- #results .reach strong{font-size:28px}
- #results .reach p{margin-top:5px}
+ #channelMetrics .reach{align-items:start;flex-direction:column;gap:16px}
+ #channelMetrics .reach strong{font-size:28px}
+ #channelMetrics .reach p{margin-top:5px}
  .socialRow{grid-template-columns:1fr 1fr;gap:7px;line-height:1.4}
  .socialRow a{font-size:15px;padding:9px 10px;gap:5px}
  .socialRow>div{text-align:right}
@@ -683,21 +683,159 @@ body.calm :is(.showPin,.coverPin){position:relative}
 .outLinks{flex-wrap:wrap;row-gap:14px}
 .remake .readCase{display:inline-block;margin:12px 0 0;text-decoration:underline;text-underline-offset:4px;font-weight:650}
 @media(max-width:760px){.story .frames{width:min(66vw,32svh);aspect-ratio:1}.profileSheet .cvGrid p,.profileSheet .profileLines span{font-size:12px}.profileSheet .profileLines b{font-size:13px}.profileSheet .profileLines{gap:7px}.profileSheet .cvGrid h3{font-size:19px}.profileSheet .cvGrid h3 small{font-size:12px}.profileSheet .cvGrid h4{font-size:13px}}
-</style></head>
+</style><style>
+/* The first edition retains its blue scroll-driven cover and gallery, with an independent highlights sheet. */
+.highlightSheet{min-height:100svh;transform-origin:50% 50svh;pointer-events:auto;background:linear-gradient(130deg,#f2f8fe,#dceef5);display:flex;align-items:center;color:#10294d;padding:82px 0 48px}
+.highlightInner{width:min(86%,1500px);margin:auto}
+.highlightInner>small{color:#176771;font-weight:750;letter-spacing:.1em}
+.highlightInner h2{font:800 clamp(32px,4.4vw,78px)/1.14 var(--title);letter-spacing:-.055em;margin:14px 0 clamp(28px,6vh,70px)}
+.highlightGrid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,6vw,100px)}
+.highlightGrid article{border-top:1px solid #6d9aa9;padding:clamp(18px,4vh,46px) 0}
+.heroMetric{display:flex;align-items:baseline;gap:10px;color:#155d65;white-space:nowrap}
+.heroMetric b{font:850 clamp(65px,9vw,158px)/1 var(--title);letter-spacing:-.065em}
+.heroMetric span{font-weight:650;font-size:clamp(23px,3vw,45px)}
+.highlightGrid h3{font-size:clamp(20px,2.2vw,36px);margin:24px 0 9px;line-height:1.3}
+.highlightGrid p{font-size:clamp(15px,1.3vw,22px);line-height:1.55;color:#385879}
+.highlightGrid a{display:inline-block;font-weight:700;border-bottom:1px solid;margin-top:12px}
+#profile{position:relative;scroll-margin-top:64px}
+#about>#story,#about>#channelMetrics{margin-inline:calc(50% - 50vw);width:100vw;position:relative}
+#about>#story .pin{padding-top:90px}
+#about>#channelMetrics{padding:clamp(70px,10vw,150px) 0}
+#channelMetrics .wrap>small,#channelMetrics .socialRow small{color:#b9d8e8}
+#channelMetrics .socialRow{position:relative;padding-bottom:28px}
+#channelMetrics .socialRow:after{content:"";position:absolute;bottom:6px;left:0;height:3px;background:#81ced3;width:var(--ratio,100%);border-radius:2px}
+#channelMetrics .socialRow:nth-child(2){--ratio:35.87%}
+#channelMetrics .socialRow:nth-child(3){--ratio:9.23%}
+/* Shared planning diagrams, styled for the first edition rather than the paper edition. */
+.visualPlans,.gameMemo,.words article{--dline:#b9cbdc;--dink:#183b57;--dsoft:#edf4fa;--daccent:#176771;color:var(--dink)}
+.inkIcon{width:28px;height:28px;flex:0 0 auto;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.inkEcho{opacity:.13}
+.visualPlans{background:#f7fbff;border:1px solid #c5d8e7;border-radius:14px;padding:clamp(13px,1.5vw,25px);margin:12px 0 22px;font-size:clamp(13px,.93vw,17px);letter-spacing:-.02em;line-height:1.45}
+.planTabs{display:flex;gap:4px;border-bottom:1px solid var(--dline);margin-bottom:15px}
+.planTabs button{flex:1;padding:10px 4px;color:#526d82;font-size:clamp(12px,1vw,17px);font-weight:650;white-space:nowrap;border-bottom:2px solid transparent}
+.planTabs button[aria-selected=true]{color:#155d65;border-bottom-color:#155d65}
+.planPanel[hidden]{display:none!important}
+.visualPlans h4,.gameMemo h4{font-size:1.12em;font-weight:750;margin:6px 0 11px;line-height:1.3}
+.targetGrid,.painGrid,.storyTargets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.diagramCard{display:grid;grid-template-columns:28px minmax(0,1fr);gap:3px 8px;align-items:center;padding:12px 9px;background:#e7f0f7;border-radius:8px}
+.diagramCard .inkIcon{grid-row:1/3;color:var(--daccent)}
+.diagramCard b{font-weight:700;line-height:1.3}
+.diagramCard small{grid-column:2!important;font-size:.82em!important;color:#536d7f!important;line-height:1.35}
+.painGrid .diagramCard{background:#f7e8e2;color:#804d40}
+.painGrid .inkIcon{color:#9c6655}
+.intentNote,.gameLoop{display:flex;align-items:center;gap:10px;border-top:1px solid var(--dline);padding-top:10px;margin-top:12px}
+body .visualPlans :is(p,.stateNote),body .gameMemo p{font-size:clamp(13px,1vw,17px);line-height:1.55;margin:4px 0;max-width:none}
+.fixHead,.fixRow,.menuProposal{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:8px;align-items:center}
+.fixHead{padding:3px 7px 7px;font-weight:750;color:var(--daccent);font-size:13px}
+.fixList{display:grid;gap:7px}
+.fixRow>div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 7px;align-items:center;min-height:49px;padding:8px;background:#f4e8e3;border-radius:7px;color:#74493e}
+.fixRow>div:last-child{background:#dcefeb;color:#175e64}
+.fixRow>div .inkIcon{width:23px;height:23px;grid-row:1/3}
+.fixRow>.inkIcon,.menuProposal>.inkIcon{width:100%;color:#56818f}
+.fixRow b{font-size:clamp(12px,1vw,16px);line-height:1.3;font-weight:650}
+.fixRow small{grid-column:2;font-size:11px!important;color:#34616b!important;line-height:1.3}
+.fixRow.resolved>div:first-child b{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#9b7269}
+.fixRow.pending>div:last-child{background:#e7ebf1;color:#536984}
+.diagramFlow,.processLine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.flowStep,.processLine>span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px;background:var(--dsoft);border-radius:7px;position:relative}
+.flowStep b,.processLine b{font-size:.91em;line-height:1.3}
+.flowStep small{font-size:11px!important;color:var(--daccent)!important;align-self:start;padding-left:5px}
+.flowStep .inkIcon,.processLine .inkIcon{color:var(--daccent)}
+.processLine{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lookNote{display:flex;gap:14px;align-items:center;padding:13px 0;margin:12px 0;border-block:1px solid var(--dline)}
+.lookNote h4{margin:0}
+.swatches{display:flex;gap:2px;flex-shrink:0}
+.swatches i{width:clamp(18px,2vw,30px);height:clamp(30px,3vw,45px);background:var(--swatch);border:1px solid #0001;border-radius:4px}
+.menuProposal{margin:12px 0}
+.menuProposal>div{padding:8px;background:#e8f0f7;border-radius:8px}
+.menuProposal strong{display:block;font-size:1.5em;color:var(--daccent)}
+.menuProposal span{display:inline-block;margin:2px;font-size:11px;padding:3px 5px;border:1px solid #b9cbdc;border-radius:4px}
+#about .remake{display:block}
+.redesignNotes{width:min(88%,1580px);margin:clamp(40px,7vh,90px) auto 0;padding:30px 0 0;border-top:1px solid #ffffff44;display:grid;grid-template-columns:25% 71%;gap:4%;align-items:start}
+.redesignNotes h3{font-size:clamp(28px,3.5vw,60px);line-height:1.2;margin:10px 0}
+.redesignNotes>div:first-child small{color:#a4e3e5}
+.redesignNotes .visualPlans{margin:0;max-width:1000px}
+.redesignNotes .diagramFlow{grid-template-columns:repeat(6,minmax(0,1fr))}
+body #story .storyHeading{font-size:clamp(25px,2.75vw,48px);margin:10px 0 15px;line-height:1.2;letter-spacing:-.045em}
+#story .storyTargets .diagramCard{background:#e1ecf4}
+.storyTraits,.storyProblems,.gameMeta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.storyTraits span,.storyProblems span,.gameMeta span{border:1px solid #aabfd0;border-radius:6px;padding:6px 9px;font-size:clamp(12px,1vw,16px);line-height:1.3}
+.storyProblems span{color:#8e5146;background:#faece4}
+.storyFilm{display:grid;grid-template-columns:1fr 17px 1fr 17px 1fr;gap:5px;align-items:center;margin:16px 0}
+.storyFilm>div,.storyNumbers>div{display:grid;justify-items:center;text-align:center;padding:10px 5px;background:#e3f0f3;border-radius:8px;gap:5px}
+.storyFilm small,.storyNumbers small{font-size:12px!important}
+.storyFilm i{font-style:normal;text-align:center}
+.storyLoop{display:flex;align-items:center;gap:9px;background:#e3f0f3;border-radius:8px;padding:8px;font-weight:650;font-size:clamp(12px,1.1vw,17px)}
+.storyNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.storyNumbers b{font:800 clamp(24px,3vw,50px)/1.2 var(--title);color:#155d65}
+#story .storyCaption{font-size:clamp(13px,1.05vw,18px)!important;line-height:1.5!important;margin:12px 0}
+#story .words article button{border:1px solid #466c87;border-radius:30px;padding:8px 16px;font-weight:700}
+#about .gameChapter{position:relative;min-height:0;height:210svh;margin-inline:calc(50% - 50vw);width:100vw;scroll-margin-top:64px;padding:0;border:0;overflow:clip}
+.gameStage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;background:#081931}
+.gameStrip{width:200vw;height:100%;display:flex;will-change:transform}
+#about .gamePane{position:relative;flex:0 0 100vw;width:100vw;height:100%;min-height:0;margin:0;box-sizing:border-box}
+#about .gameScreen.playcase{padding:20px 0 24px;margin:0;width:100vw}
+#about .gameScreen .gameIntro{gap:18px}
+.gameIntro .goNote{color:#b0e9ee;border-bottom:1px solid;padding:7px 0;font-weight:700}
+.gameExplain{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,51fr);gap:4%;align-items:center;padding:24px 5%;background:linear-gradient(125deg,#102c4b,#1b4357)}
+.gameClip{display:grid;gap:9px;justify-items:start}
+#about .gameClip .backPlay{position:relative;inset:auto;width:100%;aspect-ratio:16/9;overflow:hidden;z-index:1;border-radius:12px;background-position:center;background-size:cover}
+.gameClip .backPlay video{width:100%;height:100%;display:block;object-fit:contain}
+.gameClip .pausePlay{position:static;color:#dbedf5}
+.gameMemo{padding:clamp(15px,2vw,30px);background:#f6faff;border-radius:15px;min-width:0}
+.gameMemo>small{color:#176771!important}
+.gameMemo h3{font-size:clamp(23px,2.2vw,37px);line-height:1.2;letter-spacing:-.04em;margin:8px 0}
+.gameMemo .gameLoop{font-size:clamp(12px,1.03vw,16px)}
+.gameMemo .cta{display:inline-block;color:#176771;border:1px solid #176771;background:transparent;padding:6px 12px;border-radius:30px;margin-top:10px}
+body.calm #about .gameChapter{height:auto;overflow:visible}
+body.calm .gameStage{position:relative;top:0;height:auto;overflow:visible}
+body.calm .gameStrip{display:block;width:100%;height:auto;transform:none!important}
+body.calm #about .gamePane{height:auto;min-height:80svh}
+body.calm .gameExplain{padding:38px 5%}
+@media(max-width:900px){
+ #about .gameChapter{height:auto;overflow:visible}
+ .gameStage{position:relative;top:0;height:auto;overflow:visible}
+ .gameStrip{display:block;width:100%;height:auto;transform:none!important}
+ #about .gamePane{height:auto;min-height:0}
+ #about .gameScreen.playcase{padding:35px 0}
+ .gameExplain{grid-template-columns:1fr;padding:30px 5%;gap:20px}
+ .redesignNotes{grid-template-columns:1fr;gap:14px;margin-top:32px}
+ .redesignNotes .diagramFlow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .highlightSheet{padding:64px 0 18px}
+ .highlightGrid{gap:15px;grid-template-columns:1fr}
+ .highlightGrid article{padding:9px 0}
+ .heroMetric b{font-size:clamp(48px,12vw,75px)}
+ .highlightGrid h3{margin:8px 0 2px;font-size:20px}
+ .highlightGrid p{margin:3px 0;font-size:14px}
+ .highlightGrid a{margin-top:4px;font-size:14px}
+ .highlightInner h2{margin:6px 0 16px}
+ #about>#story .pin{padding-top:65px;min-height:730px}
+ #story .storyHeading{font-size:24px}
+ #story .diagramCard{padding:7px}
+ #story .storyFilm>div{padding:6px 3px}
+ #story .storyCaption{font-size:13px!important}
+ .storyTraits,.storyProblems{gap:4px}
+ .storyTraits span,.storyProblems span{padding:4px 6px}
+}
+
+</style>
+</head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#profile">소개</a><a href="#results">성과</a><a href="#story">기획</a><a href="#projects">작품</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#banners">배너</a><a href="#news">카드뉴스</a></nav><button id="motion">모션 끄기</button></header>
 <main><section class="prologue" aria-label="박세진 디자인 포트폴리오">
 <div class="aperture">
 <div class="nightWash"></div><div class="lens"><div class="field" inert><img alt="" draggable="false" src="folio/news28.webp"><img alt="" draggable="false" data-k="b4"><img alt="" draggable="false" src="art/p0.webp"><img alt="" draggable="false" data-k="b3"><img alt="" draggable="false" src="art/p1.webp"><img alt="" draggable="false" data-k="b7"><img alt="" draggable="false" src="art/p3.webp"><img alt="" draggable="false" data-k="b5"><img alt="" draggable="false" src="art/p4.webp"><img alt="" draggable="false" src="folio/news16.webp"><img alt="" draggable="false" src="art/p5.webp"><img alt="" draggable="false" data-k="b10"><img alt="" draggable="false" data-k="five"><img alt="" draggable="false" data-k="b1"><img alt="" draggable="false" src="art/p6.webp"><img alt="" draggable="false" src="folio/news12.webp"><img alt="" draggable="false" src="art/dyson.webp"><img alt="" draggable="false" data-k="b8"><img alt="" draggable="false" src="folio/news22.webp"><img alt="" draggable="false" data-k="b0"><img alt="" draggable="false" data-k="b9"><img alt="" draggable="false" src="art/p2.webp"><img alt="" draggable="false" src="folio/news26.webp"><img alt="" draggable="false" src="folio/news34.webp"><img alt="" draggable="false" src="folio/news30.webp"></div>
 </div><div class="folioLabel"><svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><rect transform="rotate(0)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(45)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(90)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(135)" x="-3" y="-19" width="6" height="38"/></svg><h1>SEJIN PARK</h1></div>
-<div class="coverTools"><button id="introMotion">모션 끄기</button><a href="#profile">소개 바로가기 ↗</a></div>
+<div class="coverTools"><button id="introMotion">모션 끄기</button><a href="#results">성과 바로가기 ↗</a></div>
 <button class="unseal" aria-label="작품을 원형으로 모아 보기"><span>SCROLL</span><svg viewBox="0 0 52 62" aria-hidden="true"><path d="M26 1V58M5 36L26 58L47 36" stroke="currentColor" stroke-width="3.8" fill="none"/></svg></button>
-</div></section><div id="profile"><section class="profileSheet"><div class="wrap resume"><div class="identity"><div class="portrait"><img src="sejin.webp" alt="박세진" width="413" height="531"></div><h2>박세진 <small>Sejin Park</small></h2><p>관찰에서 설계로, 실행에서 성과로. 콘텐츠의 반응을 관찰하고, 기획부터 구현과 검증까지 직접 실행합니다.</p></div><div class="cvGrid">
+</div></section><div id="results"><section class="highlightSheet"><div class="wrap highlightInner"><small>HIGHLIGHTS / 주요 성과</small><h2>숫자로 증명되는 실행력</h2><div class="highlightGrid"><article><div class="heroMetric"><b id="highlightTotal">465.2만</b><span>회</span></div><h3>콘텐츠 반응과 검증</h3><p>세 채널 누적 조회수 추정치<br>2개월 만에 유튜브 구독자 5,000명</p><a href="#story">이슬이 운영 기록 ↗</a></article><article><div class="heroMetric"><b>1</b><span>건 납품</span></div><h3>기획부터 실제 구현까지</h3><p>서울와인 리디자인<br>시안 확정부터 반응형 웹 납품까지</p><a href="#case2">납품 프로젝트 ↗</a></article></div></div></section></div><div id="profile"><section class="profileSheet"><div class="wrap resume"><div class="identity"><div class="portrait"><img src="sejin.webp" alt="박세진" width="413" height="531"></div><h2>박세진 <small>Sejin Park</small></h2><p>관찰에서 설계로, 실행에서 성과로. 콘텐츠의 반응을 관찰하고, 기획부터 구현과 검증까지 직접 실행합니다.</p></div><div class="cvGrid">
 <div><h3>About <small>기본 정보</small></h3><strong>박세진　Sejin Park</strong><p>웹 디자이너 · UI/UX 디자이너<br>서비스 기획자 · 웹 퍼블리셔</p><h4>Contact</h4><p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a><br><a href="tel:01044756264">010-4475-6264</a></p><h4>Career · 경력사항</h4><ul class="profileLines"><li><time>2026.04 – 2026.09</time><b>비욘드에이전시</b><span>현장 영업 · 일일 최고 판매 실적 다수 기록</span></li><li><time>2024.05 – 2026.03</time><b>독션</b><span>액션연기 강사 · 사무·운영 · 영상 편집</span></li></ul></div>
 <div><h3>Education <small>학력 · 교육</small></h3><ul class="profileLines"><li><time>2020.03 – 2024.02</time><b>수원대학교 연극과</b><span>졸업</span></li><li><time>2017.03 – 2020.02</time><b>대진정보고등학교 인터넷통신과</b><span>졸업</span></li><li><time>2026.09 – 2027.02</time><b>그린컴퓨터아카데미 (성남)</b><span>웹디자인 UI/UX 정규과정 · 수료 예정</span></li></ul></div>
-<div><h3>Certificate <small>자격증</small></h3><ul class="profileLines"><li><time>2014.07</time><b>전자기능사</b></li><li><time>2010.02</time><b>워드프로세서 2급</b></li></ul></div>
+<div><h3>Certificate <small>자격증</small></h3><ul class="profileLines"><li><time>2026.12</time><b>GTQ 포토샵 1급</b></li><li><time>2014.07</time><b>전자기능사</b></li><li><time>2010.02</time><b>워드프로세서 2급</b></li></ul></div>
 <div><h3>Skills <small>기술과 도구</small></h3><strong>Design</strong><p>Figma · Photoshop · Illustrator · Premiere Pro</p><strong>Frontend</strong><p>HTML · CSS · JavaScript</p><strong>Tools</strong><p>GSAP · Git · GitHub · VS Code</p><strong>AI</strong><p>Gemini · GPT · Claude · 뮤즈AI · 구글에이전트 · Google Flow · Kling AI · Newtake AI</p></div>
 </div></div></section></div>
-<section id="results" class="metrics"><div class="wrap"><small>천방지축 이슬이　/　채널 운영 기록</small><div class="bar"><h2>숫자로 증명되는 실행력</h2></div>
+<section id="channelMetrics" class="metrics"><div class="wrap"><small>천방지축 이슬이　/　채널 운영 기록</small><div class="bar"><h2>채널별 운영 성과</h2></div>
 <div class="reach"><div><div class="total"><b id="combined">465.2만</b><span>회</span></div><p>세 채널 누적 조회수 추정치</p></div>
 <div><strong>약 <b id="audience">6,642</b>명</strong><p>구독자와 팔로워 합계 · 채널 간 중복 포함</p></div></div>
 <div class="channels"><div class="socialRow"><a href="https://www.youtube.com/@천방지축이슬이" target="_blank" rel="noopener" aria-label="천방지축 이슬이 YouTube 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e22"/><path d="M10 8L16 12L10 16Z" fill="white"/></svg>YouTube <span>↗</span></a><div><small>조회수</small><strong>3,205,831회</strong></div><b>2개월 만에 구독자 5,000명 달성</b><span></span></div><div class="socialRow"><a href="https://www.instagram.com/eeseul_ll/" target="_blank" rel="noopener" aria-label="천방지축 이슬이 Instagram 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".4"/></g></svg>Instagram <span>↗</span></a><div><small>조회수</small><strong>약 115만 회</strong></div><b>팔로워 1,027명</b><span></span></div><div class="socialRow"><a href="https://www.tiktok.com/@eeseul2" target="_blank" rel="noopener" aria-label="천방지축 이슬이 TikTok 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2h4c0 3 2 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg>TikTok <span>↗</span></a><div><small>조회수</small><strong>약 29.6만 회</strong></div><b>팔로워 615명</b><span>좋아요 5,782개</span></div></div>
@@ -712,15 +850,16 @@ body.calm :is(.showPin,.coverPin){position:relative}
 <div class="wrap railHead"><div><small>SELECTED WORKS</small><h2>작품 둘러보기</h2></div><div class="railKeys"><button aria-label="이전 작품">←</button><span id="workCount">01 / 07</span><button aria-label="다음 작품">→</button></div></div>
 <div class="strip" aria-label="프로젝트 7개"></div><div class="wrap railFoot"><span class="dots"></span><a href="#case0">성수팝부터 자세히 보기 ↓</a></div>
 </div></section><section id="about" class="wrap about"><small>CASE STUDIES　/　웹 · 앱 · 게임</small><h2>프로젝트별 설계 과정</h2></section>
-<section id="work" class="work"><div class="wrap showroom"><div><small>WEB DESIGN</small><h2>랜딩페이지</h2><div class="choice"></div></div><div aria-live="polite" class="single"></div></div></section>
+<section id="banners" class="collection"><div class="coverPin"><div class="wrap"><div><small>02　/　CAMPAIGN DESIGN</small><h2>배너 디자인</h2></div><small id="bannerCount">01 / 19</small></div><div class="posterWall"></div><div class="bannerUI"><h3 aria-live="polite" id="bannerName"></h3><div><button data-by="-1" aria-label="이전 배너">←</button><input id="bannerRange" type="range" min="0" max="18" value="0" aria-label="배너 선택"><button data-by="1" aria-label="다음 배너">→</button></div><button id="posterOpen">크게 보기 ↗</button></div></div></section><section id="work" class="work"><div class="wrap showroom"><div><small>WEB DESIGN</small><h2>랜딩페이지</h2><div class="choice"></div></div><div aria-live="polite" class="single"></div></div></section>
 <div id="archive"></div>
 <section id="details" class="collection"><div class="wrap showroom"><div><small>01　/　PRODUCT DESIGN</small><h2>상세페이지</h2><div class="choice"></div></div><div aria-live="polite" class="single"></div></div></section>
-<section id="banners" class="collection"><div class="coverPin"><div class="wrap"><div><small>02　/　CAMPAIGN DESIGN</small><h2>배너 디자인</h2></div><small id="bannerCount">01 / 19</small></div><div class="posterWall"></div><div class="bannerUI"><h3 aria-live="polite" id="bannerName"></h3><div><button data-by="-1" aria-label="이전 배너">←</button><input id="bannerRange" type="range" min="0" max="18" value="0" aria-label="배너 선택"><button data-by="1" aria-label="다음 배너">→</button></div><button id="posterOpen">크게 보기 ↗</button></div></div></section><section id="news" class="collection"><div class="wrap"><small>03　/　SOCIAL CONTENT</small><h2>카드뉴스</h2><div class="newsDesk"><div class="newsFan"></div><div class="newsList"></div></div></div></section></main>
+<section id="news" class="collection"><div class="wrap"><small>03　/　SOCIAL CONTENT</small><h2>카드뉴스</h2><div class="newsDesk"><div class="newsFan"></div><div class="newsList"></div></div></div></section></main>
 <footer id="contact"><div class="signOff">
 <small>CONTACT</small><h2>관찰에서 설계로,<br><em>실행에서 성과로.</em></h2>
 <p>콘텐츠에서 사람들의 반응을 관찰하고, 웹과 앱에서는 그 관찰을 바탕으로 경험을 설계합니다.<br>기획부터 구현과 검증까지 직접 실행하며 더 나은 결과를 만듭니다.</p>
 <div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><a href="tel:01044756264">010-4475-6264</a><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=24"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=25"></script></body></html>
+
 
