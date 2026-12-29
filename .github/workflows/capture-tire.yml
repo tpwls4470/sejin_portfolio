@@ -21,17 +21,19 @@ jobs:
           persist-credentials: false
       - name: Install browser and recording tools
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright @ffmpeg-installer/ffmpeg
           npx playwright install --with-deps chromium
-          ffmpeg -version
+          node -p "require('@ffmpeg-installer/ffmpeg').path"
       - name: Play actual game and capture
         run: |
           python3 -m http.server 4173 --directory tire-src > /tmp/tire-http.log 2>&1 &
           node .github/capture-tire.cjs
+          FFMPEG=$(node -p "require('@ffmpeg-installer/ffmpeg').path")
           START=$(cat /tmp/tire-start)
-          ffmpeg -y -ss "$START" -i /tmp/tire-raw.webm -t 13 -an -c:v libvpx-vp9 -b:v 1100k -crf 32 -pix_fmt yuv420p -vf 'fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2' preview/tire-play-71067f3.webm
-          ffmpeg -y -ss 3 -i preview/tire-play-71067f3.webm -frames:v 1 -q:v 3 preview/tire-play-71067f3.jpg
-          ffprobe -v error -show_entries format=duration,size -of json preview/tire-play-71067f3.webm
+          "$FFMPEG" -y -ss "$START" -i /tmp/tire-raw.webm -t 13 -an -c:v libvpx-vp9 -b:v 1100k -crf 32 -pix_fmt yuv420p -vf 'fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2' preview/tire-play-71067f3.webm
+          "$FFMPEG" -y -ss 3 -i preview/tire-play-71067f3.webm -frames:v 1 -q:v 3 preview/tire-play-71067f3.jpg
+          test -s preview/tire-play-71067f3.webm
+          test -s preview/tire-play-71067f3.jpg
       - name: Save capture to temporary branch
         run: |
           git config user.name "github-actions[bot]"
