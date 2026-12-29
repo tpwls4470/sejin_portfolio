@@ -322,7 +322,7 @@ function highlight(){
  const n=boxes.findIndex(b=>{let r=b.getBoundingClientRect();return r.top<innerHeight*.48&&(r.bottom>innerHeight*.48||(b.id==='story'&&$('#channelMetrics').getBoundingClientRect().bottom>innerHeight*.48))})
  if(currentCase===n)return;currentCase=n
  caseLinks.forEach((a,i)=>a.classList.toggle('chosen',n===i))
- if(n!==-1)menu.scrollLeft=caseLinks[n].offsetLeft-menu.clientWidth/2+caseLinks[n].clientWidth/2
+ if(n!==-1&&menu.scrollWidth>menu.clientWidth+1)menu.scrollLeft=caseLinks[n].offsetLeft-menu.clientWidth/2+caseLinks[n].clientWidth/2
 }
 addEventListener('scroll',highlight,{passive:true});highlight()
 
@@ -529,22 +529,20 @@ function gallery(id,items,render){
 const landingRoot=$('#work'),landingShow=landingRoot.querySelector('.showroom'),landingNav=landingShow.querySelector('.choice'),landingStage=landingShow.querySelector('.single')
 landingRoot.classList.add('landingJourney')
 landingNav.classList.add('brandRail')
-landingStage.innerHTML='<div class="landingHud"><span class="landingCount">01 / 05</span><div class="landingMeter" aria-hidden="true"><i></i></div><a class="landingVisit" target="_blank" rel="noopener">사이트 열기 ↗</a></div><div class="landingFrame"><div class="landingLoading">랜딩페이지 준비 중…</div></div><div class="landingFoot"><span>화면 안: 드래그 · 스크롤 · 클릭으로 체험<br>화면 밖: 포트폴리오 전체 스크롤</span><span class="landingPercent" aria-live="off">0%</span></div>'
+landingStage.innerHTML='<div class="landingHud"><span class="landingCount">01 / 05</span><div class="landingMeter" aria-hidden="true"><i></i></div><a class="landingVisit" target="_blank" rel="noopener">사이트 열기 ↗</a></div><div class="landingFrame"><div class="landingLoading">랜딩페이지 준비 중…</div></div><div class="landingFoot"><span>화면 안: 스크롤 · 드래그 · 클릭으로 체험<br>화면 밖: 다음 포트폴리오 섹션으로 이동</span><span class="landingPercent" aria-live="off">0%</span></div>'
 const landingViewport=landingStage.querySelector('.landingFrame'),landingCache=new Map()
-let landingAt=-1,landingRatio=0,landingManual=0,outerY=-1,innerSyncY=null
+let landingAt=-1,landingRatio=0
 function landingProgress(q){
  landingRatio=Math.max(0,Math.min(1,q))
  landingStage.querySelector('.landingMeter i').style.width=landingRatio*100+'%'
  landingStage.querySelector('.landingPercent').textContent=Math.round(landingRatio*100)+'%'
 }
-function landingTravel(){return Math.max(1,landingRoot.offsetHeight-landingShow.offsetHeight)}
-function syncOuterFromFrame(i,q){
- if(calm||landingAt!==i)return
- const r=landingRoot.getBoundingClientRect(),header=$('header').offsetHeight
- // The sticky stage remains visually stationary; the portfolio's scrollbar resumes from the same preview position.
- const y=r.top+scrollY-header+landingTravel()*(i+.035+.93*q)/5
- innerSyncY=Math.round(y);outerY=innerSyncY
- if(Math.abs(scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'})
+function refreshLandingPosition(){
+ const f=landingCache.get(landingAt);if(!f||f.dataset.loaded!=='true')return
+ try{
+  const root=f.contentDocument.scrollingElement,max=Math.max(0,root.scrollHeight-f.contentWindow.innerHeight)
+  landingProgress(max?root.scrollTop/max:0)
+ }catch{}
 }
 function landingInteractive(t){
  if(!t?.closest)return false
@@ -562,21 +560,9 @@ function setupLandingDrag(f,i){
  style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important;overscroll-behavior:contain!important}body{overscroll-behavior:contain!important}::-webkit-scrollbar{display:none!important}html.portfolio-dragging,html.portfolio-dragging *{user-select:none!important;cursor:grabbing!important}'
  d.head.append(style)
  let drag=null,suppressClick=false
- const begin=()=>{f._manual=true;f._drivenTo=null}
- function readPosition(){
-  if(i!==landingAt)return
-  const max=Math.max(0,root.scrollHeight-w.innerHeight)
-  if(!max)return
-  if(f._drivenTo!==null&&f._drivenTo!==undefined&&Math.abs(root.scrollTop-f._drivenTo)<4){f._drivenTo=null;return}
-  if(!f._manual)return
-  const q=Math.max(0,Math.min(1,root.scrollTop/max));landingProgress(q);syncOuterFromFrame(i,q)
-  if(!calm&&q>.76&&i<4)landingFrame(i+1)
- }
+ function readPosition(){if(i===landingAt)refreshLandingPosition()}
  w.addEventListener('scroll',readPosition,{passive:true})
- d.addEventListener('wheel',begin,{passive:true,capture:true})
- d.addEventListener('keydown',begin,true)
  d.addEventListener('pointerdown',e=>{
-  begin()
   if(e.pointerType!=='mouse'||e.button!==0||landingInteractive(e.target))return
   drag={y:e.clientY,x:e.clientX,top:root.scrollTop,id:e.pointerId,moved:false}
  },true)
@@ -593,65 +579,40 @@ function setupLandingDrag(f,i){
  function end(e){if(!drag||drag.id!==e.pointerId)return;suppressClick=drag.moved;drag=null;d.documentElement.classList.remove('portfolio-dragging');if(suppressClick)setTimeout(()=>suppressClick=false,180)}
  d.addEventListener('pointerup',end,true);d.addEventListener('pointercancel',end,true)
  d.addEventListener('dragstart',e=>{if(drag)e.preventDefault()},true)
- d.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}else begin()},true)
- const sync=()=>{if(i===landingAt&&!f._manual)driveLanding()}
+ d.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}},true)
+ const sync=()=>{if(i===landingAt)refreshLandingPosition()}
  const watcher=new ResizeObserver(sync);watcher.observe(d.documentElement);if(d.body)watcher.observe(d.body);f._landingWatcher=watcher
  d.fonts?.ready.then(sync);setTimeout(sync,400);setTimeout(sync,1200)
 }
 function landingFrame(i){
  if(landingCache.has(i))return landingCache.get(i)
  const f=document.createElement('iframe');f.src=sites[i];f.title=projects[i][1]+' 실제 랜딩페이지';f.width=1920;f.height=1080;f.tabIndex=-1;f.loading='eager';f.setAttribute('aria-hidden','true');f.inert=true
- f.style.visibility='hidden';f._manual=false;f._drivenTo=null
- f.onload=()=>{f.dataset.loaded='true';try{setupLandingDrag(f,i)}catch{};if(i===landingAt)driveLanding()}
+ f.style.visibility='hidden'
+ f.onload=()=>{f.dataset.loaded='true';try{setupLandingDrag(f,i)}catch{};if(i===landingAt){landingViewport.querySelector('.landingLoading').hidden=true;refreshLandingPosition()}}
  landingViewport.append(f);landingCache.set(i,f)
  return f
 }
-function driveLanding(){
- if(landingAt<0)return
- const f=landingCache.get(landingAt);if(!f||f.dataset.loaded!=='true')return
- landingViewport.querySelector('.landingLoading').hidden=true
- if(f._manual)return
- try{
-  const win=f.contentWindow,root=f.contentDocument.scrollingElement
-  if(!root)return
-  const distance=Math.max(0,root.scrollHeight-win.innerHeight),y=Math.round(distance*landingRatio)
-  if(Math.abs(root.scrollTop-y)>2){f._drivenTo=y;win.scrollTo({top:y,behavior:'instant'})}
- }catch{}
-}
-function chooseLanding(i,q,force=false){
- const changed=landingAt!==i
- if(changed){
-  landingAt=i
-  landingNav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
-  landingStage.querySelector('.landingCount').textContent=String(i+1).padStart(2,'0')+' / 05'
-  landingStage.querySelector('.landingVisit').href=sites[i]
-  landingStage.querySelector('.landingVisit').setAttribute('aria-label',projects[i][1]+' 실제 사이트 새 창 열기')
-  const active=landingFrame(i)
-  landingCache.forEach((f,k)=>{const on=k===i;f.style.visibility=on?'visible':'hidden';f.inert=!on;f.tabIndex=on?0:-1;f.setAttribute('aria-hidden',String(!on));if(!on&&Math.abs(k-i)>1){f._landingWatcher?.disconnect();f.remove();landingCache.delete(k)}})
-  active.style.visibility='visible';active.inert=false;active.tabIndex=0;active.setAttribute('aria-hidden','false');active._manual=false
-  landingViewport.querySelector('.landingLoading').hidden=active.dataset.loaded==='true'
- }
- const active=landingCache.get(i)
- if(force&&active)active._manual=false
- if(active?._manual&&!changed&&!force)return
- landingProgress(q)
- if(!calm&&q>.76&&i<4)landingFrame(i+1)
- driveLanding()
+function chooseLanding(i){
+ if(landingAt===i)return
+ landingAt=i
+ landingNav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ landingStage.querySelector('.landingCount').textContent=String(i+1).padStart(2,'0')+' / 05'
+ landingStage.querySelector('.landingVisit').href=sites[i]
+ landingStage.querySelector('.landingVisit').setAttribute('aria-label',projects[i][1]+' 실제 사이트 새 창 열기')
+ const active=landingFrame(i)
+ landingCache.forEach((f,k)=>{const on=k===i;f.style.visibility=on?'visible':'hidden';f.inert=!on;f.tabIndex=on?0:-1;f.setAttribute('aria-hidden',String(!on));if(!on&&Math.abs(k-i)>1){f._landingWatcher?.disconnect();f.remove();landingCache.delete(k)}})
+ active.style.visibility='visible';active.inert=false;active.tabIndex=0;active.setAttribute('aria-hidden','false')
+ landingViewport.querySelector('.landingLoading').hidden=active.dataset.loaded==='true'
+ landingProgress(0);refreshLandingPosition()
 }
 function landingScroll(){
+ if(landingAt>=0)return
  const r=landingRoot.getBoundingClientRect()
- if(r.top>innerHeight+250||r.bottom<0)return
- if(calm){if(landingAt!==landingManual)chooseLanding(landingManual,0,true);return}
- const y=scrollY,headerHeight=$('header').offsetHeight
- if(innerSyncY!==null&&Math.abs(y-innerSyncY)<3){outerY=y;innerSyncY=null;return}
- const moved=Math.abs(y-outerY)>2;outerY=y;innerSyncY=null
- const raw=Math.min(4.999999,Math.max(0,5*(headerHeight-r.top)/landingTravel()))
- const i=Math.floor(raw),phase=Math.min(1,Math.max(0,(raw-i-.035)/.93))
- chooseLanding(i,phase,moved)
+ if(r.top<innerHeight+250&&r.bottom>0)chooseLanding(0)
 }
 projects.forEach((p,i)=>{
  const btn=document.createElement('button');btn.type='button';btn.className='brandSelector';btn.innerHTML=landingLogos[i];btn.title=p[1];btn.setAttribute('aria-label',p[1]+' 랜딩페이지 선택');btn.setAttribute('aria-pressed',String(i===0))
- btn.onclick=()=>{landingManual=i;chooseLanding(i,0,true);if(calm)return;const t=landingRoot.getBoundingClientRect().top+scrollY-$('header').offsetHeight+landingTravel()*i/5+2;outerY=t;window.scrollTo({top:t,behavior:'instant'})}
+ btn.onclick=()=>chooseLanding(i)
  landingNav.append(btn)
 })
 // Mouse-dragging the outer area scrolls the portfolio instead of the embedded page.
@@ -661,14 +622,26 @@ landingRoot.addEventListener('pointermove',e=>{if(!outerDrag||outerDrag.id!==e.p
 function endOuter(e){if(!outerDrag||e.pointerId!==outerDrag.id)return;outerSuppress=outerDrag.moved;outerDrag=null;landingRoot.classList.remove('dragging');setTimeout(()=>outerSuppress=false,180)}
 landingRoot.addEventListener('pointerup',endOuter);landingRoot.addEventListener('pointercancel',endOuter)
 landingRoot.addEventListener('click',e=>{if(outerSuppress){e.preventDefault();e.stopImmediatePropagation();outerSuppress=false}},true)
-new ResizeObserver(()=>{landingViewport.style.setProperty('--landingScale',landingViewport.clientWidth/1920);driveLanding()}).observe(landingViewport)
-// Keep the complete opening image at its original ratio and unroll the full page into readable adjacent strips.
+new ResizeObserver(()=>{landingViewport.style.setProperty('--landingScale',landingViewport.clientWidth/1920);refreshLandingPosition()}).observe(landingViewport)
+// Each cut follows an actual content-section boundary measured in the supplied full-size artwork.
+// All source pixels are preserved, and columns are balanced without splitting a content section.
+const detailCuts=[[1000,10000,[0,1360,2451,3120,3797,4958,6255,7385,8739,10000]],[1001,9688,[0,1333,2594,3260,3927,5103,6219,7680,8532,9688]],[1000,11531,[0,1394,2577,4211,5348,6663,8020,9990,11531]],[1000,10000,[0,1300,2560,3780,5020,6220,7460,8640,10000]],[1000,12073,[0,1320,2608,3147,4078,5125,6056,7256,7891,8467,9060,9956,11455,12073]],[1001,11190,[0,1423,2474,3520,4744,5984,6911,7954,9045,9928,11190]],[1000,10000,[0,941,1760,2500,3520,4994,6521,7500,8521,9158,10000]]]
+function detailColumns(bounds){
+ const n=bounds.length-1,total=bounds[n];let best=[1,2],score=Infinity
+ for(let a=1;a<n-1;a++)for(let b=a+1;b<n;b++){
+  const sizes=[bounds[a],bounds[b]-bounds[a],total-bounds[b]]
+  const cost=sizes.reduce((sum,h)=>sum+(h-total/3)**2,0)
+  if(cost<score){score=cost;best=[a,b]}
+ }
+ return [bounds.slice(0,best[0]+1),bounds.slice(best[0],best[1]+1),bounds.slice(best[1])]
+}
 gallery('#details',detailNames.map(n=>n.split(' · ')[0]),(stage,i)=>{
- const name=detailNames[i],src='art/d'+i+'.webp'
- stage.innerHTML='<div class="detailPair"><div class="detailHero"><small>대표 화면</small><button class="print"><img src="art/p'+i+'.webp" alt="'+name+' 대표 이미지"></button></div><div class="detailOverview"><small>전체 구성 · 왼쪽부터 순서대로</small><button class="fullDetail" aria-label="'+name+' 전체 상세페이지 확대"><span class="detailSlices">'+[0,1,2].map(n=>'<span class="detailSlice" style="--slice:'+n+'"><img src="'+src+'" alt="'+(n===0?name+' 전체 상세페이지':'')+'" '+(n?'aria-hidden="true"':'')+'></span>').join('')+'</span></button></div></div><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
- const sample=stage.querySelector('.detailSlice img')
- const fitSlices=()=>{if(sample.naturalWidth&&sample.naturalHeight)stage.querySelector('.detailSlices').style.setProperty('--slice-ratio',sample.naturalWidth/(sample.naturalHeight/3))}
- sample.addEventListener('load',fitSlices,{once:true});if(sample.complete)fitSlices()
+ const name=detailNames[i],src='art/d'+i+'.webp',[w,h,bounds]=detailCuts[i]
+ const columns=detailColumns(bounds).map(col=>'<span class="detailColumn">'+col.slice(0,-1).map((start,j)=>{
+  const height=col[j+1]-start
+  return '<span class="detailSlice" style="--slice-ratio:'+w+'/'+height+';--slice-top:'+(-start/height*100).toFixed(6)+'%"><img src="'+src+'" alt="" aria-hidden="true"></span>'
+ }).join('')+'</span>').join('')
+ stage.innerHTML='<div class="detailPair"><div class="detailHero"><small>대표 화면</small><button class="print" aria-label="'+name+' 전체 상세페이지 확대"><img src="art/p'+i+'.webp" alt="'+name+' 대표 이미지"></button></div><div class="detailOverview"><small>전체 구성 · 왼쪽 열부터 순서대로</small><button class="fullDetail" aria-label="'+name+' 전체 상세페이지 확대"><span class="detailSlices">'+columns+'</span></button></div></div><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
  stage.querySelectorAll('button').forEach(b=>b.onclick=()=>openArt('d'+i,name))
 })
 let totals={
