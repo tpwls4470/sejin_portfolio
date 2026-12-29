@@ -1008,6 +1008,27 @@ body.calm .landingPercent{display:inline}
  #about .caseMenu{padding-inline:24px;scroll-padding-inline:24px}
 }
 </style>
+<style>
+/* Portfolio hierarchy: keep professional experience prominent and make dark case copy less glaring. */
+.profileSheet .cvGrid .careerBlock{grid-column:1/-1;border:1px solid #b8d4dd;border-top:3px solid #25747d;border-radius:12px;background:linear-gradient(120deg,#e5f1f4,#f3f8fc);padding:clamp(18px,2vw,30px);margin-bottom:3px}
+.profileSheet .careerBlock h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin:0 0 18px!important;font-size:clamp(25px,2.15vw,37px);color:#133853}
+.profileSheet .careerBlock h3 small{display:inline;margin:0;font-size:clamp(15px,1.12vw,19px);font-weight:650}
+.profileSheet .careerTimeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
+.profileSheet .careerTimeline li{border-left:2px solid #7fbbc2;padding:2px 0 2px 14px;gap:6px;align-content:start}
+.profileSheet .careerTimeline time{font-size:clamp(13px,.95vw,16px);font-weight:600;color:#315e72}
+.profileSheet .careerTimeline b{font-size:clamp(19px,1.45vw,25px);font-weight:750;color:#143753;letter-spacing:-.03em}
+.profileSheet .careerTimeline span{font-size:clamp(14px,1.03vw,17px);line-height:1.55;color:#35576d;word-break:keep-all}
+#about .remake,#about .playcase{color:#c5d3e2}
+#about .brief h3,#about .gameIntro h3{color:#fff}
+#about .brief p,#about .gameIntro p{color:#bdcfe0}
+#about .brief dd,#about .delta strong,#about .brief a:not(.visitNew),#about .brief .readCase{color:#c5d3e2}
+#about .brief dt{color:#9dbad2}
+#about .switches button{color:#bdcfe0}
+#about .switches button.active,#about .switches button[aria-pressed="true"]{color:#10283b}
+#about .brief a.visitNew,#about .gameIntro .cta{color:#0a2538}
+#about .redesignNotes>div:first-child h3,#about .redesignNotes>div:first-child p,#about .caseReview,#about .gameIntro .pausePlay,#about .gameClip .pausePlay{color:#c5d3e2}
+@media(max-width:600px){.profileSheet .careerTimeline{grid-template-columns:1fr;gap:16px}.profileSheet .careerBlock{padding:18px 16px!important}.profileSheet .careerTimeline b{font-size:20px}.profileSheet .careerTimeline span{font-size:15px}}
+</style>
 </head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#results">성과</a><a href="#profile">소개</a><a href="#projects">작품</a><a href="#story">이슬이</a><a href="#banners">배너</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#news">카드뉴스</a></nav><button id="motion">모션 끄기</button></header>
 <main><section class="prologue" aria-label="박세진 디자인 포트폴리오">
@@ -1016,8 +1037,8 @@ body.calm .landingPercent{display:inline}
 </div><div class="folioLabel"><svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><rect transform="rotate(0)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(45)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(90)" x="-3" y="-19" width="6" height="38"/><rect transform="rotate(135)" x="-3" y="-19" width="6" height="38"/></svg><h1>SEJIN PARK</h1></div>
 <div class="coverTools"><button id="introMotion">모션 끄기</button><a href="#results">성과 바로가기 ↗</a></div>
 <button class="unseal" aria-label="작품을 원형으로 모아 보기"><span>SCROLL</span><svg viewBox="0 0 52 62" aria-hidden="true"><path d="M26 1V58M5 36L26 58L47 36" stroke="currentColor" stroke-width="3.8" fill="none"/></svg></button>
-</div></section><div id="results"><section class="highlightSheet"><div class="wrap highlightInner"><small>HIGHLIGHTS / 주요 성과</small><h2>숫자로 증명되는 실행력</h2><div class="highlightGrid"><article><div class="heroMetric"><b id="highlightTotal">465.2만</b><span>회</span></div><h3>콘텐츠 반응과 검증</h3><p>세 채널 누적 조회수 추정치<br>2개월 만에 유튜브 구독자 5,000명</p><a href="#story">이슬이 운영 기록 ↗</a></article><article><div class="heroMetric"><b>1</b><span>건 납품</span></div><h3>기획부터 실제 구현까지</h3><p>서울와인 리디자인<br>시안 확정부터 반응형 웹 납품까지</p><a href="#case2">납품 프로젝트 ↗</a></article></div></div></section></div><div id="profile"><section class="profileSheet"><div class="wrap resume"><div class="identity"><div class="portrait"><img src="sejin.webp" alt="박세진" width="413" height="531"></div><h2>박세진 <small>Sejin Park</small></h2><p>관찰에서 설계로, 실행에서 성과로. 콘텐츠의 반응을 관찰하고, 기획부터 구현과 검증까지 직접 실행합니다.</p></div><div class="cvGrid">
-<div><h3>About <small>기본 정보</small></h3><strong>박세진　Sejin Park</strong><p>웹 디자이너 · UI/UX 디자이너<br>서비스 기획자 · 웹 퍼블리셔</p><h4>Contact</h4><p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a><br><a href="tel:01044756264">010-4475-6264</a></p><h4>Career · 경력사항</h4><ul class="profileLines"><li><time>2026.04 – 2026.09</time><b>비욘드에이전시</b><span>현장 영업 · 일일 최고 판매 실적 다수 기록</span></li><li><time>2024.05 – 2026.03</time><b>독션</b><span>액션연기 강사 · 사무·운영 · 영상 편집</span></li></ul></div>
+</div></section><div id="results"><section class="highlightSheet"><div class="wrap highlightInner"><small>HIGHLIGHTS / 주요 성과</small><h2>숫자로 증명되는 실행력</h2><div class="highlightGrid"><article><div class="heroMetric"><b id="highlightTotal">465.2만</b><span>회</span></div><h3>콘텐츠 반응과 검증</h3><p>세 채널 누적 조회수 추정치<br>2개월 만에 유튜브 구독자 5,000명</p><a href="#story">이슬이 운영 기록 ↗</a></article><article><div class="heroMetric"><b>1</b><span>건 납품</span></div><h3>기획부터 실제 구현까지</h3><p>서울와인 리디자인<br>시안 확정부터 반응형 웹 납품까지</p><a href="#case2">납품 프로젝트 ↗</a></article></div></div></section></div><div id="profile"><section class="profileSheet"><div class="wrap resume"><div class="identity"><div class="portrait"><img src="sejin.webp" alt="박세진" width="413" height="531"></div><h2>박세진 <small>Sejin Park</small></h2><p>관찰에서 설계로, 실행에서 성과로. 콘텐츠의 반응을 관찰하고, 기획부터 구현과 검증까지 직접 실행합니다.</p></div><div class="cvGrid"><div class="careerBlock"><h3>Career <small>경력사항</small></h3><ul class="profileLines careerTimeline"><li><time>2026.04 – 2026.09</time><b>비욘드에이전시</b><span>현장 영업 · 일일 최고 판매 실적 다수 기록</span></li><li><time>2024.05 – 2026.03</time><b>독션</b><span>액션연기 강사 · 사무·운영 · 영상 편집</span></li></ul></div>
+<div><h3>About <small>기본 정보</small></h3><strong>박세진　Sejin Park</strong><p>웹 디자이너 · UI/UX 디자이너<br>서비스 기획자 · 웹 퍼블리셔</p><h4>Contact</h4><p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a><br><a href="tel:01044756264">010-4475-6264</a></p></div>
 <div><h3>Education <small>학력 · 교육</small></h3><ul class="profileLines"><li><time>2020.03 – 2024.02</time><b>수원대학교 연극과</b><span>졸업</span></li><li><time>2017.03 – 2020.02</time><b>대진정보고등학교 인터넷통신과</b><span>졸업</span></li><li><time>2026.09 – 2027.02</time><b>그린컴퓨터아카데미 (성남)</b><span>웹디자인 UI/UX 정규과정 · 수료 예정</span></li></ul></div>
 <div><h3>Certificate <small>자격증</small></h3><ul class="profileLines"><li><time>2026.12</time><b>GTQ 포토샵 1급</b></li><li><time>2026.09</time><b>운전면허 1종 보통</b></li><li><time>2016.01</time><b>운전면허 2종</b></li><li><time>2014.07</time><b>전자기능사</b></li><li><time>2010.02</time><b>워드프로세서 2급</b></li></ul></div>
 <div><h3>Skills <small>기술과 도구</small></h3><strong>Design</strong><p>Figma · Photoshop · Illustrator · Premiere Pro</p><strong>Frontend</strong><p>HTML · CSS · JavaScript</p><strong>Tools</strong><p>GSAP · Git · GitHub · VS Code</p><strong>AI</strong><p>Gemini · GPT · Claude · 뮤즈AI · 구글에이전트 · Google Flow · Kling AI · Newtake AI</p></div>
@@ -1047,6 +1068,6 @@ body.calm .landingPercent{display:inline}
 <div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><a href="tel:01044756264">010-4475-6264</a><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=31"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=32"></script></body></html>
 
 
