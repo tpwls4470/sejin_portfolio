@@ -253,7 +253,8 @@ function gameCase(box,i,d,order,action){
  box.classList.add('gameChapter')
  const n=i-4, clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/tire-play-71067f3.webm'],posters=['art/deep.jpg','preview/s.jpg','preview/tire-play-71067f3.jpg']
  const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
- box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+action+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button><button class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div><button class="pausePlay">Ⅱ　재생 멈춤</button></div>'+gameNote(i,d,action)+'</div></div></div>'
+ const controls='<div class="gameControls">'+action+'<button type="button" class="pausePlay">Ⅱ　재생 멈춤</button></div>'
+ box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+controls+'</div><button type="button" class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div>'+controls+'</div>'+gameNote(i,d,'')+'</div></div></div>' 
  box.querySelectorAll('.backPlay').forEach(back=>playing.observe(back))
  box.querySelectorAll('.pausePlay').forEach(pause=>pause.onclick=()=>{const back=pause.closest('.gamePane').querySelector('.backPlay'),stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)})
  box.querySelector('.goNote').onclick=()=>{if(calm||innerWidth<=900)box.querySelector('.gameExplain').scrollIntoView({behavior:calm?'instant':'smooth'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-box.querySelector('.gameStage').offsetHeight-64,behavior:'smooth'})}
@@ -1025,7 +1026,21 @@ let scheduled=false
 function refresh(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw()})}}
 function mode(){document.body.classList.toggle('calm',calm);document.documentElement.style.scrollBehavior=calm?'auto':'smooth';$('#motion').textContent=calm?'모션 켜기':'모션 끄기';draw();motionDesign()}
 $('#motion').onclick=()=>{let el=all('main section').find(x=>x===cover?document.body.classList.contains('inCover'):x.getBoundingClientRect().bottom>100);calm=!calm;mode();if(el)(el===sheet?$('#results'):el).scrollIntoView({behavior:'instant'})}
-mode();addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);addEventListener('pageshow',refresh)
+// Complete the first rendered scene synchronously before revealing the initialized page.
+const bootRoot=document.documentElement,bootAtTop=bootRoot.classList.contains('bootAtTop')
+try{
+ if(bootAtTop)scrollTo({top:0,behavior:'instant'})
+ mode()
+ if(location.hash&&location.hash!=='#top'){
+   let entry;try{entry=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}
+   if(entry){entry.scrollIntoView({behavior:'instant'});draw()}
+ }
+}finally{
+ bootRoot.classList.remove('portfolioBoot','bootHome','bootAtTop')
+ if(bootAtTop&&document.readyState!=='complete')addEventListener('load',()=>requestAnimationFrame(()=>{history.scrollRestoration='auto'}),{once:true})
+ else history.scrollRestoration='auto'
+}
+addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);addEventListener('pageshow',refresh)
 for(let i of [0,1,2])fetch('covers'+i+'.json').then(r=>r.json()).then(data=>{Object.assign(covers,data);hydrate()}).catch(async()=>{Object.assign(covers,await(full??=resources()));hydrate()})
 
 if(/^#case[0-6]$/.test(location.hash)) {

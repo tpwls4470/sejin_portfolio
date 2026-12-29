@@ -1,5 +1,15 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>박세진 — 기획부터 디자인, 퍼블리싱까지</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="format-detection" content="telephone=no"><title>박세진 — 기획부터 디자인, 퍼블리싱까지</title>
 <meta name="description" content="박세진의 콘텐츠 기획, UI/UX, 웹 디자인과 퍼블리싱 포트폴리오. 천방지축 이슬이부터 인터랙티브 브랜드 페이지까지.">
+<script>
+(()=>{const root=document.documentElement,home=!location.hash||location.hash==='#top';root.classList.add('portfolioBoot');if(home){root.classList.add('bootHome');const nav=performance.getEntriesByType('navigation')[0];if(nav?.type!=='back_forward'){history.scrollRestoration='manual';root.classList.add('bootAtTop');}}
+window.setTimeout(()=>root.classList.remove('portfolioBoot','bootHome','bootAtTop'),7000);
+})();
+</script>
+<style>
+html.portfolioBoot{scroll-behavior:auto!important;background:#f6f7f9}
+html.portfolioBoot.bootHome header,html.portfolioBoot.bootHome .highlightSheet{visibility:hidden!important}
+html.portfolioBoot:not(.bootHome) body{visibility:hidden}
+</style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -892,7 +902,7 @@ body.calm .landingPercent{display:none}
 #details .legend{max-width:100%;margin-top:20px}
 #contact .signOff{width:min(100%,1160px);margin:0 auto;text-align:center}
 #contact .outLinks{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr);align-items:stretch;justify-content:center;width:min(100%,920px);gap:clamp(18px,3vw,38px);margin:clamp(38px,6svh,70px) auto}
-#contact .outLinks>a,#contact .outLinks>#copyMail{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(14px,1.25vw,19px);gap:4px;min-height:55px;border-bottom:1px solid #47759370;padding:9px 3px;font-weight:700;white-space:nowrap}
+#contact .outLinks>a,#contact .outLinks>#copyMail,#contact .outLinks>.contactPhone{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(14px,1.25vw,19px);gap:4px;min-height:55px;border-bottom:1px solid #47759370;padding:9px 3px;font-weight:700;white-space:nowrap}
 #contact #copyMail small{font-size:10px;letter-spacing:.035em;margin:0;text-align:center}
 #contact .thanks{margin-top:clamp(20px,4vh,45px)}
 @media(max-width:800px){
@@ -918,7 +928,7 @@ body.calm .landingPercent{display:none}
  #details .detailPair{grid-template-columns:minmax(0,1fr) minmax(80px,31%);gap:12px}
  #details .detailHero .print,#details .fullDetail{height:min(55svh,360px)}
  #contact .outLinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px;width:min(100%,530px)}
- #contact .outLinks>a,#contact .outLinks>#copyMail{font-size:clamp(12px,3.4vw,17px)}
+ #contact .outLinks>a,#contact .outLinks>#copyMail,#contact .outLinks>.contactPhone{font-size:clamp(12px,3.4vw,17px)}
 }
 @media(max-height:650px) and (min-width:801px){
  #work .brandSelector{height:45px}
@@ -1037,6 +1047,49 @@ body.calm .landingPercent{display:inline}
 #channelMetrics .reach strong,#channelMetrics .socialRow strong{color:#a4e3e5}
 @media(max-width:600px){.profileSheet .careerTimeline{grid-template-columns:1fr;gap:16px}.profileSheet .careerBlock{padding:18px 16px!important}.profileSheet .careerTimeline b{font-size:20px}.profileSheet .careerTimeline span{font-size:15px}}
 </style>
+<style>
+/* First paint: show the same paper-colored opening scene, not the unlaid-out image stack. */
+.field > img[src]{position:absolute;inset:auto;left:calc(50% + var(--initial-x,0) * min(100svh,75vw));top:calc(50% + var(--initial-y,0) * min(100svh,75vw));width:calc(min(14vw,18.3svh) * var(--initial-size,.9));height:auto;max-height:24svh;object-fit:contain;opacity:var(--initial-opacity,1);border-radius:5px;transform:translate(-50%,-50%) rotate(var(--initial-rotation,0deg));}
+@media(max-aspect-ratio:1/1){.field > img[src]{width:calc(min(23vw,16svh) * var(--initial-size,.9));top:calc(50% + var(--initial-y,0) * min(140svh,120vw));}}
+/* Game previews have exactly one full-size video inside the rounded frame. */
+#about .gamePane .backPlay{background:#061429;overflow:hidden;padding:0}
+#about .gamePane .backPlay video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;object-fit:contain;object-position:center;display:block;border-radius:inherit;background:#061429}
+#about .gameControls{display:flex;align-items:center;justify-content:flex-start;gap:clamp(8px,1vw,14px);flex-wrap:nowrap;max-width:100%}
+#about .gameIntro .gameControls{margin-top:18px}
+#about .gameControls .cta,#about .gameControls .pausePlay{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:10px clamp(11px,1.15vw,18px);font-size:clamp(13px,1vw,16px);line-height:1.2;white-space:nowrap;border-radius:40px;flex-shrink:0}
+#about .gameControls .cta{background:#a5edef;border:1px solid #a5edef;color:#0a2538;font-weight:700}
+#about .gameControls .pausePlay{border:1px solid #adc6de80;background:#0b203d55;color:#c5d3e2;font-weight:550}
+#about .gameControls .pausePlay:hover,#about .gameControls .pausePlay:focus-visible{background:#26465f;color:#e2f2ff}
+#about .gameControls .cta:hover,#about .gameControls .cta:focus-visible{background:#c7fbf8}
+#about .gameClip .gameControls{margin-top:4px}
+body.calm #about .gameControls .pausePlay{display:none}
+#contact .outLinks>.contactPhone{cursor:default;border-bottom-color:#47759370}
+.field > img:nth-child(1){--initial-x:0.0009;--initial-y:0.2327;--initial-size:0.747;--initial-opacity:0.113;--initial-rotation:0.9deg}
+.field > img:nth-child(2){--initial-x:0.0535;--initial-y:0.5827;--initial-size:0.989;--initial-opacity:1.000;--initial-rotation:-29.0deg}
+.field > img:nth-child(3){--initial-x:0.5408;--initial-y:1.0200;--initial-size:1.231;--initial-opacity:1.000;--initial-rotation:41.2deg}
+.field > img:nth-child(4){--initial-x:0.3063;--initial-y:0.3587;--initial-size:0.923;--initial-opacity:1.000;--initial-rotation:-23.0deg}
+.field > img:nth-child(5){--initial-x:0.7303;--initial-y:0.6404;--initial-size:1.165;--initial-opacity:1.000;--initial-rotation:40.2deg}
+.field > img:nth-child(6){--initial-x:0.3657;--initial-y:0.0694;--initial-size:0.857;--initial-opacity:1.000;--initial-rotation:-16.3deg}
+.field > img:nth-child(7){--initial-x:0.8006;--initial-y:0.1262;--initial-size:1.099;--initial-opacity:1.000;--initial-rotation:37.9deg}
+.field > img:nth-child(8){--initial-x:0.2700;--initial-y:-0.0909;--initial-size:0.791;--initial-opacity:0.840;--initial-rotation:-9.0deg}
+.field > img:nth-child(9){--initial-x:0.5781;--initial-y:-0.3375;--initial-size:1.033;--initial-opacity:1.000;--initial-rotation:34.2deg}
+.field > img:nth-child(10){--initial-x:1.0928;--initial-y:-0.6868;--initial-size:1.275;--initial-opacity:0.345;--initial-rotation:-40.7deg}
+.field > img:nth-child(11){--initial-x:0.2483;--initial-y:-0.4859;--initial-size:0.967;--initial-opacity:1.000;--initial-rotation:29.3deg}
+.field > img:nth-child(12){--initial-x:0.3591;--initial-y:-1.0299;--initial-size:1.209;--initial-opacity:1.000;--initial-rotation:-41.2deg}
+.field > img:nth-child(13){--initial-x:0.0456;--initial-y:-0.4347;--initial-size:0.901;--initial-opacity:1.000;--initial-rotation:23.4deg}
+.field > img:nth-child(14){--initial-x:-0.2573;--initial-y:-0.8784;--initial-size:1.143;--initial-opacity:1.000;--initial-rotation:-40.3deg}
+.field > img:nth-child(15){--initial-x:-0.0799;--initial-y:-0.3323;--initial-size:0.835;--initial-opacity:1.000;--initial-rotation:16.7deg}
+.field > img:nth-child(16){--initial-x:-0.4898;--initial-y:-0.5829;--initial-size:1.077;--initial-opacity:1.000;--initial-rotation:-38.0deg}
+.field > img:nth-child(17){--initial-x:-0.1778;--initial-y:-0.1873;--initial-size:0.769;--initial-opacity:0.476;--initial-rotation:9.4deg}
+.field > img:nth-child(18){--initial-x:-0.5342;--initial-y:-0.3271;--initial-size:1.011;--initial-opacity:1.000;--initial-rotation:-34.4deg}
+.field > img:nth-child(19){--initial-x:-1.2176;--initial-y:-0.0925;--initial-size:1.253;--initial-opacity:0.845;--initial-rotation:40.6deg}
+.field > img:nth-child(20){--initial-x:-0.5061;--initial-y:-0.0430;--initial-size:0.945;--initial-opacity:1.000;--initial-rotation:-29.6deg}
+.field > img:nth-child(21){--initial-x:-0.9983;--initial-y:0.2522;--initial-size:1.187;--initial-opacity:1.000;--initial-rotation:41.2deg}
+.field > img:nth-child(22){--initial-x:-0.3398;--initial-y:0.2184;--initial-size:0.879;--initial-opacity:1.000;--initial-rotation:-23.8deg}
+.field > img:nth-child(23){--initial-x:-0.6823;--initial-y:0.5265;--initial-size:1.121;--initial-opacity:1.000;--initial-rotation:40.4deg}
+.field > img:nth-child(24){--initial-x:-0.1075;--initial-y:0.2937;--initial-size:0.813;--initial-opacity:1.000;--initial-rotation:-17.1deg}
+.field > img:nth-child(25){--initial-x:-0.2090;--initial-y:0.6832;--initial-size:1.055;--initial-opacity:1.000;--initial-rotation:38.2deg}
+</style>
 </head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#results">성과</a><a href="#profile">소개</a><a href="#projects">작품</a><a href="#story">이슬이</a><a href="#banners">배너</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#news">카드뉴스</a></nav><button id="motion">모션 끄기</button></header>
 <main><section class="prologue" aria-label="박세진 디자인 포트폴리오">
@@ -1046,7 +1099,7 @@ body.calm .landingPercent{display:inline}
 <div class="coverTools"><button id="introMotion">모션 끄기</button><a href="#results">성과 바로가기 ↗</a></div>
 <button class="unseal" aria-label="작품을 원형으로 모아 보기"><span>SCROLL</span><svg viewBox="0 0 52 62" aria-hidden="true"><path d="M26 1V58M5 36L26 58L47 36" stroke="currentColor" stroke-width="3.8" fill="none"/></svg></button>
 </div></section><div id="results"><section class="highlightSheet"><div class="wrap highlightInner"><small>HIGHLIGHTS / 주요 성과</small><h2>숫자로 증명되는 실행력</h2><div class="highlightGrid"><article><div class="heroMetric"><b id="highlightTotal">465.2만</b><span>회</span></div><h3>콘텐츠 반응과 검증</h3><p>세 채널 누적 조회수 추정치<br>2개월 만에 유튜브 구독자 5,000명</p><a href="#story">이슬이 운영 기록 ↗</a></article><article><div class="heroMetric"><b>1</b><span>건 납품</span></div><h3>기획부터 실제 구현까지</h3><p>서울와인 리디자인<br>시안 확정부터 반응형 웹 납품까지</p><a href="#case2">납품 프로젝트 ↗</a></article></div></div></section></div><div id="profile"><section class="profileSheet"><div class="wrap resume"><div class="identity"><div class="portrait"><img src="sejin.webp" alt="박세진" width="413" height="531"></div><h2>박세진 <small>Sejin Park</small></h2><p>관찰에서 설계로, 실행에서 성과로. 콘텐츠의 반응을 관찰하고, 기획부터 구현과 검증까지 직접 실행합니다.</p></div><div class="cvGrid"><div class="careerBlock"><h3>Career <small>경력사항</small></h3><ul class="profileLines careerTimeline"><li><time>2026.04 – 2026.09</time><b>비욘드에이전시</b><span>현장 영업 · 일일 최고 판매 실적 다수 기록</span></li><li><time>2024.05 – 2026.03</time><b>독션</b><span>액션연기 강사 · 사무·운영 · 영상 편집</span></li></ul></div>
-<div><h3>About <small>기본 정보</small></h3><strong>박세진　Sejin Park</strong><p>웹 디자이너 · UI/UX 디자이너<br>서비스 기획자 · 웹 퍼블리셔</p><h4>Contact</h4><p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a><br><a href="tel:01044756264">010-4475-6264</a></p></div>
+<div><h3>About <small>기본 정보</small></h3><strong>박세진　Sejin Park</strong><p>웹 디자이너 · UI/UX 디자이너<br>서비스 기획자 · 웹 퍼블리셔</p><h4>Contact</h4><p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a><br><span class="contactPhone">010-4475-6264</span></p></div>
 <div><h3>Education <small>학력 · 교육</small></h3><ul class="profileLines"><li><time>2020.03 – 2024.02</time><b>수원대학교 연극과</b><span>졸업</span></li><li><time>2017.03 – 2020.02</time><b>대진정보고등학교 인터넷통신과</b><span>졸업</span></li><li><time>2026.09 – 2027.02</time><b>그린컴퓨터아카데미 (성남)</b><span>웹디자인 UI/UX 정규과정 · 수료 예정</span></li></ul></div>
 <div><h3>Certificate <small>자격증</small></h3><ul class="profileLines"><li><time>2026.12</time><b>GTQ 포토샵 1급</b></li><li><time>2026.09</time><b>운전면허 1종 보통</b></li><li><time>2016.01</time><b>운전면허 2종</b></li><li><time>2014.07</time><b>전자기능사</b></li><li><time>2010.02</time><b>워드프로세서 2급</b></li></ul></div>
 <div><h3>Skills <small>기술과 도구</small></h3><strong>Design</strong><p>Figma · Photoshop · Illustrator · Premiere Pro</p><strong>Frontend</strong><p>HTML · CSS · JavaScript</p><strong>Tools</strong><p>GSAP · Git · GitHub · VS Code</p><strong>AI</strong><p>Gemini · GPT · Claude · 뮤즈AI · 구글에이전트 · Google Flow · Kling AI · Newtake AI</p></div>
@@ -1073,9 +1126,9 @@ body.calm .landingPercent{display:inline}
 <footer id="contact"><div class="signOff">
 <small>CONTACT</small><h2>관찰에서 설계로,<br><em>실행에서 성과로.</em></h2>
 <p>콘텐츠에서 사람들의 반응을 관찰하고, 웹과 앱에서는 그 관찰을 바탕으로 경험을 설계합니다.<br>기획부터 구현과 검증까지 직접 실행하며 더 나은 결과를 만듭니다.</p>
-<div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><a href="tel:01044756264">010-4475-6264</a><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
+<div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><span class="contactPhone">010-4475-6264</span><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=33"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=34"></script></body></html>
 
 
