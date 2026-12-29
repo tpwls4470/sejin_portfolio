@@ -1,0 +1,41 @@
+name: Capture latest portfolio gameplay
+on:
+  push:
+    branches:
+      - capture/tire-gameplay-71067f3
+    paths:
+      - '.github/workflows/capture-tire.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tpwls4470/TIRE-BOXING
+          ref: 71067f3c6f184bcb9721a82cff4f4efb77f5e66d
+          path: tire-src
+          persist-credentials: false
+      - name: Install browser and recording tools
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          ffmpeg -version
+      - name: Play actual game and capture
+        run: |
+          python3 -m http.server 4173 --directory tire-src > /tmp/tire-http.log 2>&1 &
+          node .github/capture-tire.cjs
+          START=$(cat /tmp/tire-start)
+          ffmpeg -y -ss "$START" -i /tmp/tire-raw.webm -t 13 -an -c:v libvpx-vp9 -b:v 1100k -crf 32 -pix_fmt yuv420p -vf 'fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2' preview/tire-play-71067f3.webm
+          ffmpeg -y -ss 3 -i preview/tire-play-71067f3.webm -frames:v 1 -q:v 3 preview/tire-play-71067f3.jpg
+          ffprobe -v error -show_entries format=duration,size -of json preview/tire-play-71067f3.webm
+      - name: Save capture to temporary branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/tire-play-71067f3.webm preview/tire-play-71067f3.jpg
+          git commit -m "Capture actual gameplay from Tire Boxing 71067f3"
+          git push origin HEAD:capture/tire-gameplay-71067f3
