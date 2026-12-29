@@ -146,7 +146,11 @@ const inkIcons={
  person:'M16 3a5 5 0 1 0 .1 0M16 13v9M5 18l11-5 11 5M16 22l-7 8M16 22l7 8',
  glove:'M6 17V9q0-3 3-2l3 6V5q1-4 4 0v7l3-7q2-2 4 1l-1 8q6-6 7 0l-6 10v5H11v-6z',
  levels:'M3 28h7v-8h7v-8h7V4h5M26 1l3 3-3 4',
- arrow:'M3 16q13-2 26 0M21 8l8 8-8 8'
+ arrow:'M3 16q13-2 26 0M21 8l8 8-8 8',
+ hook:'M12 2h8M16 2v4M24 7l3-3M16 7a11 11 0 1 0 .1 0M16 11v7l5 3',
+ family:'M10 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8M23 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8M3 25v-3a7 7 0 0 1 11-6M29 25v-3a7 7 0 0 0-11-6M16 23a3 3 0 1 0 0-6a3 3 0 0 0 0 6M10 30a6 6 0 0 1 12 0',
+ twist:'M3 7h7q4 0 6 5l3 8q2 5 6 5h4M23 19l6 6-6 6M3 25h7q4 0 6-5l3-8q2-5 6-5h4M23 1l6 6-6 6',
+ iterate:'M4 25V9M4 25h24M8 21l7-8 6 4 7-10M21 7h7v7'
 }
 function inkIcon(key){return '<svg class="inkIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="'+inkIcons[key]+'"/><path class="inkEcho" transform="translate(.6 -.4)" d="'+inkIcons[key]+'"/></svg>'}
 const appNotes=[
@@ -179,7 +183,7 @@ const appNotes=[
 function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<div class="diagramCopy"><b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div></div>'}
 function diagramFlow(steps,cls=''){return '<div class="diagramFlow '+cls+'">'+steps.map((s,k)=>'<div class="flowStep"><small>'+String(k+1).padStart(2,'0')+'</small>'+inkIcon(s[0])+'<b>'+s[1]+'</b></div>').join('')+'</div>'}
 function fixDiagram(fixes){
- return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<b>'+b+'</b></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</div></div>').join('')+'</div>'
+ return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<span class="fixCopy"><b>'+b+'</b></span></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<span class="fixCopy"><b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</span></div></div>').join('')+'</div>'
 }
 function processLine(steps){return '<div class="processLine">'+steps.map(([icon,label])=>'<span>'+inkIcon(icon)+'<b>'+label+'</b></span>').join('')+'</div>'}
 function menuProposal(n){
@@ -191,7 +195,7 @@ const gameRevisions=[
  {title:'한 발을 고정한 채 펼치는 근접 공방',intent:'블랙컴뱃의 타이어 난타전과 액션 강사 경험을 바탕으로, 가까운 거리에서 쉼 없이 겨루는 게임을 기획.',fixes:[['person','인간형 3D 동작 구현','person','관절 분리·자연스러운 포즈',''],['glove','타격 접촉·회피 판정','check','타점과 접촉 판정 개선',''],['levels','복잡한 키보드 조작','levels','레벨별 기술 해금','']],loop:'발 고정 → 펀치·회피 → 타격 판정 → 승패'}]
 const storyPanels=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
-'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
+'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('hook')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('family')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('twist')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('iterate')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
 '<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작·게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,000<span>+</span></b><small>2개월 만에 5천 명 돌파</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
 
 function visualPlans(i,d){
@@ -525,68 +529,146 @@ function gallery(id,items,render){
 const landingRoot=$('#work'),landingShow=landingRoot.querySelector('.showroom'),landingNav=landingShow.querySelector('.choice'),landingStage=landingShow.querySelector('.single')
 landingRoot.classList.add('landingJourney')
 landingNav.classList.add('brandRail')
-landingStage.innerHTML='<div class="landingHud"><span class="landingCount">01 / 05</span><div class="landingMeter" aria-hidden="true"><i></i></div><a class="landingVisit" target="_blank" rel="noopener">사이트 열기 ↗</a></div><div class="landingFrame"><div class="landingLoading">랜딩페이지 준비 중…</div></div><div class="landingFoot"><span>스크롤하면 페이지가 내려가고 다음 브랜드로 이어집니다.</span><span class="landingPercent" aria-live="off">0%</span></div>'
+landingStage.innerHTML='<div class="landingHud"><span class="landingCount">01 / 05</span><div class="landingMeter" aria-hidden="true"><i></i></div><a class="landingVisit" target="_blank" rel="noopener">사이트 열기 ↗</a></div><div class="landingFrame"><div class="landingLoading">랜딩페이지 준비 중…</div></div><div class="landingFoot"><span>화면 안: 드래그 · 스크롤 · 클릭으로 체험<br>화면 밖: 포트폴리오 전체 스크롤</span><span class="landingPercent" aria-live="off">0%</span></div>'
 const landingViewport=landingStage.querySelector('.landingFrame'),landingCache=new Map()
-let landingAt=-1,landingRatio=0,landingManual=0
+let landingAt=-1,landingRatio=0,landingManual=0,outerY=-1,innerSyncY=null
+function landingProgress(q){
+ landingRatio=Math.max(0,Math.min(1,q))
+ landingStage.querySelector('.landingMeter i').style.width=landingRatio*100+'%'
+ landingStage.querySelector('.landingPercent').textContent=Math.round(landingRatio*100)+'%'
+}
+function landingTravel(){return Math.max(1,landingRoot.offsetHeight-landingShow.offsetHeight)}
+function syncOuterFromFrame(i,q){
+ if(calm||landingAt!==i)return
+ const r=landingRoot.getBoundingClientRect(),header=$('header').offsetHeight
+ // The sticky stage remains visually stationary; the portfolio's scrollbar resumes from the same preview position.
+ const y=r.top+scrollY-header+landingTravel()*(i+.035+.93*q)/5
+ innerSyncY=Math.round(y);outerY=innerSyncY
+ if(Math.abs(scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'})
+}
+function landingInteractive(t){
+ if(!t?.closest)return false
+ if(t.closest('a,button,input,select,textarea,label,summary,[role="button"],[role="slider"],[contenteditable="true"],[draggable="true"],canvas,video,[data-no-drag]'))return true
+ for(let e=t,n=0;e&&n<5;e=e.parentElement,n++){
+  const cur=e.ownerDocument.defaultView.getComputedStyle(e).cursor
+  if(['grab','grabbing','ew-resize','ns-resize','move','crosshair'].includes(cur))return true
+ }
+ return false
+}
+function setupLandingDrag(f,i){
+ const d=f.contentDocument,w=f.contentWindow,root=d.scrollingElement
+ if(!d||!w||!root)return
+ const style=d.createElement('style')
+ style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important;overscroll-behavior:contain!important}body{overscroll-behavior:contain!important}::-webkit-scrollbar{display:none!important}html.portfolio-dragging,html.portfolio-dragging *{user-select:none!important;cursor:grabbing!important}'
+ d.head.append(style)
+ let drag=null,suppressClick=false
+ const begin=()=>{f._manual=true;f._drivenTo=null}
+ function readPosition(){
+  if(i!==landingAt)return
+  const max=Math.max(0,root.scrollHeight-w.innerHeight)
+  if(!max)return
+  if(f._drivenTo!==null&&f._drivenTo!==undefined&&Math.abs(root.scrollTop-f._drivenTo)<4){f._drivenTo=null;return}
+  if(!f._manual)return
+  const q=Math.max(0,Math.min(1,root.scrollTop/max));landingProgress(q);syncOuterFromFrame(i,q)
+  if(!calm&&q>.76&&i<4)landingFrame(i+1)
+ }
+ w.addEventListener('scroll',readPosition,{passive:true})
+ d.addEventListener('wheel',begin,{passive:true,capture:true})
+ d.addEventListener('keydown',begin,true)
+ d.addEventListener('pointerdown',e=>{
+  begin()
+  if(e.pointerType!=='mouse'||e.button!==0||landingInteractive(e.target))return
+  drag={y:e.clientY,x:e.clientX,top:root.scrollTop,id:e.pointerId,moved:false}
+ },true)
+ d.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dy=e.clientY-drag.y,dx=e.clientX-drag.x
+  if(!drag.moved){
+   if(Math.abs(dy)<7||Math.abs(dy)<Math.abs(dx))return
+   drag.moved=true;d.documentElement.classList.add('portfolio-dragging')
+   try{d.documentElement.setPointerCapture(e.pointerId)}catch{}
+  }
+  e.preventDefault();w.scrollTo({top:drag.top-dy,behavior:'instant'})
+ },{capture:true,passive:false})
+ function end(e){if(!drag||drag.id!==e.pointerId)return;suppressClick=drag.moved;drag=null;d.documentElement.classList.remove('portfolio-dragging');if(suppressClick)setTimeout(()=>suppressClick=false,180)}
+ d.addEventListener('pointerup',end,true);d.addEventListener('pointercancel',end,true)
+ d.addEventListener('dragstart',e=>{if(drag)e.preventDefault()},true)
+ d.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}else begin()},true)
+ const sync=()=>{if(i===landingAt&&!f._manual)driveLanding()}
+ const watcher=new ResizeObserver(sync);watcher.observe(d.documentElement);if(d.body)watcher.observe(d.body);f._landingWatcher=watcher
+ d.fonts?.ready.then(sync);setTimeout(sync,400);setTimeout(sync,1200)
+}
 function landingFrame(i){
  if(landingCache.has(i))return landingCache.get(i)
- const f=document.createElement('iframe');f.src=sites[i];f.title=projects[i][1]+' 실제 랜딩페이지';f.width=1920;f.height=1080;f.tabIndex=-1;f.loading='eager';f.setAttribute('aria-hidden','true')
- f.style.visibility='hidden';f.onload=()=>{f.dataset.loaded='true';try{const d=f.contentDocument,style=d.createElement('style');style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';d.head.append(style);const sync=()=>{if(i===landingAt)driveLanding()};const watcher=new ResizeObserver(sync);watcher.observe(d.documentElement);if(d.body)watcher.observe(d.body);f._landingWatcher=watcher;d.fonts?.ready.then(sync);setTimeout(sync,400);setTimeout(sync,1200)}catch{};if(i===landingAt)driveLanding()}
+ const f=document.createElement('iframe');f.src=sites[i];f.title=projects[i][1]+' 실제 랜딩페이지';f.width=1920;f.height=1080;f.tabIndex=-1;f.loading='eager';f.setAttribute('aria-hidden','true');f.inert=true
+ f.style.visibility='hidden';f._manual=false;f._drivenTo=null
+ f.onload=()=>{f.dataset.loaded='true';try{setupLandingDrag(f,i)}catch{};if(i===landingAt)driveLanding()}
  landingViewport.append(f);landingCache.set(i,f)
  return f
 }
 function driveLanding(){
  if(landingAt<0)return
- const f=landingCache.get(landingAt);if(!f)return
- if(f.dataset.loaded==='true'){
-  landingViewport.querySelector('.landingLoading').hidden=true
-  try{
-    const doc=f.contentDocument, win=f.contentWindow, scroll=doc.scrollingElement
-    if(!scroll)return
-    const distance=Math.max(0,scroll.scrollHeight-win.innerHeight)
-    const y=Math.round(distance*landingRatio)
-    if(Math.abs(scroll.scrollTop-y)>2)win.scrollTo({top:y,behavior:'instant'})
-  }catch{}
- }
+ const f=landingCache.get(landingAt);if(!f||f.dataset.loaded!=='true')return
+ landingViewport.querySelector('.landingLoading').hidden=true
+ if(f._manual)return
+ try{
+  const win=f.contentWindow,root=f.contentDocument.scrollingElement
+  if(!root)return
+  const distance=Math.max(0,root.scrollHeight-win.innerHeight),y=Math.round(distance*landingRatio)
+  if(Math.abs(root.scrollTop-y)>2){f._drivenTo=y;win.scrollTo({top:y,behavior:'instant'})}
+ }catch{}
 }
-function chooseLanding(i,q){
- landingRatio=q
- if(landingAt!==i){
+function chooseLanding(i,q,force=false){
+ const changed=landingAt!==i
+ if(changed){
   landingAt=i
   landingNav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
   landingStage.querySelector('.landingCount').textContent=String(i+1).padStart(2,'0')+' / 05'
   landingStage.querySelector('.landingVisit').href=sites[i]
   landingStage.querySelector('.landingVisit').setAttribute('aria-label',projects[i][1]+' 실제 사이트 새 창 열기')
   const active=landingFrame(i)
-  landingCache.forEach((f,k)=>{f.style.visibility=k===i?'visible':'hidden';if(k!==i&&Math.abs(k-i)>1){f._landingWatcher?.disconnect();f.remove();landingCache.delete(k)}})
-  active.style.visibility='visible'
+  landingCache.forEach((f,k)=>{const on=k===i;f.style.visibility=on?'visible':'hidden';f.inert=!on;f.tabIndex=on?0:-1;f.setAttribute('aria-hidden',String(!on));if(!on&&Math.abs(k-i)>1){f._landingWatcher?.disconnect();f.remove();landingCache.delete(k)}})
+  active.style.visibility='visible';active.inert=false;active.tabIndex=0;active.setAttribute('aria-hidden','false');active._manual=false
   landingViewport.querySelector('.landingLoading').hidden=active.dataset.loaded==='true'
  }
- // Preload the adjacent brand just before its turn so the transition does not flash.
+ const active=landingCache.get(i)
+ if(force&&active)active._manual=false
+ if(active?._manual&&!changed&&!force)return
+ landingProgress(q)
  if(!calm&&q>.76&&i<4)landingFrame(i+1)
- landingStage.querySelector('.landingMeter i').style.width=q*100+'%'
- landingStage.querySelector('.landingPercent').textContent=Math.round(q*100)+'%'
  driveLanding()
 }
 function landingScroll(){
  const r=landingRoot.getBoundingClientRect()
  if(r.top>innerHeight+250||r.bottom<0)return
- if(calm){chooseLanding(landingManual,0);return}
- const headerHeight=$('header').offsetHeight
- const total=Math.max(1,landingRoot.offsetHeight-landingShow.offsetHeight)
- const raw=Math.min(4.999999,Math.max(0,5*(headerHeight-r.top)/total))
+ if(calm){if(landingAt!==landingManual)chooseLanding(landingManual,0,true);return}
+ const y=scrollY,headerHeight=$('header').offsetHeight
+ if(innerSyncY!==null&&Math.abs(y-innerSyncY)<3){outerY=y;innerSyncY=null;return}
+ const moved=Math.abs(y-outerY)>2;outerY=y;innerSyncY=null
+ const raw=Math.min(4.999999,Math.max(0,5*(headerHeight-r.top)/landingTravel()))
  const i=Math.floor(raw),phase=Math.min(1,Math.max(0,(raw-i-.035)/.93))
- chooseLanding(i,phase)
+ chooseLanding(i,phase,moved)
 }
 projects.forEach((p,i)=>{
  const btn=document.createElement('button');btn.type='button';btn.className='brandSelector';btn.innerHTML=landingLogos[i];btn.title=p[1];btn.setAttribute('aria-label',p[1]+' 랜딩페이지 선택');btn.setAttribute('aria-pressed',String(i===0))
- btn.onclick=()=>{landingManual=i;if(calm){chooseLanding(i,0);return}const t=landingRoot.getBoundingClientRect().top+scrollY-$('header').offsetHeight+(landingRoot.offsetHeight-landingShow.offsetHeight)*i/5+2;scrollTo({top:t,behavior:'smooth'})}
+ btn.onclick=()=>{landingManual=i;chooseLanding(i,0,true);if(calm)return;const t=landingRoot.getBoundingClientRect().top+scrollY-$('header').offsetHeight+landingTravel()*i/5+2;outerY=t;window.scrollTo({top:t,behavior:'instant'})}
  landingNav.append(btn)
 })
+// Mouse-dragging the outer area scrolls the portfolio instead of the embedded page.
+let outerDrag=null,outerSuppress=false
+landingRoot.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('.landingFrame')&&!landingInteractive(e.target))outerDrag={id:e.pointerId,y:e.clientY,x:e.clientX,top:scrollY,moved:false}})
+landingRoot.addEventListener('pointermove',e=>{if(!outerDrag||outerDrag.id!==e.pointerId)return;const dy=e.clientY-outerDrag.y,dx=e.clientX-outerDrag.x;if(!outerDrag.moved){if(Math.abs(dy)<7||Math.abs(dy)<Math.abs(dx))return;outerDrag.moved=true;landingRoot.classList.add('dragging');try{landingRoot.setPointerCapture(e.pointerId)}catch{}}e.preventDefault();window.scrollTo({top:outerDrag.top-dy,behavior:'instant'})},{passive:false})
+function endOuter(e){if(!outerDrag||e.pointerId!==outerDrag.id)return;outerSuppress=outerDrag.moved;outerDrag=null;landingRoot.classList.remove('dragging');setTimeout(()=>outerSuppress=false,180)}
+landingRoot.addEventListener('pointerup',endOuter);landingRoot.addEventListener('pointercancel',endOuter)
+landingRoot.addEventListener('click',e=>{if(outerSuppress){e.preventDefault();e.stopImmediatePropagation();outerSuppress=false}},true)
 new ResizeObserver(()=>{landingViewport.style.setProperty('--landingScale',landingViewport.clientWidth/1920);driveLanding()}).observe(landingViewport)
+// Keep the complete opening image at its original ratio and unroll the full page into readable adjacent strips.
 gallery('#details',detailNames.map(n=>n.split(' · ')[0]),(stage,i)=>{
- const name=detailNames[i]
- stage.innerHTML='<div class="detailPair"><div class="detailHero"><small>대표 화면</small><button class="print"><img src="art/p'+i+'.webp" alt="'+name+' 대표 이미지"></button></div><div class="detailOverview"><small>전체 구성</small><button class="fullDetail" aria-label="'+name+' 전체 상세페이지 확대"><img loading="lazy" src="art/d'+i+'.webp" alt="'+name+' 전체 상세페이지"></button></div></div><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
+ const name=detailNames[i],src='art/d'+i+'.webp'
+ stage.innerHTML='<div class="detailPair"><div class="detailHero"><small>대표 화면</small><button class="print"><img src="art/p'+i+'.webp" alt="'+name+' 대표 이미지"></button></div><div class="detailOverview"><small>전체 구성 · 왼쪽부터 순서대로</small><button class="fullDetail" aria-label="'+name+' 전체 상세페이지 확대"><span class="detailSlices">'+[0,1,2].map(n=>'<span class="detailSlice" style="--slice:'+n+'"><img src="'+src+'" alt="'+(n===0?name+' 전체 상세페이지':'')+'" '+(n?'aria-hidden="true"':'')+'></span>').join('')+'</span></button></div></div><div class="legend"><b>'+name+'</b><button>전체 보기 ↗</button></div>'
+ const sample=stage.querySelector('.detailSlice img')
+ const fitSlices=()=>{if(sample.naturalWidth&&sample.naturalHeight)stage.querySelector('.detailSlices').style.setProperty('--slice-ratio',sample.naturalWidth/(sample.naturalHeight/3))}
+ sample.addEventListener('load',fitSlices,{once:true});if(sample.complete)fitSlices()
  stage.querySelectorAll('button').forEach(b=>b.onclick=()=>openArt('d'+i,name))
 })
 let totals={
@@ -649,7 +731,7 @@ const homeObserver=new IntersectionObserver(items=>items.forEach(({target,isInte
  frame.title='성수팝 모바일 홈 · 2026.11.25'
  frame.tabIndex=-1
  frame.src='preview/seongsu.html?v=12#home'
- frame.onload=()=>{sendState(target);try{const style=frame.contentDocument.createElement('style');style.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';frame.contentDocument.head.append(style)}catch{}}
+ frame.onload=()=>{sendState(target);try{const style=frame.contentDocument.createElement('style');style.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}html{border-radius:42px;overflow:hidden}body{border-radius:42px;overflow:hidden}';frame.contentDocument.head.append(style);const corners=frame.contentDocument.createElement('div');corners.setAttribute('aria-hidden','true');corners.style.cssText='position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:radial-gradient(circle at 100% 100%,transparent 41px,#102138 42px) top left/42px 42px no-repeat,radial-gradient(circle at 0 100%,transparent 41px,#102138 42px) top right/42px 42px no-repeat,radial-gradient(circle at 100% 0,transparent 41px,#102138 42px) bottom left/42px 42px no-repeat,radial-gradient(circle at 0 0,transparent 41px,#102138 42px) bottom right/42px 42px no-repeat';frame.contentDocument.body.append(corners)}catch{}}
  well.append(frame)
  fit(target)
  }

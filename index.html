@@ -934,12 +934,56 @@ body.calm .landingPercent{display:none}
 </style>
 <style>
 #screen2 .mobileHome{background:#102138!important}
-#screen2 .phoneViewport{inset:0!important;width:calc(100% - 18px);height:calc(100% - 38px);aspect-ratio:390/820;margin:auto;border-radius:calc(var(--display-radius) - 9px);clip-path:inset(0 round calc(var(--display-radius) - 9px))}
-#screen2 .phoneViewport iframe{border-radius:32px!important;clip-path:inset(0 round 32px)!important;overflow:hidden!important}
+#screen2 .phoneViewport{inset:0!important;width:100%;height:100%;margin:0;border-radius:var(--display-radius);clip-path:inset(0 round var(--display-radius))}
+#screen2 .phoneViewport iframe{border-radius:42px!important;clip-path:inset(0 round 42px)!important;overflow:hidden!important}
 </style>
 <style>
 #contact{grid-template-columns:minmax(0,1fr);justify-content:center;justify-items:center}
 #contact .signOff{width:min(100%,1160px);justify-self:center;margin-inline:auto}
+</style>
+<style>
+/* Even vertical rhythm for narrative and problem/solution diagrams. */
+body .fixRow{align-items:stretch}
+body .fixRow>div{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:12px 11px;min-height:52px}
+body .fixRow>div>.inkIcon{flex:0 0 24px;width:24px;height:24px;margin:0;align-self:center}
+body .fixRow .fixCopy{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;line-height:1.35}
+body .fixRow .fixCopy b,body .fixRow .fixCopy small{display:block;margin:0;padding:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+body .fixRow>.inkIcon{align-self:center;justify-self:center}
+#story .storyFilm{align-items:stretch}
+#story .storyFilm>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:126px;padding:15px 6px}
+#story .storyFilm>div>.inkIcon{width:30px;height:30px;margin:0;flex:0 0 30px;color:#225c73}
+#story .storyFilm>div>b,#story .storyFilm>div>small{margin:0;line-height:1.35;padding:0}
+#story .storyFilm>i{align-self:center}
+#story .storyLoop{min-height:51px;padding:12px 10px;align-items:center}
+#story .storyLoop>.inkIcon{width:25px;height:25px;flex:0 0 25px}
+/* The embedded site accepts its own pointer, keyboard, and touch interactions. */
+#work .landingFrame iframe{pointer-events:auto!important;touch-action:pan-y}
+#work .landingFrame iframe[inert]{pointer-events:none!important}
+#work.landingJourney.dragging,#work.landingJourney.dragging *{cursor:grabbing!important;user-select:none!important}
+#work .landingFoot{line-height:1.45;align-items:center}
+body.calm .landingFoot>span:first-child:after{content:"로고를 선택하고 화면 안에서 스크롤·클릭해 체험하세요."}
+/* Show the full hero at native proportions; unfold long designs into sequential, larger columns. */
+#details .showroom{width:min(92%,1660px);grid-template-columns:minmax(160px,19fr) minmax(0,75fr);gap:6%;align-items:start}
+#details .showroom>div:first-child{position:sticky;top:95px}
+#details .detailPair{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,2.3vw,36px);align-items:start}
+#details .detailPair>div{gap:14px;align-items:center}
+#details .detailHero .print{width:100%;height:auto;min-height:0;aspect-ratio:auto;overflow:visible;display:block;background:transparent}
+#details .detailHero .print img{width:100%;height:auto;object-fit:contain;display:block;max-height:none;border-radius:9px;scale:none!important}
+#details .fullDetail{height:auto;min-height:0;width:100%;display:block;background:transparent;overflow:visible}
+#details .detailSlices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.65vw,10px);width:100%;align-items:start}
+#details .detailSlice{display:block;position:relative;width:100%;aspect-ratio:var(--slice-ratio,.3);overflow:hidden;background:#dce6ee;border-radius:3px;box-shadow:0 3px 9px #16354a20}
+#details .detailSlice img{position:absolute;left:0;top:calc(var(--slice) * -100%);width:100%;height:auto;max-width:none;max-height:none;object-fit:initial;display:block}
+#details .detailPair small{font-size:clamp(12px,1.1vw,17px);text-align:center}
+@media(max-width:800px){
+ #details .showroom{display:flex;align-items:stretch;gap:22px}
+ #details .showroom>div:first-child{position:static}
+ #details .detailPair{grid-template-columns:1fr;gap:23px}
+ #details .detailHero .print{max-width:540px}
+ #story .storyFilm>div{min-height:96px;padding:10px 4px;gap:5px}
+ #story .storyFilm>div>.inkIcon{width:23px;height:23px;flex-basis:23px}
+ body .fixRow>div{min-height:44px;padding:8px 6px;gap:5px}
+ body .fixRow>div>.inkIcon{flex-basis:18px;width:18px;height:18px}
+}
 </style>
 </head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#results">성과</a><a href="#profile">소개</a><a href="#projects">작품</a><a href="#story">이슬이</a><a href="#banners">배너</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#news">카드뉴스</a></nav><button id="motion">모션 끄기</button></header>
@@ -960,7 +1004,7 @@ body.calm .landingPercent{display:none}
 <div><strong>약 <b id="audience">6,642</b>명</strong><p>구독자와 팔로워 합계 · 채널 간 중복 포함</p></div></div>
 <div class="channels"><div class="socialRow"><a href="https://www.youtube.com/@천방지축이슬이" target="_blank" rel="noopener" aria-label="천방지축 이슬이 YouTube 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e22"/><path d="M10 8L16 12L10 16Z" fill="white"/></svg>YouTube <span>↗</span></a><div><small>조회수</small><strong>3,205,831회</strong></div><b>2개월 만에 구독자 5,000명 달성</b><span></span></div><div class="socialRow"><a href="https://www.instagram.com/eeseul_ll/" target="_blank" rel="noopener" aria-label="천방지축 이슬이 Instagram 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".4"/></g></svg>Instagram <span>↗</span></a><div><small>조회수</small><strong>약 115만 회</strong></div><b>팔로워 1,027명</b><span></span></div><div class="socialRow"><a href="https://www.tiktok.com/@eeseul2" target="_blank" rel="noopener" aria-label="천방지축 이슬이 TikTok 프로필 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2h4c0 3 2 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg>TikTok <span>↗</span></a><div><small>조회수</small><strong>약 29.6만 회</strong></div><b>팔로워 615명</b><span>좋아요 5,782개</span></div></div>
 <p class="note">유튜브 구독자 5,000명 및 단일 영상 최고 조회수 62만 회는 12.28 운영 기록 기준입니다.</p><button class="reelBtn" onclick="openArt('reel','천방지축 이슬이 · 과자 편')">▶　과자 편 재생</button></div></section>
-<section id="story" class="story"><div class="pin"><div class="wrap scene"><div class="frames"><img src="art/iseul-thumb-1.webp" alt="결혼사진을 가리키는 이슬이 — 이게 누구야?"><img src="art/iseul-thumb-2.webp" alt="아빠와 장난치는 이슬이 — 눈 감아 봐!"><img src="art/iseul-thumb-3.webp" alt="엄마에게 봉투를 건네는 이슬이 — 얼마면 돼?"><span class="caption">천방지축 이슬이 · 시리즈 스틸</span></div><div class="words">
+<section id="story" class="story"><div class="pin"><div class="wrap scene"><div class="frames"><img src="art/iseul-thumb-1.webp" alt="결혼사진을 가리키는 이슬이 — 이게 누구야?"><img src="art/iseul-thumb-2.webp" alt="아빠와 장난치는 이슬이 — 눈 감아 봐!"><img src="art/iseul-thumb-3.webp" alt="엄마에게 봉투를 건네는 이슬이 — 얼마면 돼?"><span class="caption">천방지축 이슬이 · 썸네일</span></div><div class="words">
 <article><small>01 / 기획의도 · 타깃 · 캐릭터</small><h2>순수한 말,<br>가족이 웃는 순간</h2><p>50–60대 이상 여성과 육아 경험이 있는 부모를 타깃으로, 손주를 떠올리는 귀여움과 우리 집 이야기 같은 공감을 기획했습니다. 통통한 볼살, 짜랑한 목소리, 아빠와의 티격태격이 캐릭터의 특징입니다.</p></article>
 <article><small>02 / 문제 발견 · 콘텐츠 개선</small><h2>공감이 조회수로<br>이어지는 과정</h2><p>AI 제작 비용과 초반 낮은 조회수, 불확실한 바이럴을 고민했습니다. 첫 3초 훅 → 가족 공감 → 마지막 반전으로 이야기를 만들고, 매일 반응과 게시 요일·시간을 분석해 다음 영상에 반영했습니다.</p><a class="cta" target="_blank" rel="noopener" href="https://www.youtube.com/@천방지축이슬이/shorts">쇼츠 모아보기 ↗</a></article>
 <article><small>03 / 매일의 실험이 만든 성과</small><h2>2개월 만에 5,000명<br>최고 조회수 62만 회</h2><p>매일 한 편씩 제작하며 시청자 반응을 관찰하고 꾸준히 개선했습니다. 콘텐츠 기획부터 AI 영상 생성, 영상 편집, 계정 운영 및 SNS 마케팅까지 직접 진행했습니다.</p><button class="cta" onclick="openArt('reel','천방지축 이슬이 · 과자 편')">과자 편 재생 ▶</button></article>
@@ -980,6 +1024,6 @@ body.calm .landingPercent{display:none}
 <div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><a href="tel:01044756264">010-4475-6264</a><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=28"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=29"></script></body></html>
 
 
