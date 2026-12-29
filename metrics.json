@@ -1,21 +1,23 @@
 {
   "youtube": {
-    "views": 3205831,
-    "followers": 5000,
-    "date": "2026-12-21",
-    "followersDate": "2026-12-28"
+    "views": 4091354,
+    "followers": 5105,
+    "likes": 30808,
+    "date": "2026-12-29",
+    "followersDate": "2026-12-29",
+    "videos": 82
   },
   "instagram": {
-    "views": 1150000,
-    "followers": 1027,
-    "date": "2026-12-21",
-    "viewsDate": "2026-12-19"
+    "views": 1370000,
+    "followers": 1123,
+    "likes": 3500,
+    "date": "2026-12-29",
+    "viewsDate": "2026-12-29"
   },
   "tiktok": {
-    "views": 296171,
-    "followers": 615,
-    "likes": 5782,
-    "date": "2026-12-21",
-    "videos": 69
+    "views": 421600,
+    "followers": 678,
+    "likes": 7700,
+    "date": "2026-12-29"
   }
 }
