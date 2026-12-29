@@ -258,7 +258,7 @@ function gameCase(box,i,d,order,action){
  box.querySelectorAll('.pausePlay').forEach(pause=>pause.onclick=()=>{const back=pause.closest('.gamePane').querySelector('.backPlay'),stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)})
  box.querySelector('.goNote').onclick=()=>{if(calm||innerWidth<=900)box.querySelector('.gameExplain').scrollIntoView({behavior:calm?'instant':'smooth'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-box.querySelector('.gameStage').offsetHeight-64,behavior:'smooth'})}
 }
-function fit(el){const f=el.querySelector('iframe');if(f)f.style.transform='scale('+parseFloat(getComputedStyle(f.parentNode).width)/Number(f.width)+')'}
+function fit(el){const f=el.querySelector('iframe');if(f){const scale=parseFloat(getComputedStyle(f.parentNode).width)/Number(f.width);if(f.parentNode.classList.contains('phoneViewport')&&scale>0)f.style.height=(f.parentNode.clientHeight/scale)+'px';f.style.transform='scale('+scale+')'}}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
 studies[3][6]='https://subcheck-mobile-tpwls4470.satinyshark14.chatgpt.site/'
 studies[3][7]='모바일 웹앱 열기'
