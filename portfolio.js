@@ -531,7 +531,7 @@ let landingAt=-1,landingRatio=0,landingManual=0
 function landingFrame(i){
  if(landingCache.has(i))return landingCache.get(i)
  const f=document.createElement('iframe');f.src=sites[i];f.title=projects[i][1]+' 실제 랜딩페이지';f.width=1920;f.height=1080;f.tabIndex=-1;f.loading='eager';f.setAttribute('aria-hidden','true')
- f.style.visibility='hidden';f.onload=()=>{f.dataset.loaded='true';try{const d=f.contentDocument,style=d.createElement('style');style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';d.head.append(style)}catch{};if(i===landingAt)driveLanding()}
+ f.style.visibility='hidden';f.onload=()=>{f.dataset.loaded='true';try{const d=f.contentDocument,style=d.createElement('style');style.textContent='html{scroll-behavior:auto!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';d.head.append(style);const sync=()=>{if(i===landingAt)driveLanding()};const watcher=new ResizeObserver(sync);watcher.observe(d.documentElement);if(d.body)watcher.observe(d.body);f._landingWatcher=watcher;d.fonts?.ready.then(sync);setTimeout(sync,400);setTimeout(sync,1200)}catch{};if(i===landingAt)driveLanding()}
  landingViewport.append(f);landingCache.set(i,f)
  return f
 }
@@ -558,7 +558,7 @@ function chooseLanding(i,q){
   landingStage.querySelector('.landingVisit').href=sites[i]
   landingStage.querySelector('.landingVisit').setAttribute('aria-label',projects[i][1]+' 실제 사이트 새 창 열기')
   const active=landingFrame(i)
-  landingCache.forEach((f,k)=>{f.style.visibility=k===i?'visible':'hidden';if(k!==i&&Math.abs(k-i)>1){f.remove();landingCache.delete(k)}})
+  landingCache.forEach((f,k)=>{f.style.visibility=k===i?'visible':'hidden';if(k!==i&&Math.abs(k-i)>1){f._landingWatcher?.disconnect();f.remove();landingCache.delete(k)}})
   active.style.visibility='visible'
   landingViewport.querySelector('.landingLoading').hidden=active.dataset.loaded==='true'
  }
@@ -671,6 +671,7 @@ function motionDesign(){
  gsap.from(group.querySelectorAll('.visualPlans'),{y:18,opacity:0,duration:.52,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 94%',once:true}})
  }
  for(const scene of all('.showroom')){
+ if(scene.closest('#work.landingJourney'))continue
  gsap.from(scene.querySelectorAll('.choice button'),{x:-28,opacity:0,stagger:.07,duration:.55,scrollTrigger:{trigger:scene,start:'top 88%',once:true}})
  gsap.from(scene.querySelector('.single'),{clipPath:'inset(0 0 92% 0)',duration:.92,ease:'power3.out',scrollTrigger:{trigger:scene.querySelector('.single'),start:'top 92%',once:true}})
  }
