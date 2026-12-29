@@ -195,8 +195,8 @@ const storyPanels=[
 '<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,000</b><small>유튜브 구독자 달성</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'천방지축 이슬이 · 과자 편\')">과자 편 재생 ▷</button>']
 
 function visualPlans(i,d){
- const n=appNotes[[2,3,0,1][i]]
- const goal='<h4>기획의도 · 타깃</h4><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div>'
+ const n=appNotes[[2,3,0,1][i]], contribution=['정보 구조 · 시안 제안 · 구현·납품','정보 구조 · 반응형 구현 · 기관 제안','큐브 · 체험 · 다국어 설계','조회 연동 · 최신성 검증'][i]
+ const goal='<h4>기획의도 · 타깃</h4><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div><dl class="planMeta"><dt>기여</dt><dd>'+contribution+'</dd><dt>도구</dt><dd>'+toolsUsed[i]+'</dd></dl>'
  const fixes=fixDiagram(n.fixes)+(n.proposal?menuProposal(n):'<p class="stateNote">'+n.fixNote+'</p>')
  const style='<h4>사용 흐름</h4>'+diagramFlow(n.steps)+'<div class="lookNote"><div class="swatches">'+n.colors.map(c=>'<i style="--swatch:'+c+'"></i>').join('')+'</div><div><h4>비주얼 콘셉트</h4><p>'+n.concept.join(' · ')+'</p></div></div>'+(n.delivery?'<h4>'+(i===0?'제안부터 납품까지':'리디자인 제안 과정')+'</h4>'+processLine(n.delivery):'')+'<p class="stateNote">'+n.state+'</p>'
  return '<div class="visualPlans"><div class="planTabs" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획·대상','문제와 해결','구조·콘셉트'].map((s,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" data-vtab="'+k+'">'+s+'</button>').join('')+'</div>'+[goal,fixes,style].map((s,k)=>'<section class="planPanel" role="tabpanel" '+(k?'hidden':'')+'>'+s+'</section>').join('')+'</div>'
@@ -216,7 +216,7 @@ const original=['https://seoulwines.com/','https://www.kawfartist.kr/hkor/userMa
 function redesign(box,i,d,order){
  box.classList.add('remake','remake'+i)
  box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+(i?'':' <a href="https://seoul-wine-admin-preview.vercel.app/admin/" target="_blank" rel="noopener">관리자 ↗</a>')+'<br><button class="readCase">설계 과정과 회고 ＋</button></div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div></div></div>'
- box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+visualPlans(i,d)+'</div>')
+ box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+summaryPanel(i,d)+'</div>')
  const machine=box.querySelector('.machine'),buttons=box.querySelectorAll('.switches button'),caption=box.querySelector('.delta')
  let after=true,mob=false
  function update(){
@@ -271,7 +271,7 @@ const briefs=[
  ['인간형 3D 동작과 접촉·회피 판정','관절 분리·자연스러운 움직임·타격 판정 개선','한 발 고정','펀치·회피','승패 판정','레벨별 기술 해금으로 단계적 조작 학습']
 ]
 function summaryPanel(i,d){
- if(i<4)return visualPlans(i,d);
+ if(i<4)return visualPlans(i,d)+'<details class="caseReview"><summary>세부 설계와 회고</summary>'+['핵심 로직','설계 결정','회고'].map((label,k)=>'<div><strong>'+label+'</strong><p>'+d[11+k]+'</p></div>').join('')+'</details>';
  return gameNote(i,d,'');
 }
 const liveObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
@@ -310,11 +310,12 @@ const menu=document.createElement('div');menu.className='caseMenu';host.append(m
 // Position the marketing case between the mobile apps and redesigns.
 $('#case1').after($('#story'),$('#channelMetrics'))
 all('.words article').forEach((el,i)=>{el.innerHTML=storyPanels[i];el.querySelector('h3')?.classList.add('storyHeading')})
-const caseLinks=all('.caseMenu a'),boxes=all('.study')
+menu.querySelector('a[href="#case1"]').insertAdjacentHTML('afterend','<a href="#story">이슬이</a>')
+const caseLinks=all('.caseMenu a'),boxes=caseLinks.map(a=>$(a.hash))
 let currentCase=-1
 function highlight(){
  if(document.body.classList.contains('inCover'))return
- const n=boxes.findIndex(b=>{let r=b.getBoundingClientRect();return r.top<innerHeight*.48&&r.bottom>innerHeight*.48})
+ const n=boxes.findIndex(b=>{let r=b.getBoundingClientRect();return r.top<innerHeight*.48&&(r.bottom>innerHeight*.48||(b.id==='story'&&$('#channelMetrics').getBoundingClientRect().bottom>innerHeight*.48))})
  if(currentCase===n)return;currentCase=n
  caseLinks.forEach((a,i)=>a.classList.toggle('chosen',n===i))
  if(n!==-1)menu.scrollLeft=caseLinks[n].offsetLeft-menu.clientWidth/2+caseLinks[n].clientWidth/2
@@ -558,7 +559,7 @@ function renderStats(){
  $('#audience').textContent=number(y.followers+i.followers+t.followers)
  all('.socialRow').forEach((el,k)=>{
    const row=[y,i,t][k]
-   el.querySelector('strong').textContent=(k?'약 '+views(row.views):number(row.views))+'회'
+   el.style.setProperty('--ratio',(100*row.views/Math.max(y.views,i.views,t.views))+'%');el.querySelector('strong').textContent=(k?'약 '+views(row.views):number(row.views))+'회'
    el.querySelector('b').textContent=(k?'팔로워 ':row.followers===5000?'2개월 만에 구독자 ':'구독자 ')+number(row.followers)+'명'+(!k&&row.followers===5000?' 달성':'')
    el.querySelector(':scope > span').textContent=Number.isFinite(row.likes)?'좋아요 '+number(row.likes)+'개':''
  })
