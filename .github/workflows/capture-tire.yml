@@ -1,4 +1,4 @@
-name: Capture latest portfolio gameplay
+name: Copy verified Tire Boxing build
 on:
   push:
     branches:
@@ -8,9 +8,9 @@ on:
 permissions:
   contents: write
 jobs:
-  capture:
+  copy:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -19,25 +19,12 @@ jobs:
           ref: 71067f3c6f184bcb9721a82cff4f4efb77f5e66d
           path: tire-src
           persist-credentials: false
-      - name: Install browser and recording tools
+      - name: Copy latest game build with assets and licenses
         run: |
-          npm install --no-save playwright @ffmpeg-installer/ffmpeg
-          npx playwright install --with-deps chromium
-          node -p "require('@ffmpeg-installer/ffmpeg').path"
-      - name: Play actual game and capture
-        run: |
-          python3 -m http.server 4173 --directory tire-src > /tmp/tire-http.log 2>&1 &
-          node .github/capture-tire.cjs
-          FFMPEG=$(node -p "require('@ffmpeg-installer/ffmpeg').path")
-          START=$(cat /tmp/tire-start)
-          "$FFMPEG" -y -ss "$START" -i /tmp/tire-raw.webm -t 13 -an -c:v libvpx-vp9 -b:v 1100k -crf 32 -pix_fmt yuv420p -vf 'fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2' preview/tire-play-71067f3.webm
-          "$FFMPEG" -y -ss 3 -i preview/tire-play-71067f3.webm -frames:v 1 -q:v 3 preview/tire-play-71067f3.jpg
-          test -s preview/tire-play-71067f3.webm
-          test -s preview/tire-play-71067f3.jpg
-      - name: Save capture to temporary branch
-        run: |
+          mkdir -p preview/tire-latest
+          git -C tire-src archive HEAD | tar -xf - -C preview/tire-latest
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/tire-play-71067f3.webm preview/tire-play-71067f3.jpg
-          git commit -m "Capture actual gameplay from Tire Boxing 71067f3"
+          git add preview/tire-latest
+          git commit -m "Copy latest Tire Boxing game build for portfolio play link"
           git push origin HEAD:capture/tire-gameplay-71067f3
