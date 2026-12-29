@@ -41,12 +41,12 @@ let calm=matchMedia('(prefers-reduced-motion: reduce)').matches,selected=-1,manu
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');if(!e.target.matches('.stat'))e.target.classList.add('appear');reveal.unobserve(e.target)}}),{threshold:.06})
 all('.stat,.about h2,.archive h2,.metrics h2,.entry').forEach(x=>reveal.observe(x))
 const studies=[
-['서울와인','웹 리디자인 · 납품 완료',"선물할 와인을 용도와 예산으로 쉽게 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 기획 · 프런트엔드","3주","고객 웹 리디자인 납품 완료 · 관리자 체험판",'https://tpwls4470.github.io/wine/','사이트 보기',
+['서울와인','웹 리디자인 · 납품 완료',"선물할 와인을 용도와 예산으로 쉽게 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 기획 · 프런트엔드","3주","고객 웹 리디자인 납품 완료",'https://tpwls4470.github.io/wine/','사이트 보기',
 "기존 홈의 낮은 가독성, 큰 팝업, 정리되지 않은 상품 누끼와 복잡한 메뉴를 발견했습니다. PDF 분석에서 9개 상위 메뉴와 188개 중복 분류 상품을 확인해 구매 목적 중심으로 정보 구조를 재설계할 필요가 있다고 판단했습니다.",
 "목적별·가격대별 탐색을 마련하고 와인·프리미엄 와인·양주·베스트 와인 섹션을 나눴습니다. 히어로 배너와 상품 누끼를 정돈해 상품을 보기 쉽게 개선했습니다.",
 "홈 → 목적·예산 선택 → 상품 비교 → 상세 → 장바구니",
-"종류와 국가를 독립적으로 유지하는 복합 필터와 상품 상세의 와인 속성 비교를 설계했습니다. 관리자 체험판에서는 상품 검색과 배너 미리보기 흐름을 제공합니다.",
-"기존 메뉴 9개를 구매 목적 중심 5개로 재구성하는 제안서를 작성했습니다. 시안을 고객사에 전달해 확정한 뒤 반응형 웹을 구현하고 납품했습니다. 제안서의 전체 B2B 업무 흐름은 제안 범위이며 관리자 체험판과 실제 운영 연동은 별개입니다.",
+"종류와 국가를 독립적으로 유지하는 복합 필터와 상품 상세의 와인 속성 비교를 설계했습니다.",
+"기존 메뉴 9개를 구매 목적 중심 5개로 재구성하는 제안서를 작성했습니다. 시안을 고객사에 전달해 확정한 뒤 반응형 웹을 구현하고 납품했습니다. 제안서의 전체 B2B 업무 흐름은 제안 범위입니다.",
 "팀장으로서 문제 분석부터 고객사 시안 확인, 구현, 납품까지 이어갔습니다. 정보 구조와 디자인을 실제 고객 요청에 맞추는 경험을 쌓았습니다.",
 [['종류·가격을 한꺼번에 비교','용도부터 선택하고 예산으로 좁히기','종류 / 국가 / 가격 / 상품 목록','기업 선물 / 예산 선택 / 추천 상품'],['국가 선택 후 종류를 다시 확인','앞서 고른 종류를 유지하며 탐색','와인 / 프랑스 / 종류 재확인','와인 + 프랑스 / 가격순 / 상세']]],
 ['예술인경력정보시스템','웹 리디자인 · 팀 프로젝트',"예술인이 필요한 업무를 한눈에 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 재설계 및 반응형 구현","2주","2개 시안 제안 · 기관 기존 사업 진행 중으로 미채택",'https://tpwls4470.github.io/teamproject/','팀 시안 보기',
@@ -170,7 +170,7 @@ const appNotes=[
   proposal:['와인','위스키','코냑','샴페인','기타 주류','선물세트','할인','올리브오일','대량 구매'],
   proposed:['와인','양주','선물·행사','프리미엄','B2B·대량구매'],
   delivery:[['note','문제 분석'],['image','시안 전달'],['check','고객사 확정'],['check','웹 납품']],
-  state:'고객사 시안 확정 → 반응형 웹 납품 완료 · 관리자 체험판은 별도'},
+  state:'고객사 시안 확정 → 반응형 웹 납품 완료'},
  {target:[['person','첫 신청 예술인','지원금·활동 증명'],['note','등록 예술인','경력 조회·증명서 발급']],pain:[['menu','홈 화면에 모든 정보 밀집'],['clock','등록·신청 경로 찾기 어려움']],intent:'직접 지원금을 신청하며 겪은 불편을 팀에 제안해 필요한 업무부터 보이도록 재설계.',
   fixes:[['menu','스크롤 없는 정보 밀집 홈','menu','스크롤·업무별 섹션','정보 우선순위 분리'],['note','신청·조회·출력 경로 혼재','check','핵심 업무 바로가기','목적에 맞게 진입'],['image','서비스 목적 전달 부족','image','예술인 사진·히어로 문구','당신의 작업은 경력으로 남습니다']],
   steps:[['phone','홈·히어로'],['note','업무 선택'],['check','신청 유형'],['person','신청 정보'],['image','증빙 자료'],['check','확인']],
@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{
 const original=['https://seoulwines.com/','https://www.kawfartist.kr/hkor/userMain/hkorMain.do?sso=ok']
 function redesign(box,i,d,order){
  box.classList.add('remake','remake'+i)
- box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+(i?'':' <a href="https://seoul-wine-admin-preview.vercel.app/admin/" target="_blank" rel="noopener">관리자 ↗</a>')+'<br><button class="readCase">설계 과정과 회고 ＋</button></div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div></div></div>'
+ box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+'</div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div></div></div>'
  box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+summaryPanel(i,d)+'</div>')
  const machine=box.querySelector('.machine'),buttons=box.querySelectorAll('.switches button'),caption=box.querySelector('.delta')
  let after=true,mob=false
@@ -234,7 +234,6 @@ function redesign(box,i,d,order){
  if(!calm&&window.gsap)gsap.from(machine.firstElementChild,{clipPath:'inset(0 100% 0 0)',duration:.48,ease:'power3.out'})
  }
  buttons.forEach((b,k)=>b.onclick=()=>{if(k<2)after=k===1;else mob=k===3;update()})
- box.querySelector('.readCase').onclick=()=>{$('#title').textContent=d[0]+' · 프로젝트 기록';$('#pager').replaceChildren();$('#media').innerHTML='<div class="studyCopy gameNotes"><p>'+d.slice(3,6).join('　/　')+'</p>'+summaryPanel(i,d)+'</div>';modal.showModal();modal.scrollTop=0}
  observer.observe(machine);update()
 }
 const playing=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
