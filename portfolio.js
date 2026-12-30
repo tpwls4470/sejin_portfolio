@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{
 const original=['https://seoulwines.com/','https://www.kawfartist.kr/hkor/userMain/hkorMain.do?sso=ok']
 function redesign(box,i,d,order){
  box.classList.add('remake','remake'+i)
- box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+'</div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div></div></div>'
+ box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+'</div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div><p class="compareHint"><span>화면 안에서 스크롤하면 사이트 전체를 볼 수 있어요.<br>화면 밖에서는 포트폴리오가 스크롤됩니다.</span><a class="compareOpen" target="_blank" rel="noopener noreferrer">새 창에서 보기 ↗</a></p></div></div>'
  box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+summaryPanel(i,d)+'</div>')
  const machine=box.querySelector('.machine'),buttons=box.querySelectorAll('.switches button'),caption=box.querySelector('.delta')
  let after=true,mob=false
@@ -229,8 +229,13 @@ function redesign(box,i,d,order){
  caption.innerHTML='<small>'+(after?'AFTER':'BEFORE')+'</small><strong>'+words[Number(after)]+'</strong>'
  const dest=after?d[6]:original[i]
  machine.classList.toggle('compact',mob)
- machine.innerHTML='<div class="device '+(mob?'phone':'')+'"><iframe loading="lazy" tabindex="-1" referrerpolicy="no-referrer" title="'+d[0]+(after?' 리디자인':' 기존 사이트')+'" width="'+(mob?390:1440)+'" height="'+(mob?830:900)+'" src="'+dest+'"></iframe></div>'
- fit(machine)
+ const old=machine.querySelector('.compareViewport');if(old)observer.unobserve(old)
+ machine.innerHTML='<div class="device compareViewport '+(mob?'phone':'')+'"><iframe loading="lazy" tabindex="0" referrerpolicy="no-referrer" title="'+d[0]+(after?' 리디자인':' 기존 사이트')+' — 스크롤 가능한 미리보기" width="'+(mob?390:1440)+'" height="'+(mob?830:900)+'"></iframe></div>'
+ const viewport=machine.firstElementChild,frame=viewport.querySelector('iframe')
+ box.querySelector('.compareOpen').href=dest
+ frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;if(!doc?.head)return;const style=doc.createElement('style');style.textContent='html,body{overscroll-behavior:contain!important}';doc.head.append(style)}catch{ /* External sites manage their own scrolling. */ }})
+ frame.src=dest
+ observer.observe(viewport);fit(machine)
  if(!calm&&window.gsap)gsap.from(machine.firstElementChild,{clipPath:'inset(0 100% 0 0)',duration:.48,ease:'power3.out'})
  }
  buttons.forEach((b,k)=>b.onclick=()=>{if(k<2)after=k===1;else mob=k===3;update()})
@@ -258,7 +263,7 @@ function gameCase(box,i,d,order,action){
  box.querySelectorAll('.pausePlay').forEach(pause=>pause.onclick=()=>{const back=pause.closest('.gamePane').querySelector('.backPlay'),stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)})
  box.querySelector('.goNote').onclick=()=>{if(calm||innerWidth<=900)box.querySelector('.gameExplain').scrollIntoView({behavior:calm?'instant':'smooth'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-box.querySelector('.gameStage').offsetHeight-64,behavior:'smooth'})}
 }
-function fit(el){const f=el.querySelector('iframe');if(f){const scale=parseFloat(getComputedStyle(f.parentNode).width)/Number(f.width);if(f.parentNode.classList.contains('phoneViewport')&&scale>0)f.style.height=(f.parentNode.clientHeight/scale)+'px';f.style.transform='scale('+scale+')'}}
+function fit(el){const f=el.querySelector('iframe');if(f){const parent=f.parentNode,compare=parent.classList.contains('compareViewport');const scale=(compare?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(compare&&scale>0)f.style.height=(parent.clientHeight/scale)+'px';if(parent.classList.contains('phoneViewport')&&scale>0)f.style.height=(f.parentNode.clientHeight/scale)+'px';f.style.transform='scale('+scale+')'}}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
 studies[3][6]='https://subcheck-mobile-tpwls4470.satinyshark14.chatgpt.site/'
 studies[3][7]='모바일 웹앱 열기'
