@@ -43,54 +43,54 @@ all('.stat,.about h2,.archive h2,.metrics h2,.entry').forEach(x=>reveal.observe(
 const studies=[
 ['서울와인','웹 리디자인 · 납품 완료',"선물할 와인을 용도와 예산으로 쉽게 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 기획 · 프런트엔드","3주","고객 웹 리디자인 납품 완료",'https://tpwls4470.github.io/wine/','사이트 보기',
 "기존 홈의 낮은 가독성, 큰 팝업, 정리되지 않은 상품 누끼와 복잡한 메뉴를 발견했습니다. PDF 분석에서 9개 상위 메뉴와 188개 중복 분류 상품을 확인해 구매 목적 중심으로 정보 구조를 재설계할 필요가 있다고 판단했습니다.",
-"목적별·가격대별 탐색을 마련하고 와인·프리미엄 와인·양주·베스트 와인 섹션을 나눴습니다. 히어로 배너와 상품 누끼를 정돈해 상품을 보기 쉽게 개선했습니다.",
-"홈 → 목적·예산 선택 → 상품 비교 → 상세 → 장바구니",
-"종류와 국가를 독립적으로 유지하는 복합 필터와 상품 상세의 와인 속성 비교를 설계했습니다.",
-"기존 메뉴 9개를 구매 목적 중심 5개로 재구성하는 제안서를 작성했습니다. 시안을 고객사에 전달해 확정한 뒤 반응형 웹을 구현하고 납품했습니다. 제안서의 전체 B2B 업무 흐름은 제안 범위입니다.",
-"팀장으로서 문제 분석부터 고객사 시안 확인, 구현, 납품까지 이어갔습니다. 정보 구조와 디자인을 실제 고객 요청에 맞추는 경험을 쌓았습니다.",
-[['종류·가격을 한꺼번에 비교','용도부터 선택하고 예산으로 좁히기','종류 / 국가 / 가격 / 상품 목록','기업 선물 / 예산 선택 / 추천 상품'],['국가 선택 후 종류를 다시 확인','앞서 고른 종류를 유지하며 탐색','와인 / 프랑스 / 종류 재확인','와인 + 프랑스 / 가격순 / 상세']]],
+"목적별 · 가격대별 탐색을 마련하고 와인 · 프리미엄 와인 · 양주 · 베스트 와인 섹션을 나눴습니다. 히어로 배너와 상품 누끼를 정돈해 상품을 보기 쉽게 개선했습니다.",
+"홈 → 목적 · 예산 선택 → 상품 비교 → 상세 → 장바구니",
+"‘레드와인 + 프랑스’ 등 종류 · 국가 동시 선택 필터 및 상품 비교 기능 구현",
+"B2B 전체 흐름은 기획안까지만 제안, 실제 웹사이트는 메인 · 상품 탐색 중심으로 구현 및 납품",
+"고객사 피드백에 맞춰 메뉴와 디자인을 조율해 시안 확정부터 납품까지 완료",
+[['종류 · 가격을 한꺼번에 비교','용도부터 선택하고 예산으로 좁히기','종류 / 국가 / 가격 / 상품 목록','기업 선물 / 예산 선택 / 추천 상품'],['국가 선택 후 종류를 다시 확인','앞서 고른 종류를 유지하며 탐색','와인 / 프랑스 / 종류 재확인','와인 + 프랑스 / 가격순 / 상세']]],
 ['예술인경력정보시스템','웹 리디자인 · 팀 프로젝트',"예술인이 필요한 업무를 한눈에 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 재설계 및 반응형 구현","2주","2개 시안 제안 · 기관 기존 사업 진행 중으로 미채택",'https://tpwls4470.github.io/teamproject/','팀 시안 보기',
 "직접 지원금을 신청하면서 한 화면에 많은 정보가 밀집해 신청과 경력 등록 경로를 찾기 어렵다고 느꼈습니다. 이 경험을 팀에 제안해 리디자인을 시작했습니다.",
-"스크롤이 있는 홈으로 섹션을 분리하고 신청·내역 조회·확인서 출력의 우선순위를 높였습니다. 예술인 사진과 “당신의 작업은 경력으로 남습니다”라는 문구를 히어로에 배치했습니다.",
+"스크롤이 있는 홈으로 섹션을 분리하고 신청 · 내역 조회 · 확인서 출력의 우선순위를 높였습니다. 예술인 사진과 “당신의 작업은 경력으로 남습니다”라는 문구를 히어로에 배치했습니다.",
 "업무 선택 → 신청 유형 → 신청 정보 → 증빙 자료 → 확인",
-"분야별 기준·영상 안내, FAQ 검색과 분류를 제공하고 실제 업무는 공식 서비스와 구분했습니다.",
+"분야별 안내 · FAQ 검색 구현, 실제 신청 · 발급은 공식 사이트 영역으로 구분 안내",
 "예술적 이미지를 활용한 시안과 공공기관에 어울리는 깔끔한 시안 두 가지를 준비했습니다. 팀장으로서 직접 전화로 전달 의사를 밝혔으나 기관은 이미 디자인 사업 진행 중이라고 답했습니다.",
-"납품으로 이어지지는 않았지만 실제 불편을 팀 기획으로 전환하고 기관에 직접 제안하는 경험을 얻었습니다. 공공 서비스의 목적과 정보 우선순위를 먼저 고려하는 법을 배웠습니다.",
+"공공 사이트는 꾸미기보다 급히 찾는 신청 · 조회 버튼을 맨 앞에 두는 게 핵심임을 확인",
 [['안내에서 필요한 업무 찾기','목적에 맞는 업무로 바로 진입','제도 안내 / 분야별 기준 / 신청 경로','신청 / 내역 조회 / 확인서 출력'],['작은 화면에서 긴 안내 탐색','접이식 메뉴와 분류별 답변','상단 링크 / 긴 안내문 / 질문 목록','메뉴 / FAQ 검색 / 답변 펼치기']]],
-['성수팝','모바일 웹앱 · 프로토타입','성수 팝업, 기다림 없이 손안에서 만나다','1인 프로젝트 · 서비스 기획 · UX/UI · 웹 프로토타입','2주','웹 프로토타입 공개 · 실제 판매·쿠폰 연동 전','https://seongsu-pop.vercel.app/','성수팝 체험',
-'성수를 찾는 외국인과 국내 방문객은 뷰티·패션 팝업에 관심이 많지만 예약과 긴 웨이팅 때문에 관람, 체험, 구매 기회를 놓치기도 합니다. 팝업 한정 상품과 브랜드 이야기를 온라인에서도 접할 수 있도록 기획했습니다.',
+['성수팝','모바일 웹앱 · 프로토타입','성수 팝업, 기다림 없이 손안에서 만나다','1인 프로젝트 · 서비스 기획 · UX/UI · 웹 프로토타입','2주','웹 프로토타입 공개 · 실제 판매 · 쿠폰 연동 전','https://seongsu-pop.vercel.app/','성수팝 체험',
+'성수를 찾는 외국인과 국내 방문객은 뷰티 · 패션 팝업에 관심이 많지만 예약과 긴 웨이팅 때문에 관람, 체험, 구매 기회를 놓치기도 합니다. 팝업 한정 상품과 브랜드 이야기를 온라인에서도 접할 수 있도록 기획했습니다.',
 '브랜드 사진 큐브를 돌려 제품을 발견하고, 브랜드별 이벤트 안내와 미니 체험으로 이어집니다. 큐브 주변을 날아다니는 성수팝 캐릭터를 클릭해 할인쿠폰을 받는 리워드는 체류와 재방문을 위한 기획 요소입니다.',
-'인트로 → 로그인 화면 → 홈 큐브 → 브랜드 이벤트·체험 → 상품 상세 → 장바구니·구매',
-'한·영 언어 전환과 체험 스탬프, 상품 탐색 및 장바구니 흐름을 구현했습니다. 실제 로그인·결제·배송과 실사용 할인쿠폰 연동은 아직 남아 있습니다.',
-'팝업 운영 기간은 1주부터 수개월까지 다양하므로 2주 단위 큐레이션을 운영 기준으로 제안했습니다. 현장과 동일한 경험을 재현하기보다는 브랜드 고유의 이벤트를 간결한 디지털 체험으로 전달합니다.',
-'성수 골목 사진에 딥 그린과 라임 포인트, 글래스 레이어를 얹어 현장감과 가독성을 함께 살렸습니다. 큐브 회전과 탭을 분리해 탐색을 편하게 만들었습니다.'],
-['서브체크','모바일 웹앱 · 개인 테스트','구독료와 AI 잔여량을 한눈에','1인 프로젝트 · 서비스 기획 · UX/UI · 웹앱 구현','1주','일부 서비스 수집·동기화 테스트 확인 · 확장 중','https://github.com/tpwls4470/subcheck','구현 기록',
-'AI와 OTT 등 월·연간 구독이 늘면서 해지 시점을 놓쳐 원치 않는 갱신이 발생합니다. AI마다 다른 크레딧과 시간·주간 한도를 별도로 확인해야 하는 불편도 있었습니다.',
-'홈에서 구독 서비스, 플랜, 금액, 결제·해지 시점과 잔여량을 확인합니다. 서비스 등록과 새로고침을 제공하고 상세에서는 사용량, 확인 시점과 한도 초기화 정보를 보여주고 월별 사용 패턴을 확인하는 흐름으로 설계했습니다.',
-'홈 대시보드 → 서비스 등록 → 연결·새로고침 → 상세 사용량·구독 관리',
-'공식 API와 사용자가 동의한 Chrome 확장을 통해 일부 서비스를 수집합니다. ChatGPT Codex·Work 공유 한도와 Kling 크레딧 조회 및 계정 동기화 테스트를 확인했습니다. 모든 AI 서비스에 대한 통합 연동은 진행 중입니다.',
+'인트로 → 로그인 화면 → 홈 큐브 → 브랜드 이벤트 · 체험 → 상품 상세 → 장바구니 · 구매',
+'한 · 영 언어 전환과 체험 스탬프, 상품 탐색 및 장바구니 흐름을 구현했습니다. 실제 로그인 · 결제 · 배송과 실사용 할인쿠폰 연동은 아직 남아 있습니다.',
+'오프라인 전체를 옮기기보다, 브랜드별 핵심 이벤트만 가벼운 모바일 체험으로 압축',
+'성수 골목 사진에 반투명 카드와 딥 그린 · 라임 포인트를 얹어 현장감과 가독성 확보'],
+['서브체크','모바일 웹앱 · 개인 테스트','구독료와 AI 잔여량을 한눈에','1인 프로젝트 · 서비스 기획 · UX/UI · 웹앱 구현','1주','일부 서비스 수집 · 동기화 테스트 확인 · 확장 중','https://github.com/tpwls4470/subcheck','구현 기록',
+'AI와 OTT 등 월 · 연간 구독이 늘면서 해지 시점을 놓쳐 원치 않는 갱신이 발생합니다. AI마다 다른 크레딧과 시간 · 주간 한도를 별도로 확인해야 하는 불편도 있었습니다.',
+'홈에서 구독 서비스, 플랜, 금액, 결제 · 해지 시점과 잔여량을 확인합니다. 서비스 등록과 새로고침을 제공하고 상세에서는 사용량, 확인 시점과 한도 초기화 정보를 보여주고 월별 사용 패턴을 확인하는 흐름으로 설계했습니다.',
+'홈 대시보드 → 서비스 등록 → 연결 · 새로고침 → 상세 사용량 · 구독 관리',
+'공식 API와 사용자가 동의한 Chrome 확장을 통해 일부 서비스를 수집합니다. ChatGPT Codex · Work 공유 한도와 Kling 크레딧 조회 및 계정 동기화 테스트를 확인했습니다. 모든 AI 서비스에 대한 통합 연동은 진행 중입니다.',
 '서비스마다 수집 방식과 한도가 달라 값과 확인 시점을 함께 표시하고 미확인 값은 비워 둡니다. 확장 설치 부담을 낮추고 다른 서비스 연결 및 장기 안정성을 검증하는 것이 남은 과제입니다.',
-'기본 스카이 블루·화이트 카드와 딥 블루 핵심 지표를 사용했습니다. 게이지, 비용 카드와 여백으로 복잡한 숫자를 분리하고, 라벤더·피치 테마 선택으로 개인화할 수 있도록 설계했습니다.'],
+'기본 스카이 블루 · 화이트 카드와 딥 블루 핵심 지표를 사용했습니다. 게이지, 비용 카드와 여백으로 복잡한 숫자를 분리하고, 라벤더 · 피치 테마 선택으로 개인화할 수 있도록 설계했습니다.'],
 ['심해 해루질','3D 게임 · PC 웹',"바닷속을 탐험하고 해양 생물을 직접 채집하는 1인칭 3D 웹 게임입니다.","1인 프로젝트 · 게임 기획 · AI 기반 3D 구현 · 조작 UX","3일","PC 웹 공개",'https://oceangame-seven.vercel.app/','게임 시작',
-"해루질 영상을 좋아하지만 직접 바다에서 채집하기 어려워 간접 체험을 기획했습니다. 바닷속 빛과 생물의 자연스러운 모습·움직임, 수중 소리 구현이 어려웠습니다.",
-"물소리를 들으며 심해를 탐험하고 집게·채집망·작살로 생물을 채집합니다. 도구별 조작과 생물의 움직임을 구분했습니다.",
+"해루질 영상을 좋아하지만 직접 바다에서 채집하기 어려워 간접 체험을 기획했습니다. 바닷속 빛과 생물의 자연스러운 모습 · 움직임, 수중 소리 구현이 어려웠습니다.",
+"물소리를 들으며 심해를 탐험하고 집게 · 채집망 · 작살로 생물을 채집합니다. 도구별 조작과 생물의 움직임을 구분했습니다.",
 "탐험 → 생물 발견 → 도구 선택 → 채집 → 장비 강화",
 "Three.js로 수중 장면과 생물 움직임을 구현했습니다. 물고기는 시야 밖에서 재배치하도록 조정했습니다.",
-"수중 게임과 생물 레퍼런스를 반복 조사해 조명·헤엄·공격 움직임·포획 동작과 소리의 AI 지시를 구체화했습니다.",
+"수중 게임과 생물 레퍼런스를 반복 조사해 조명 · 헤엄 · 공격 움직임 · 포획 동작과 소리의 AI 지시를 구체화했습니다.",
 "집게 수납 시간은 약 1.94초에서 0.97초로 개선했습니다. 화면뿐 아니라 소리와 조작의 일관성이 실제 체험감을 좌우한다는 것을 배웠습니다."],
-['스트레스룸','SMASH ROOM · 3D 웹 게임',"집·사무실 등에서 물건을 잡고 던지며 파손을 체험하는 3D 웹 게임입니다.","1인 프로젝트 · 게임 기획 · AI 기반 3D 구현 · 공간·사운드 연출","3일","웹 게임 공개",'','',
-"오프라인 스트레스 해소 공간을 보고 안전한 가상 공간에서 물건을 부수는 재미를 구현하고자 했습니다. 잡기·던지기·충돌하는 물체의 상호작용이 어려웠습니다.",
+['스트레스룸','SMASH ROOM · 3D 웹 게임',"집 · 사무실 등에서 물건을 잡고 던지며 파손을 체험하는 3D 웹 게임입니다.","1인 프로젝트 · 게임 기획 · AI 기반 3D 구현 · 공간 · 사운드 연출","3일","웹 게임 공개",'','',
+"오프라인 스트레스 해소 공간을 보고 안전한 가상 공간에서 물건을 부수는 재미를 구현하고자 했습니다. 잡기 · 던지기 · 충돌하는 물체의 상호작용이 어려웠습니다.",
 "집, 사무실, 폐허, 창고에서 물건을 잡고 던지거나 내려칩니다. 도미노 문양과 다양한 가상 도구로 플레이 선택지를 더했습니다.",
-"장소 선택 → 물건 잡기 → 투척·타격 → 충돌·파손",
+"장소 선택 → 물건 잡기 → 투척 · 타격 → 충돌 · 파손",
 "물체 충돌과 내구도를 바탕으로 파편과 재질별 효과음을 연결하고 공간별 발소리를 다르게 구현했습니다.",
-"실제 물체의 움직임과 게임 예시를 조사해 AI 프롬프트를 반복 수정했습니다. 잡기·투척·충돌의 물리 상호작용과 다양한 도구를 점진적으로 개선했습니다.",
+"실제 물체의 움직임과 게임 예시를 조사해 AI 프롬프트를 반복 수정했습니다. 잡기 · 투척 · 충돌의 물리 상호작용과 다양한 도구를 점진적으로 개선했습니다.",
 "가상 공간의 손맛은 물체 간 상호작용과 소리의 타이밍에서 만들어진다는 점을 확인했습니다."],
 ['타이어 파이트','1 대 1 대전 · 웹 게임',"한 타이어에 한 발을 넣고 펀치와 회피로 겨루는 1대1 복싱 게임입니다.","1인 프로젝트 · 대전 규칙 · AI 기반 3D 선수 구현 · 조작 설계","3일","웹 게임 공개",'preview/tire-latest/index.html','게임 시작',
 "블랙컴뱃의 타이어 난타전을 보고 액션 강사 경험을 살려 가상 경기로 기획했습니다. 인간형 3D 모델의 관절 움직임, 타격 접촉과 회피 판정이 어려웠습니다.",
 "한 발을 타이어에 넣고 빠지면 실격되는 규칙으로 가까운 거리에서 공방을 이어갑니다. 관중과 경기장 연출로 몰입감을 높였습니다.",
-"선수 등장 → 발 고정 → 근접 공방 → 타격·회피 → 승패",
+"선수 등장 → 발 고정 → 근접 공방 → 타격 · 회피 → 승패",
 "선수가 상대를 바라보고 주먹과 신체의 접촉을 타격으로 판정하도록 구현했습니다. 조작은 키보드로 하며 레벨에 따라 기술을 단계적으로 사용할 수 있도록 설계했습니다.",
-"관절을 분리한 모델링을 통해 자세와 움직임을 조정하고 타점·접촉·회피 판정을 반복 검증했습니다.",
+"관절을 분리한 모델링을 통해 자세와 움직임을 조정하고 타점 · 접촉 · 회피 판정을 반복 검증했습니다.",
 "실제 경기장처럼 연출하고 타격과 회피의 단계적 해금으로 복잡한 조작을 쉽게 익히도록 했습니다."]]
 const artPath=k=>'folio/'+k+'.webp'
 const series=[['쿠팡 숨은 꿀템',[12,18,14,10,2]],['진짜 초콜릿 고르기',[26,8,6,20]],['일본 여행 전 꿀팁',[16]],['겨울 안국 데이트 코스',[22]],['크리스마스 데이트 코스',[24]],['겨울 국내 여행지',[28]],['모두의 AI 사용법',[30]],['터치스크린 맥북 활용법',[34]]]
@@ -154,26 +154,26 @@ const inkIcons={
 }
 function inkIcon(key){return '<svg class="inkIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="'+inkIcons[key]+'"/><path class="inkEcho" transform="translate(.6 -.4)" d="'+inkIcons[key]+'"/></svg>'}
 const appNotes=[
- {target:[['globe','해외 관광객','한국 뷰티·패션에 관심'],['people','국내 팝업 방문객','시간·거리 제약']],pain:[['clock','예약·긴 웨이팅'],['shop','한정 상품·체험 기회 놓침']],intent:'현장에 못 가도 팝업을 발견·체험하고 상품 구매 흐름까지 이어지도록.',
-  fixes:[['calendar','행사 정보 조사·갱신 부담','refresh','2주 단위 큐레이션','운영 계획',false],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트·미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기·쿠폰 리워드','리워드 기획',false]],
-  steps:[['phone','인트로'],['login','로그인 화면'],['cube','브랜드 큐브'],['shop','이벤트·체험'],['gift','상품 상세'],['cart','장바구니·구매']],
-  concept:['성수 골목 배경','딥 그린·라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],fixNote:'한·영 언어 전환으로 외국인 접근성을 높였습니다.',state:'한·영 전환 · 큐브·체험·장바구니 구현 / 실제 로그인·결제·쿠폰 연동 전'},
- {target:[['card','월·연간 구독자','OTT·쇼핑·AI 서비스'],['gauge','AI 다중 구독자','크레딧·시간·주간 한도']],pain:[['clock','해지 시점 놓침'],['gauge','잔여량을 서비스별 확인']],intent:'이번 달 구독료와 남은 AI 사용량을 앱 하나에서 확인하도록.',
-  fixes:[['card','원치 않는 구독 갱신','calendar','결제일·구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량·확인 시점 통합','일부 서비스 조회 확인'],['plug','API·Chrome 확장 연결 부담','refresh','동의 기반 연결·새로고침','다른 서비스 연동 진행 중',false]],
-  steps:[['phone','홈 대시보드'],['plus','서비스 등록'],['plug','연결·새로고침'],['gauge','사용량 상세'],['chart','구독료·결제일'],['calendar','구독 관리']],
-  concept:['스카이 블루·화이트','딥 블루','잔량 게이지·비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],fixNote:'확인되지 않은 사용량은 추정하지 않고 표시를 보류합니다.',state:'ChatGPT Codex·Work 공유 한도, Kling 크레딧 등 일부 조회·동기화 테스트 / 전체 연동 진행 중'},
- {target:[['gift','개인 구매 고객','선물·모임·데일리'],['people','기업·행사 담당자','예산과 수량에 맞는 상품']],pain:[['menu','복잡한 메뉴·낮은 가독성'],['image','큰 팝업·불완전한 상품 누끼']],intent:'와인의 품종을 몰라도 목적과 가격으로 원하는 상품을 쉽게 찾도록.',
-  fixes:[['menu','복잡한 메뉴·정보 밀집','menu','목적 중심 메뉴·홈 섹션','정보 구조 개편'],['image','큰 팝업·상품 누끼 불량','image','팝업 크기·배너·누끼 정돈','시각적 가독성 개선'],['wine','상품 선택 기준 부족','gift','목적·가격별 탐색','와인·프리미엄·양주·베스트 분리']],
-  steps:[['shop','홈·히어로'],['gift','구매 목적'],['card','가격대'],['wine','상품 비교'],['note','상세 정보'],['cart','장바구니']],
-  concept:['버건디·아이보리','정돈된 상품 누끼','목적별 카테고리'],colors:['#752b42','#dfcbb8','#f7f3ed'],
+ {target:[['globe','외국인','한국 뷰티 · 패션을 찾는 고객'],['people','국내 고객','성수 방문이 어려운 고객']],pain:[['clock','긴 웨이팅과 예약 실패'],['shop','한정 굿즈 · 체험 놓침']],intent:'성수에 못 가도 모바일로 팝업 체험부터 상품 구매까지 연결',
+  fixes:[['calendar','행사 정보 조사 · 갱신 부담','refresh','2주 단위 큐레이션','운영 계획',false],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트 · 미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기 · 쿠폰 리워드','리워드 기획',false]],
+  steps:[['phone','인트로'],['login','로그인 화면'],['cube','브랜드 큐브'],['shop','이벤트 · 체험'],['gift','상품 상세'],['cart','장바구니 · 구매']],
+  concept:['성수 골목 배경','딥 그린 · 라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],fixNote:'한 · 영 언어 전환으로 외국인 접근성을 높였습니다.',state:'한 · 영 전환 · 큐브 · 체험 · 장바구니 구현 / 실제 로그인 · 결제 · 쿠폰 연동 전'},
+ {target:[['card','OTT · 쇼핑 구독자','월 · 연간 구독'],['gauge','AI 다중 구독자','크레딧 · 시간 · 주간 한도']],pain:[['clock','결제일 놓침'],['gauge','AI 툴마다 남은 크레딧 개별 확인']],intent:'이번 달 총 구독료와 AI별 남은 사용량을 한 화면에서 바로 확인',
+  fixes:[['card','원치 않는 구독 갱신','calendar','결제일 · 구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량 · 확인 시점 통합','일부 서비스 조회 확인'],['plug','API · Chrome 확장 연결 부담','refresh','동의 기반 연결 · 새로고침','다른 서비스 연동 진행 중',false]],
+  steps:[['phone','홈 대시보드'],['plus','서비스 등록'],['plug','연결 · 새로고침'],['gauge','사용량 상세'],['chart','구독료 · 결제일'],['calendar','구독 관리']],
+  concept:['스카이 블루 · 화이트','딥 블루','잔량 게이지 · 비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],fixNote:'불러오지 못한 사용량은 추측 없이 빈칸 처리',state:'ChatGPT · Kling 등 일부 AI 사용량 조회 테스트 완료 (나머지 연동 중)'},
+ {target:[['gift','개인 구매 고객','선물 · 모임 · 데일리'],['people','기업 · 행사 담당자','예산과 수량에 맞는 상품']],pain:[['menu','복잡한 메뉴 · 낮은 가독성'],['image','화면을 가리는 큰 팝업 · 지저분하게 잘린 상품 사진']],intent:'와인 지식이 없어도 ‘선물용 · 5만 원대’처럼 용도와 예산만으로 간편 탐색',
+  fixes:[['menu','복잡한 메뉴 · 정보 밀집','menu','목적 중심 메뉴 · 홈 섹션','정보 구조 개편'],['image','화면을 가리는 큰 팝업 · 지저분하게 잘린 상품 사진','image','팝업 크기 · 배너 · 누끼 정돈','시각적 가독성 개선'],['wine','상품 선택 기준 부족','gift','목적 · 가격별 탐색','와인 · 프리미엄 · 양주 · 베스트 분리']],
+  steps:[['shop','홈 · 히어로'],['gift','구매 목적'],['card','가격대'],['wine','상품 비교'],['note','상세 정보'],['cart','장바구니']],
+  concept:['버건디 · 아이보리','정돈된 상품 누끼','목적별 카테고리'],colors:['#752b42','#dfcbb8','#f7f3ed'],
   fixNote:'제안서 분석: 기존 9개 상위 메뉴 → 구매 목적 중심 5개 메뉴 제안.',
   proposal:['와인','위스키','코냑','샴페인','기타 주류','선물세트','할인','올리브오일','대량 구매'],
-  proposed:['와인','양주','선물·행사','프리미엄','B2B·대량구매'],
+  proposed:['와인','양주','선물 · 행사','프리미엄','B2B · 대량구매'],
   delivery:[['note','문제 분석'],['image','시안 전달'],['check','고객사 확정'],['check','웹 납품']],
   state:'고객사 시안 확정 → 반응형 웹 납품 완료'},
- {target:[['person','첫 신청 예술인','지원금·활동 증명'],['note','등록 예술인','경력 조회·증명서 발급']],pain:[['menu','홈 화면에 모든 정보 밀집'],['clock','등록·신청 경로 찾기 어려움']],intent:'직접 지원금을 신청하며 겪은 불편을 팀에 제안해 필요한 업무부터 보이도록 재설계.',
-  fixes:[['menu','스크롤 없는 정보 밀집 홈','menu','스크롤·업무별 섹션','정보 우선순위 분리'],['note','신청·조회·출력 경로 혼재','check','핵심 업무 바로가기','목적에 맞게 진입'],['image','서비스 목적 전달 부족','image','예술인 사진·히어로 문구','당신의 작업은 경력으로 남습니다']],
-  steps:[['phone','홈·히어로'],['note','업무 선택'],['check','신청 유형'],['person','신청 정보'],['image','증빙 자료'],['check','확인']],
+ {target:[['person','첫 신청 예술인','지원금 · 활동 증명'],['note','등록 예술인','경력 조회 · 증명서 발급']],pain:[['menu','홈 화면에 모든 정보 밀집'],['clock','등록 · 신청 경로 찾기 어려움']],intent:'직접 지원금을 신청하며 느낀 불편 반영, 신청 · 조회 · 출력 버튼을 첫 화면 전면에 배치',
+  fixes:[['menu','스크롤 없는 정보 밀집 홈','menu','스크롤 · 업무별 섹션','정보 우선순위 분리'],['note','신청 · 조회 · 출력 경로 혼재','check','핵심 업무 바로가기','목적에 맞게 진입'],['image','서비스 목적 전달 부족','image','예술인 사진 · 히어로 문구','당신의 작업은 경력으로 남습니다']],
+  steps:[['phone','홈 · 히어로'],['note','업무 선택'],['check','신청 유형'],['person','신청 정보'],['image','증빙 자료'],['check','확인']],
   concept:['예술적 시안','공공기관형 시안','명확한 정보 위계'],colors:['#405c80','#e6c66d','#f7f5f0'],
   delivery:[['people','팀에 제안'],['image','시안 2종'],['phone','기관 연락'],['note','결과 확인']],
   fixNote:'팀장이 기관에 직접 연락했으며, 이미 디자인 사업이 진행 중이라는 답변을 받았습니다.',
@@ -183,27 +183,27 @@ const appNotes=[
 function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<div class="diagramCopy"><b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div></div>'}
 function diagramFlow(steps,cls=''){return '<div class="diagramFlow '+cls+'">'+steps.map((s,k)=>'<div class="flowStep"><small>'+String(k+1).padStart(2,'0')+'</small>'+inkIcon(s[0])+'<b>'+s[1]+'</b></div>').join('')+'</div>'}
 function fixDiagram(fixes){
- return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<span class="fixCopy"><b>'+b+'</b></span></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<span class="fixCopy"><b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</span></div></div>').join('')+'</div>'
+ return '<div class="fixHead"><span>문제 발견</span><span></span><span>설계 · 개선</span></div><div class="fixList">'+fixes.map(([a,b,c,e,f,done=true])=>'<div class="fixRow '+(done?'resolved':'pending')+'"><div>'+inkIcon(a)+'<span class="fixCopy"><b>'+b+'</b></span></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<span class="fixCopy"><b>'+e+'</b>'+(f?'<small>'+f+'</small>':'')+'</span></div></div>').join('')+'</div>'
 }
 function processLine(steps){return '<div class="processLine">'+steps.map(([icon,label])=>'<span>'+inkIcon(icon)+'<b>'+label+'</b></span>').join('')+'</div>'}
 function menuProposal(n){
  return '<div class="menuProposal"><div><small>기존 메뉴</small><strong>9개</strong><div>'+n.proposal.map(v=>'<span>'+v+'</span>').join('')+'</div></div>'+inkIcon('arrow')+'<div><small>PDF 개편 제안</small><strong>5개</strong><div>'+n.proposed.map(v=>'<span>'+v+'</span>').join('')+'</div></div></div>'
 }
 const gameRevisions=[
- {title:'바닷속을 직접 탐험하고 채집하는 재미',intent:'해루질 유튜브에서 시작한 아이디어. 직접 바다에 들어가기 어려워도 심해를 탐험하고 바다의 소리와 채집을 경험하도록.',fixes:[['wave','수중 빛·질감 표현','image','수중 레퍼런스·3D 연출',''],['fish','생물 외형·헤엄·공격','fish','생물 동작·포획 개선',''],['sound','수중 체험감 부족','sound','물소리·도구별 효과음','']],loop:'탐험 → 발견 → 집게·채집망·작살 → 채집'},
- {title:'가상 공간에서 느끼는 파괴의 손맛',intent:'오프라인 스트레스 해소 룸에서 착안. 집·사무실·폐허·창고에서 물건을 부수거나 도미노를 즐기도록.',fixes:[['box','잡기·던지기·내려치기','glove','물리 조작 반복 개선',''],['box','물체 간 충돌 표현','spark','파편·재질별 타격음',''],['refresh','단조로운 반복 플레이','cube','도미노·다양한 도구','']],loop:'장소 선택 → 잡기 → 투척·타격 → 파손'},
- {title:'한 발을 고정한 채 펼치는 근접 공방',intent:'블랙컴뱃의 타이어 난타전과 액션 강사 경험을 바탕으로, 가까운 거리에서 쉼 없이 겨루는 게임을 기획.',fixes:[['person','인간형 3D 동작 구현','person','관절 분리·자연스러운 포즈',''],['glove','타격 접촉·회피 판정','check','타점과 접촉 판정 개선',''],['levels','복잡한 키보드 조작','levels','레벨별 기술 해금','']],loop:'발 고정 → 펀치·회피 → 타격 판정 → 승패'}]
+ {title:'바닷속을 직접 탐험하고 채집하는 재미',intent:'바다에 못 가도 PC에서 물소리와 함께 심해 생물을 직접 잡는 체험 구현',fixes:[['wave','수중 빛 · 질감 표현','image','수중 레퍼런스 · 3D 연출',''],['fish','생물 외형 · 헤엄 · 공격','fish','생물 동작 · 포획 개선',''],['sound','수중 체험감 부족','sound','물소리 · 도구별 효과음','']],loop:'탐험 → 발견 → 집게 · 채집망 · 작살 → 채집'},
+ {title:'가상 공간에서 느끼는 파괴의 손맛',intent:'집 · 사무실 · 창고 속 물건을 던져 부수거나 도미노를 쓰러뜨리며 스트레스 해소',fixes:[['box','잡기 · 던지기 · 내려치기','glove','물리 조작 반복 개선',''],['box','물체 간 충돌 표현','spark','파편 · 재질별 타격음',''],['refresh','단조로운 반복 플레이','cube','도미노 · 다양한 도구','']],loop:'장소 선택 → 잡기 → 투척 · 타격 → 파손'},
+ {title:'한 발을 고정한 채 펼치는 근접 공방',intent:'블랙컴뱃의 타이어 난타전과 액션 강사 경험을 바탕으로, 가까운 거리에서 쉼 없이 겨루는 게임을 기획.',fixes:[['person','인간형 3D 동작 구현','person','관절 분리 · 자연스러운 포즈',''],['glove','타격 접촉 · 회피 판정','check','타점과 접촉 판정 개선',''],['levels','복잡한 키보드 조작','levels','레벨별 기술 해금','']],loop:'발 고정 → 펀치 · 회피 → 타격 판정 → 승패'}]
 const storyPanels=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
-'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('hook')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('family')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('twist')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('iterate')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
-'<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작·게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,105</b><small>2개월 만에 5천 명 돌파 · 12.29 기준</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p>']
+'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('hook')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('family')+'<b>가족 공감</b><small>육아 · 일상 에피소드</small></div><i>→</i><div>'+inkIcon('twist')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('iterate')+'<span>매일 제작 → 반응 · 요일 · 시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">유행 밈 모방 대신, 손주 생각 · 육아 기억 등 가족 공감 에피소드 중심 기획</p>',
+'<small>03　매일의 실험이 만든 성과</small><h3>매일 1편, 2개월 만에 만든 성장</h3><div class="storyNumbers"><div class="storyMilestone"><b>2개월</b><small>매일 1편 제작 · 게시</small></div><div class="storyMilestone primaryMilestone"><small>YOUTUBE 구독자</small><b>5,105</b><small>2개월 만에 5천 명 돌파 · 12.29 기준</small></div><div class="storyMilestone"><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일 · 시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p>']
 
 function visualPlans(i,d){
- const n=appNotes[[2,3,0,1][i]], contribution=['정보 구조 · 시안 제안 · 구현·납품','정보 구조 · 반응형 구현 · 기관 제안','큐브 · 체험 · 다국어 설계','조회 연동 · 최신성 검증'][i]
+ const n=appNotes[[2,3,0,1][i]], contribution=['정보 구조 · 시안 제안 · 구현 · 납품','정보 구조 · 반응형 구현 · 기관 제안','돌려보는 3D 브랜드 큐브 · 미니 이벤트 · 한 · 영 전환','AI 잔여량 자동 불러오기 · 갱신 시간 표시'][i]
  const goal='<h4>기획의도 · 타깃</h4><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div><dl class="planMeta"><dt>기여</dt><dd>'+contribution+'</dd><dt>도구</dt><dd>'+toolsUsed[i]+'</dd></dl>'
  const fixes=fixDiagram(n.fixes)+(n.proposal?menuProposal(n):'<p class="stateNote">'+n.fixNote+'</p>')
  const style='<h4>사용 흐름</h4>'+diagramFlow(n.steps)+'<div class="lookNote"><div class="swatches">'+n.colors.map(c=>'<i style="--swatch:'+c+'"></i>').join('')+'</div><div><h4>비주얼 콘셉트</h4><p>'+n.concept.join(' · ')+'</p></div></div>'+(n.delivery?'<h4>'+(i===0?'제안부터 납품까지':'리디자인 제안 과정')+'</h4>'+processLine(n.delivery):'')+'<p class="stateNote">'+n.state+'</p>'
- return '<div class="visualPlans"><div class="planTabs" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획·대상','문제와 해결','구조·콘셉트'].map((s,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" data-vtab="'+k+'">'+s+'</button>').join('')+'</div>'+[goal,fixes,style].map((s,k)=>'<section class="planPanel" role="tabpanel" '+(k?'hidden':'')+'>'+s+'</section>').join('')+'</div>'
+ return '<div class="visualPlans"><div class="planTabs" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획 · 대상','문제와 해결','구조 · 콘셉트'].map((s,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" data-vtab="'+k+'">'+s+'</button>').join('')+'</div>'+[goal,fixes,style].map((s,k)=>'<section class="planPanel" role="tabpanel" '+(k?'hidden':'')+'>'+s+'</section>').join('')+'</div>'
 }
 function gameNote(i,d,action){
  const n=gameRevisions[i-4]
@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{
 const original=['https://seoulwines.com/','https://www.kawfartist.kr/hkor/userMain/hkorMain.do?sso=ok']
 function redesign(box,i,d,order){
  box.classList.add('remake','remake'+i)
- box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청·조회·출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+'</div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div><p class="compareHint"><span>화면 안에서 스크롤하면 사이트 전체를 볼 수 있어요.<br>화면 밖에서는 포트폴리오가 스크롤됩니다.</span><a class="compareOpen" target="_blank" rel="noopener noreferrer">새 창에서 보기 ↗</a></p></div></div>'
+ box.innerHTML='<div class="remakeInner"><div class="brief"><small>0'+(order+1)+'　/　WEB REDESIGN</small><h3>'+d[0]+'</h3><p>'+[ '용도와 예산부터 고르는 와인 쇼핑몰','신청 · 조회 · 출력을 한 화면에서'][i]+'</p><dl>'+['역할','기간','상태','도구'].map((k,j)=>'<dt>'+k+'</dt><dd>'+(j===3?toolsUsed[i]:d[j+3])+'</dd>').join('')+'</dl><div class="delta"></div><a class="visitNew" href="'+d[6]+'" target="_blank" rel="noopener">작업 사이트 ↗</a> <a href="'+original[i]+'" target="_blank" rel="noopener noreferrer">기존 사이트 ↗</a>'+'</div><div class="compareBox"><div class="switches"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="machine"></div><p class="compareHint"><span>화면 안에서 스크롤하면 사이트 전체를 볼 수 있어요.<br>화면 밖에서는 포트폴리오가 스크롤됩니다.</span><a class="compareOpen" target="_blank" rel="noopener noreferrer">새 창에서 보기 ↗</a></p></div></div>'
  box.insertAdjacentHTML('beforeend','<div class="redesignNotes"><div><small>DESIGN PROCESS</small><h3>설계 노트</h3><p>'+d[0]+'</p></div>'+summaryPanel(i,d)+'</div>')
  const machine=box.querySelector('.machine'),buttons=box.querySelectorAll('.switches button'),caption=box.querySelector('.delta')
  let after=true,mob=false
@@ -271,13 +271,13 @@ studies[5][6]='https://stressroom.vercel.app/'
 studies[5][7]='게임 시작'
 const toolsUsed=['Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini','Figma · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Git · GitHub · Gemini · ChatGPT','Git · GitHub · Gemini · ChatGPT','Git · GitHub · Gemini · ChatGPT']
 const briefs=[
- ['복잡한 메뉴·큰 팝업·상품 누끼','목적·가격별 탐색과 메뉴·배너 정돈','용도 선택','예산 설정','와인 비교','시안 확정 → 반응형 웹 납품 완료'],
- ['홈 화면에 모든 정보 밀집','스크롤 섹션·핵심 업무 바로가기','업무 선택','기준 확인','신청·출력','2개 시안 · 팀장 직접 전화 제안 · 미채택'],
- ['예약·웨이팅과 방문 제약','브랜드 큐브·간접 체험·상품 탐색','인트로·로그인','큐브·브랜드 체험','상품·장바구니','2주 단위 큐레이션 제안 · 한·영 전환 · 쿠폰 리워드 기획'],
- ['결제·해지 시점과 AI 한도 확인의 번거로움','구독과 사용량 통합 대시보드','서비스 등록','연결·새로고침','상세 사용량 관리','일부 서비스 동기화 확인 · 전체 연동 진행 중'],
- ['수중 빛·생물의 외형과 움직임·체험감','수중 레퍼런스·3D 연출·생물 동작과 물소리 개선','탐험·발견','포획·회수','판매·강화','집게·채집망·작살로 실제 채집 감각 구현'],
- ['잡기·던지기·충돌하기 어려움','물리 조작 반복 개선·파편·재질별 타격음','장소 선택','잡기·투척','충돌·파손','도미노와 다양한 도구로 플레이 선택지 확장'],
- ['인간형 3D 동작과 접촉·회피 판정','관절 분리·자연스러운 움직임·타격 판정 개선','한 발 고정','펀치·회피','승패 판정','레벨별 기술 해금으로 단계적 조작 학습']
+ ['복잡한 메뉴 · 큰 팝업 · 상품 누끼','목적 · 가격별 탐색과 메뉴 · 배너 정돈','용도 선택','예산 설정','와인 비교','시안 확정 → 반응형 웹 납품 완료'],
+ ['홈 화면에 모든 정보 밀집','스크롤 섹션 · 핵심 업무 바로가기','업무 선택','기준 확인','신청 · 출력','2개 시안 · 팀장 직접 전화 제안 · 미채택'],
+ ['예약 · 웨이팅과 방문 제약','브랜드 큐브 · 간접 체험 · 상품 탐색','인트로 · 로그인','큐브 · 브랜드 체험','상품 · 장바구니','2주 단위 큐레이션 제안 · 한 · 영 전환 · 쿠폰 리워드 기획'],
+ ['결제 · 해지 시점과 AI 한도 확인의 번거로움','구독과 사용량 통합 대시보드','서비스 등록','연결 · 새로고침','상세 사용량 관리','일부 서비스 동기화 확인 · 전체 연동 진행 중'],
+ ['수중 빛 · 생물의 외형과 움직임 · 체험감','수중 레퍼런스 · 3D 연출 · 생물 동작과 물소리 개선','탐험 · 발견','포획 · 회수','판매 · 강화','집게 · 채집망 · 작살로 실제 채집 감각 구현'],
+ ['잡기 · 던지기 · 충돌하기 어려움','물리 조작 반복 개선 · 파편 · 재질별 타격음','장소 선택','잡기 · 투척','충돌 · 파손','도미노와 다양한 도구로 플레이 선택지 확장'],
+ ['인간형 3D 동작과 접촉 · 회피 판정','관절 분리 · 자연스러운 움직임 · 타격 판정 개선','한 발 고정','펀치 · 회피','승패 판정','레벨별 기술 해금으로 단계적 조작 학습']
 ]
 function summaryPanel(i,d){
  if(i<4)return visualPlans(i,d)+'<details class="caseReview"><summary>세부 설계와 회고</summary>'+['핵심 로직','설계 결정','회고'].map((label,k)=>'<div><strong>'+label+'</strong><p>'+d[11+k]+'</p></div>').join('')+'</details>';
@@ -309,7 +309,7 @@ const menu=document.createElement('div');menu.className='caseMenu';host.append(m
  const box=document.createElement('div');box.id=id;box.className='study'
  const action=d[6]?'<a class="cta" target="_blank" rel="noopener" href="'+d[6]+'">'+d[7]+' ↗</a>':''
  if(i<2||i>=4){if(i<2)redesign(box,i,d,order);else gameCase(box,i,d,order,action);host.append(box);return}
- box.innerHTML='<div class="studyHead"><small>0'+(order+1)+' / 07　 '+d[1]+'</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p></div><div class="studyBody"><div class="stickyArt"><div class="exhibit e'+i+'" id="screen'+i+'"></div></div><div class="studyCopy"><dl>'+['역할·팀','작업 기간','배포 상태'].map((x,k)=>'<dt>'+x+'</dt><dd>'+d[k+3]+'</dd>').join('')+'</dl>'+summaryPanel(i,d)+action+(i===0?' <a class="aux" target="_blank" rel="noopener" href="https://seoul-wine-admin-preview.vercel.app/admin/">관리자 미리보기 ↗</a>':'')+'</div></div>'
+ box.innerHTML='<div class="studyHead"><small>0'+(order+1)+' / 07　 '+d[1]+'</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p></div><div class="studyBody"><div class="stickyArt"><div class="exhibit e'+i+'" id="screen'+i+'"></div></div><div class="studyCopy"><dl>'+['역할 · 팀','작업 기간','배포 상태'].map((x,k)=>'<dt>'+x+'</dt><dd>'+d[k+3]+'</dd>').join('')+'</dl>'+summaryPanel(i,d)+action+(i===0?' <a class="aux" target="_blank" rel="noopener" href="https://seoul-wine-admin-preview.vercel.app/admin/">관리자 미리보기 ↗</a>':'')+'</div></div>'
  host.append(box)
  const el=$('#screen'+i)
  if(i===2)el.innerHTML="";else showLive(i)
@@ -683,7 +683,7 @@ function renderStats(){
    el.querySelector('b').textContent=(k?'팔로워 ':row.followers===5000?'2개월 만에 구독자 ':'구독자 ')+number(row.followers)+'명'+(!k&&row.followers===5000?' 달성':'')
    el.querySelector(':scope > span').textContent=Number.isFinite(row.likes)?'좋아요 '+(k===0?'약 ':'')+number(row.likes)+'개':''
  })
- $('.metrics .note').textContent="2026.12.29 운영 기록 기준 · 세 채널 합계 조회수 약 5,882,954회, 좋아요 약 42,008개, 구독자·팔로워 6,906명(중복 포함). 유튜브 좋아요는 영상 82개 표시값 합산으로 근사치이며, 단일 영상 최고 62만 회는 12.28 기록 기준입니다."
+ $('.metrics .note').textContent="2026.12.29 운영 기록 기준 · 세 채널 합계 조회수 약 5,882,954회, 좋아요 약 42,008개, 구독자 · 팔로워 6,906명(중복 포함). 유튜브 좋아요는 영상 82개 표시값 합산으로 근사치이며, 단일 영상 최고 62만 회는 12.28 기록 기준입니다."
 }
 async function refreshStats(){
  try{
