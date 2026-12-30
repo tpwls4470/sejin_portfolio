@@ -1117,6 +1117,36 @@ body.calm #about .gameControls .pausePlay{display:none}
   #about .gameMemo{padding-block:24px;max-height:none;overflow:visible}
 }
 </style>
+<style>
+/* Keep the large figures distinct from the secondary teal copy. */
+.highlightGrid .heroMetric{color:#2455b8}
+.highlightGrid h3{color:#10294d}
+#about .compareBox{min-width:0}
+#about .machine .compareViewport{position:relative;pointer-events:auto;overflow:hidden;isolation:isolate;touch-action:pan-y}
+#about .machine .compareViewport iframe{position:absolute;inset:0;display:block;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;border:0;max-width:none;transform-origin:0 0}
+#about .compareHint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 0;color:#c5d3e2;font-size:clamp(13px,1vw,16px);line-height:1.55}
+#about .compareHint a{flex-shrink:0;color:#a4e3e5;font-weight:650;border-bottom:1px solid currentColor}
+#about .compareHint a:hover,#about .compareHint a:focus-visible{color:#fff}
+/* Equal breathing room between actual content sections, without extending the scroll animations. */
+body{--chapter-space:clamp(100px,8vw,150px)}
+#about .study:not(.gameChapter){padding-block:var(--chapter-space)}
+#about .redesignNotes{margin-top:150px;padding-top:50px}
+#banners .coverPin{padding-block:clamp(100px,12svh,150px)}
+#work.landingJourney,body.calm #work.landingJourney,#details,#news{padding-block:var(--chapter-space)}
+#work.landingJourney .showroom{padding-block:0}
+@media(max-width:900px){
+ body{--chapter-space:clamp(64px,12vw,100px)}
+ #about .redesignNotes{margin-top:80px;padding-top:36px}
+ #about .compareHint{margin-top:18px;flex-wrap:wrap;justify-content:center;text-align:center}
+ #banners .coverPin{padding-block:88px 72px}
+}
+@media(max-height:650px){
+ #banners .coverPin{padding-block:75px 55px}
+}
+@media(max-height:450px){
+ #banners .coverPin{padding-block:60px 25px}
+}
+</style>
 </head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#results">성과</a><a href="#profile">소개</a><a href="#projects">작품</a><a href="#story">이슬이</a><a href="#banners">배너</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#news">카드뉴스</a><a href="#bomnal">공모전</a></nav><button id="motion">모션 끄기</button></header>
 <main><section class="prologue" aria-label="박세진 디자인 포트폴리오">
@@ -1173,6 +1203,6 @@ body.calm #about .gameControls .pausePlay{display:none}
 <div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><span class="contactPhone">010-4475-6264</span><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=37"></script><script src="art/bomnal/bomnal.js?v=2"></script><script src="brand-skills.js?v=1"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=38"></script><script src="art/bomnal/bomnal.js?v=2"></script><script src="brand-skills.js?v=1"></script></body></html>
 
 
