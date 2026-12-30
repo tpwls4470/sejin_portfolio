@@ -207,7 +207,7 @@ function visualPlans(i,d){
 }
 function gameNote(i,d,action){
  const n=gameRevisions[i-4]
- return '<div class="gameMemo"><small>'+d[0]+' / 작업 노트</small><h3>'+n.title+'</h3><p>'+n.intent+'</p><div class="gameMeta"><span>1인 프로젝트</span><span>3일</span><span>Gemini · ChatGPT</span></div>'+fixDiagram(n.fixes)+'<div class="gameLoop">'+inkIcon('arrow')+'<b>'+n.loop+'</b></div>'+action+'</div>'
+ return '<div class="gameMemo"><small>'+d[0]+' / 작업 노트</small><h3>'+n.title+'</h3><p>'+n.intent+'</p><div class="gameMeta"><span>1인 프로젝트</span><span>3일</span><span>Git · GitHub · Gemini · ChatGPT</span></div>'+fixDiagram(n.fixes)+'<div class="gameLoop">'+inkIcon('arrow')+'<b>'+n.loop+'</b></div>'+action+'</div>'
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-vtab]');if(!button)return
@@ -269,7 +269,7 @@ studies[3][6]='https://subcheck-mobile-tpwls4470.satinyshark14.chatgpt.site/'
 studies[3][7]='모바일 웹앱 열기'
 studies[5][6]='https://stressroom.vercel.app/'
 studies[5][7]='게임 시작'
-const toolsUsed=['HTML · CSS · JavaScript · ChatGPT · Gemini · Claude','HTML · CSS · JS · GitHub · ChatGPT · Gemini · Claude','HTML · CSS · JS · WebP · ChatGPT · Gemini','JavaScript · Chrome Extension · Web Push · ChatGPT · Gemini · Claude','Gemini · ChatGPT','Gemini · ChatGPT','Gemini · ChatGPT']
+const toolsUsed=['Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini','Figma · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','Git · GitHub · Gemini · ChatGPT','Git · GitHub · Gemini · ChatGPT','Git · GitHub · Gemini · ChatGPT']
 const briefs=[
  ['복잡한 메뉴·큰 팝업·상품 누끼','목적·가격별 탐색과 메뉴·배너 정돈','용도 선택','예산 설정','와인 비교','시안 확정 → 반응형 웹 납품 완료'],
  ['홈 화면에 모든 정보 밀집','스크롤 섹션·핵심 업무 바로가기','업무 선택','기준 확인','신청·출력','2개 시안 · 팀장 직접 전화 제안 · 미채택'],
