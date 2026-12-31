@@ -2347,7 +2347,7 @@ drawTexturedCube=function(s,axis='y'){
  if(!canvas){canvas=document.createElement('canvas');s._paintCanvas=canvas;canvas.setAttribute('aria-hidden','true')}
  canvas.className='textured-cube-canvas current-depth-canvas';
  if(canvas.parentElement!==cube)cube.append(canvas);
- const size=Math.round((s.element.clientWidth||128)*Math.min(devicePixelRatio||1,2)*1.5);
+ const size=Math.round((s.element.clientWidth||128)*Math.min(devicePixelRatio||1,1.5)*1.1);
  if(canvas.width!==size)canvas.width=canvas.height=size;
  const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,size,size);
  const angle=(s._slideV17||0)*90*(axis==='x'?-1:1);
