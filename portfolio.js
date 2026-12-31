@@ -413,7 +413,7 @@ posterOrder.forEach((key,i)=>{
 })
 // Gallery and cover flow use native vertical scroll and the same keyboard controls.
 const programs=[
- ['성수팝','APP · 01','손끝으로 돌려보는 성수동 팝업','preview/seongsu.html?v=12#home','SEONGSU<br>POP'],
+ ['성수팝','APP · 01','손끝으로 돌려보는 성수동 팝업','preview/seongsu.html?v=13#home','SEONGSU<br>POP'],
  ['서브체크','APP · 02','구독료와 남은 사용량을 한눈에','preview/subcheck.html','Subcheck'],
  ['서울와인','WEB · 03','용도와 예산으로 찾는 와인 · 납품 완료','https://tpwls4470.github.io/wine/assets/purpose-2.png'],
  ['예술인경력정보시스템','WEB · 04','홈페이지 리디자인','https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'],
@@ -483,7 +483,7 @@ workMotion.addEventListener('change',syncWorkPreviews)
 const wineScreen=$('.wineScreen')
 new ResizeObserver(entries=>{
  for(const {target,contentRect} of entries){
-  const scale=contentRect.width/1440
+  const scale=contentRect.width/1600
   target.style.setProperty('--wine-scale',scale)
   target.style.setProperty('--wine-height',Math.ceil(contentRect.height/Math.max(scale,.01))+'px')
  }
@@ -855,7 +855,7 @@ async function warmSeongsuFrame(frame,node){
  frame.dataset.warmState='warming'
  delete frame.dataset.portfolioPlay
  sendState(node)
- // The live canvas draws and rotates behind the bezel before being revealed.
+ // Warm live cube textures early without hiding the actual app screen.
  let assets=Promise.resolve()
  try{
   const doc=frame.contentDocument
@@ -866,7 +866,7 @@ async function warmSeongsuFrame(frame,node){
  frame.dataset.warmState='ready'
  fit(node)
  sendState(node)
- requestAnimationFrame(()=>{if(frame.isConnected)frame.classList.add('preview-ready')})
+ frame.classList.add('preview-ready')
 }
 function ensureSeongsu(node){
  const well=node.querySelector('.phoneViewport,.miniPhoneScreen')||node
@@ -878,7 +878,7 @@ function ensureSeongsu(node){
   frame.tabIndex=-1
   frame.setAttribute('scrolling','no');frame.dataset.seongsuPreview='true'
   frame.addEventListener('load',()=>warmSeongsuFrame(frame,node))
-  frame.src='preview/seongsu.html?v=12#home'
+  frame.src='preview/seongsu.html?v=13#home'
   well.append(frame);fit(node)
  }else if(frame.dataset.src&&!frame.hasAttribute('src'))frame.src=frame.dataset.src
 }
@@ -892,7 +892,7 @@ const seongsuPreloadObserver=new IntersectionObserver(items=>items.forEach(({tar
  const node=target.matches('.mobileHome')?target:target.querySelector('.w0 .miniPhone')
  if(node)ensureSeongsu(node)
  seongsuPreloadObserver.unobserve(target)
-}),{rootMargin:'1600px 0px'})
+}),{rootMargin:'2800px 0px'})
 previews.forEach(el=>{
  const frame=el.querySelector('iframe')
  if(frame){
