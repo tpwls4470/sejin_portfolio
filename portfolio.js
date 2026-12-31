@@ -305,7 +305,7 @@ function gameScroll(){
   g.initialized=true
  }
 }
-function fit(el){const f=el.querySelector('iframe');if(f){const parent=f.parentNode,compare=parent.classList.contains('compareViewport');const scale=(compare?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(compare&&scale>0)f.style.height=(parent.clientHeight/scale)+'px';if(parent.classList.contains('phoneViewport')&&scale>0)f.style.height=(f.parentNode.clientHeight/scale)+'px';f.style.transform='scale('+scale+')'}}
+function fit(el){const f=el.querySelector('iframe');if(f){const parent=f.parentNode,compare=parent.classList.contains('compareViewport'),mini=parent.classList.contains('miniPhone'),scale=(compare||mini?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(scale>0&&(compare||mini||parent.classList.contains('phoneViewport')))f.style.height=(parent.clientHeight/scale)+'px';if(mini&&scale>0&&parent.closest('.w0')){const cs=getComputedStyle(parent),radius=Math.max(0,parseFloat(cs.borderTopLeftRadius)-parseFloat(cs.borderTopWidth))/scale;f.style.borderRadius=radius+'px';f.style.clipPath='inset(0 round '+radius+'px)'}f.style.transform='scale('+scale+')'}}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
 studies[3][6]='https://subcheck-mobile-tpwls4470.satinyshark14.chatgpt.site/'
 studies[3][7]='모바일 웹앱 열기'
@@ -408,7 +408,7 @@ const programs=[
  ['성수팝','APP · 01','손끝으로 돌려보는 성수동 팝업','preview/seongsu.html?v=12#home','SEONGSU<br>POP'],
  ['서브체크','APP · 02','구독료와 남은 사용량을 한눈에','preview/subcheck.html','Subcheck'],
  ['서울와인','WEB · 03','용도와 예산으로 찾는 와인 · 납품 완료','https://tpwls4470.github.io/wine/assets/purpose-2.png'],
- ['예술인경력정보시스템','WEB · 04','신청부터 증명서 출력까지','https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'],
+ ['예술인경력정보시스템','WEB · 04','홈페이지 리디자인','https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'],
  ['심해 해루질','GAME · 05','잠수하고 채집해 장비를 키우는 바다 탐험','art/deep.jpg'],
  ['스트레스룸','GAME · 06','사물을 던지고 부수는 1인칭 액션','preview/s.jpg'],
  ['타이어 파이트','GAME · 07','타이어에 한 발씩 넣고 겨루는 복싱','preview/tire-play-71067f3.jpg']
