@@ -397,7 +397,18 @@ const programs=[
 ]
 const strip=$('.strip')
 strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
- const visual=i<2?'<div class="miniBrand">'+brand+'</div><div class="miniPhone"><iframe tabindex="-1" loading="lazy" width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe></div>':(i===2?'<div class="miniBrand">Seoul Wine</div>':'')+'<img loading="lazy" src="'+src+'" alt="">'
+ const phone='<div class="miniPhone"><iframe tabindex="-1" loading="lazy" width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe></div>'
+ let visual
+ if(i===0)visual='<div class="miniBrand">'+brand+'</div>'+phone
+ else if(i===1)visual='<div class="miniBrand">'+brand+'</div>'+phone+'<div class="subSequence"><div class="subBeat subFirst"><span>구독료</span><div class="subBars"><i></i><i></i><i></i></div></div><div class="subBeat subSecond"><span>AI 잔여량</span><div class="subMeter"><i></i></div></div><div class="subBeat subThird"><span>한눈에.</span></div></div>'
+ else if(i===2)visual='<div class="wineDemo"><div class="wineBrowser"><div class="wineChrome"><i></i><i></i><i></i></div><div class="wineScreen"><div class="wineLayer wineBefore"><iframe tabindex="-1" title="기존 서울와인 사이트" data-src="'+original[0]+'"></iframe><small>BEFORE</small></div><div class="wineLayer wineAfter"><iframe tabindex="-1" title="리디자인 서울와인 사이트" data-src="'+studies[0][6]+'"></iframe><small>AFTER</small></div><div class="wineSweep"></div></div></div></div>'
+ else if(i===3){
+  const photos=[['original',100],['original',25],['original',50],['original',75],['singer',100],['original',0]]
+  visual='<div class="artistStrip"><div class="artistTrack">'+[...photos,...photos].map(([file,pos])=>'<div class="artistShot"><img loading="lazy" decoding="async" src="https://tpwls4470.github.io/teamproject/assets/artists-'+file+'.webp" style="object-position:'+pos+'% center" alt=""></div>').join('')+'</div></div>'
+ }else{
+  const clip=['ocean','smash','tire'][i-4]
+  visual='<video class="workGameVideo" muted playsinline loop preload="none" poster="preview/'+clip+'-gameplay-hd.jpg" data-src="preview/'+clip+'-gameplay-hd.mp4"></video>'
+ }
  return '<a class="workSlide w'+i+'" href="#case'+i+'"><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3><p>'+caption+'</p></div><span class="workOpen">↗</span></a>'
 }).join('')
 all('.miniPhone').forEach(el=>observer.observe(el))
@@ -405,7 +416,42 @@ const slides=all('.workSlide'),posters=all('.posterWall .post')
 const bannerName=$('#bannerName'),range=$('#bannerRange'),keys=all('.railKeys button')
 $('.dots').innerHTML=slides.map((el,i)=>'<button aria-label="'+programs[i][0]+' 선택"></button>').join('')
 const marks=all('.dots button')
-let posterAt=-1,workAt=-1
+let posterAt=-1,workAt=-1,workVisible=false
+const workMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const syncWorkPreviews=()=>{
+ slides.forEach((el,k)=>{
+  const active=k===workAt&&workVisible&&!calm&&!workMotion.matches&&!document.hidden
+  el.classList.toggle('is-previewing',active)
+  const video=el.querySelector('.workGameVideo')
+  if(video){
+   if(active){
+    if(!video.hasAttribute('src'))video.src=video.dataset.src
+    video.muted=true
+    if(video.paused)video.play().catch(()=>{})
+   }else if(!video.paused)video.pause()
+  }
+  if(k===2&&k===workAt&&workVisible){
+   el.querySelectorAll('.wineLayer iframe').forEach(frame=>{
+    if(!frame.hasAttribute('src'))frame.src=frame.dataset.src
+   })
+  }
+ })
+}
+const workPreviewObserver=new IntersectionObserver(([entry])=>{
+ workVisible=entry.isIntersecting&&entry.intersectionRatio>.2
+ syncWorkPreviews()
+},{threshold:[0,.2,.45]})
+workPreviewObserver.observe(strip)
+document.addEventListener('visibilitychange',syncWorkPreviews)
+workMotion.addEventListener('change',syncWorkPreviews)
+const wineScreen=$('.wineScreen')
+new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  const scale=contentRect.width/1440
+  target.style.setProperty('--wine-scale',scale)
+  target.style.setProperty('--wine-height',Math.ceil(contentRect.height/Math.max(scale,.01))+'px')
+ }
+}).observe(wineScreen)
 const num2=n=>String(n).padStart(2,'0')
 function activateWork(i){
  if(workAt===i)return
@@ -413,6 +459,7 @@ function activateWork(i){
  keys[0].disabled=i===0;keys[1].disabled=i===6
  marks.forEach((m,k)=>m.setAttribute('aria-pressed',i===k))
  slides.forEach((el,k)=>el.tabIndex=k===i?0:-1)
+ syncWorkPreviews()
 }
 function activatePoster(i){
  if(posterAt===i)return
@@ -762,7 +809,7 @@ const homeObserver=new IntersectionObserver(items=>items.forEach(({target,isInte
 previews.forEach(el=>{el.querySelector('iframe')?.addEventListener('load',()=>sendState(el));observer.observe(el);homeObserver.observe(el)})
 let effects
 function motionDesign(){
- resetGames();previews.forEach(sendState)
+ resetGames();previews.forEach(sendState);syncWorkPreviews()
  if(!window.gsap||!window.ScrollTrigger)return
  gsap.registerPlugin(ScrollTrigger)
  effects?.revert()
