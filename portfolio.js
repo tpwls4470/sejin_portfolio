@@ -342,21 +342,29 @@ function showLive(i){
  el.innerHTML='<a target="_blank" rel="noopener" href="'+d[6]+'" aria-label="'+d[0]+' 새 창에서 열기"><div class="device '+(mobile?'phone':'')+'" data-title="'+d[0]+'" data-url="'+(mobile?'preview/subcheck.html':i===6?'preview/tire-latest/index.html':d[6])+'" '+(mobile?'data-mobile="yes"':'')+'></div></a>'
  const container=el.querySelector('.device')
  observer.observe(container);liveObserver.observe(container)
- if(mobile&&!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(mobile){
   el.insertAdjacentHTML('beforeend','<div class="subDetailIntro" aria-hidden="true">'+subIntroMarkup+'</div>')
-  const intro=el.querySelector('.subDetailIntro')
-  el.classList.add('subDetailPending')
+  const intro=el.querySelector('.subDetailIntro'),introMotion=matchMedia('(prefers-reduced-motion: reduce)')
+  let armed=true
+  const resetIntro=()=>{
+   armed=true
+   el.classList.remove('subDetailPlaying')
+   el.classList.add('subDetailPending')
+  }
+  resetIntro()
+  intro.addEventListener('animationend',event=>{
+   if(event.target===intro&&event.animationName==='subDetailFade')el.classList.remove('subDetailPlaying')
+  })
   const introObserver=new IntersectionObserver(([entry])=>{
-   if(!entry.isIntersecting||entry.intersectionRatio<.32)return
-   introObserver.disconnect()
-   el.classList.remove('subDetailPending')
-   if(calm){intro.remove();return}
+   // A small hysteresis prevents replay from a tiny scroll around the cutoff.
+   if(!entry.isIntersecting||entry.intersectionRatio<=.10){resetIntro();return}
+   if(!armed||entry.intersectionRatio<.32)return
+   armed=false
+   el.classList.remove('subDetailPending','subDetailPlaying')
+   if(calm||introMotion.matches)return
+   void intro.offsetWidth
    el.classList.add('subDetailPlaying')
-   intro.addEventListener('animationend',event=>{
-    if(event.target!==intro)return
-    el.classList.remove('subDetailPlaying');intro.remove()
-   })
-  },{threshold:[0,.32]})
+  },{threshold:[0,.10,.32]})
   introObserver.observe(el)
  }
 }
@@ -440,11 +448,18 @@ const workMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const syncWorkPreviews=()=>{
  slides.forEach((el,k)=>{
   const active=k===workAt&&workVisible&&!calm&&!workMotion.matches&&!document.hidden
-  el.classList.toggle('is-previewing',active)
+  const wasActive=el.classList.contains('is-previewing'),entering=active&&!wasActive
+  if(entering){
+   // Force a fresh animation instance when returning to an earlier card.
+   el.classList.remove('is-previewing')
+   void el.offsetWidth
+   el.classList.add('is-previewing')
+  }else if(!active&&wasActive)el.classList.remove('is-previewing')
   const video=el.querySelector('.workGameVideo')
   if(video){
    if(active){
     if(!video.hasAttribute('src'))video.src=video.dataset.src
+    if(entering){try{video.currentTime=0}catch{}}
     video.muted=true
     if(video.paused)video.play().catch(()=>{})
    }else if(!video.paused)video.pause()
@@ -457,9 +472,10 @@ const syncWorkPreviews=()=>{
  })
 }
 const workPreviewObserver=new IntersectionObserver(([entry])=>{
- workVisible=entry.isIntersecting&&entry.intersectionRatio>.2
+ if(!entry.isIntersecting||entry.intersectionRatio<=.12)workVisible=false
+ else if(entry.intersectionRatio>=.30)workVisible=true
  syncWorkPreviews()
-},{threshold:[0,.2,.45]})
+},{threshold:[0,.12,.30]})
 workPreviewObserver.observe(strip)
 document.addEventListener('visibilitychange',syncWorkPreviews)
 workMotion.addEventListener('change',syncWorkPreviews)
