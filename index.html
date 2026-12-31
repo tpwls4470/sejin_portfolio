@@ -1206,9 +1206,15 @@ body.calm #about .gameFinish .gameMemo{max-height:none;overflow:visible}
 /* Featured cards: one concise motion on selection; live detail sequence below. */
 .workGameVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#102739}
 .w4:after,.w5:after,.w6:after{background:linear-gradient(12deg,#06182df5,rgba(5,20,40,.68) 23%,transparent 69%)}
-.w1.is-previewing .miniPhone{animation:subCardPop .85s cubic-bezier(.2,.75,.2,1) both}
+.w1 .subCardText{position:absolute;inset:6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12em;text-align:center;opacity:0;visibility:hidden;color:white;font:800 clamp(22px,4.5vw,66px)/1.16 var(--title);letter-spacing:-.055em;text-shadow:0 2px 15px #183b7760;word-break:keep-all}
+.w1 .subCardText strong{font-size:1.2em;font-weight:900}
+.w1.is-previewing .subCardText{animation:subCardText 1.25s ease both}
+.w1.is-previewing .miniPhone{animation:subCardPop 1.25s cubic-bezier(.2,.75,.2,1) both}
+.w1.is-previewing .workLabel,.w1.is-previewing .workOpen{animation:subCardLabel 1.25s ease both}
+@keyframes subCardText{0%,51%{opacity:1;visibility:visible;transform:none}64%,100%{opacity:0;visibility:hidden;transform:translateY(-10px)}}
+@keyframes subCardLabel{0%,57%{opacity:0}100%{opacity:1}}
 .w4.is-previewing .workGameVideo,.w5.is-previewing .workGameVideo,.w6.is-previewing .workGameVideo{animation:gameCardPop .8s ease-out both}
-@keyframes subCardPop{from{opacity:.45;transform:translate(8%,8%) rotate(10deg) scale(.86)}to{opacity:1;transform:rotate(6deg) scale(1)}}
+@keyframes subCardPop{0%,53%{opacity:0;transform:translate(8%,8%) rotate(10deg) scale(.86)}100%{opacity:1;transform:rotate(6deg) scale(1)}}
 @keyframes gameCardPop{from{transform:scale(1.035)}to{transform:scale(1)}}
 .w2 .wineDemo{position:absolute;inset:16% 7% 26%;display:grid;place-items:center}
 .winePhase{position:absolute;top:3%;left:50%;transform:translateX(-50%);z-index:1;text-align:center;color:#fff;font:850 clamp(19px,3vw,42px)/1.05 var(--title);letter-spacing:.08em;text-shadow:0 2px 8px #260b20a0;white-space:nowrap}
@@ -1222,14 +1228,14 @@ body.calm #about .gameFinish .gameMemo{max-height:none;overflow:visible}
 .wineLayer iframe{position:absolute;inset:0;width:1440px;height:var(--wine-height,900px);border:0;transform:scale(var(--wine-scale,.4));transform-origin:0 0;max-width:none;pointer-events:none}
 .wineAfter{clip-path:inset(0);background:#f5efeb url('https://tpwls4470.github.io/wine/assets/purpose-2.png') center/contain no-repeat}
 .wineSweep{position:absolute;inset:0 auto 0 0;width:2px;background:#fff3cb;box-shadow:0 0 22px 8px #fff4dbb0;opacity:0}
-.w2.is-previewing .wineAfter{animation:wineReveal 1s cubic-bezier(.65,0,.3,1) both}
-.w2.is-previewing .wineSweep{animation:wineLine 1s cubic-bezier(.65,0,.3,1) both}
-.w2.is-previewing .winePhaseBefore{animation:wineBeforeText 1s linear both}
-.w2.is-previewing .winePhaseAfter{animation:wineAfterText 1s linear both}
-@keyframes wineReveal{0%,24%{clip-path:inset(0 100% 0 0)}90%,100%{clip-path:inset(0)}}
-@keyframes wineLine{0%,22%{left:0;opacity:0}25%{left:0;opacity:1}88%{left:100%;opacity:1}100%{left:100%;opacity:0}}
-@keyframes wineBeforeText{0%,45%{opacity:1;visibility:visible}47%,100%{opacity:0;visibility:hidden}}
-@keyframes wineAfterText{0%,45%{opacity:0;visibility:hidden}47%,100%{opacity:1;visibility:visible}}
+.w2.is-previewing .wineAfter{animation:wineReveal 1.5s cubic-bezier(.65,0,.3,1) both}
+.w2.is-previewing .wineSweep{animation:wineLine 1.5s cubic-bezier(.65,0,.3,1) both}
+.w2.is-previewing .winePhaseBefore{animation:wineBeforeText 1.5s linear both}
+.w2.is-previewing .winePhaseAfter{animation:wineAfterText 1.5s linear both}
+@keyframes wineReveal{0%,49.333%{clip-path:inset(0 100% 0 0)}93.333%,100%{clip-path:inset(0)}}
+@keyframes wineLine{0%,48%{left:0;opacity:0}50%{left:0;opacity:1}92%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes wineBeforeText{0%,63.333%{opacity:1;visibility:visible}64.667%,100%{opacity:0;visibility:hidden}}
+@keyframes wineAfterText{0%,63.333%{opacity:0;visibility:hidden}64.667%,100%{opacity:1;visibility:visible}}
 .w2:after{background:linear-gradient(15deg,#300c20f5,transparent 53%)}
 .w3{background:#1c2430}
 .artistStrip{position:absolute;inset:0 0 16%;overflow:hidden}
@@ -1266,7 +1272,7 @@ body.calm #about .gameFinish .gameMemo{max-height:none;overflow:visible}
 body.calm .subDetailIntro{display:none}
 body.calm .subDetailPending>a,body.calm .subDetailPlaying>a{opacity:1;transform:none;animation:none}
 @media(max-width:820px){.w2 .wineDemo{inset:16% 5% 32%}.winePhase{top:3%;font-size:clamp(18px,5vw,29px)}.artistStrip{bottom:20%}.artistShot{flex-basis:33.333333%}.w3.is-previewing .artistTrack{animation-name:artistSlideMobile}@keyframes artistSlideMobile{from{transform:translateX(0)}to{transform:translateX(-33.333333%)}}.subBeat span{font-size:clamp(27px,6vw,45px)}.subBars,.subMeter{width:46%}}
-@media(prefers-reduced-motion:reduce){.workSlide .miniPhone,.workSlide .workGameVideo,.workSlide .wineAfter,.workSlide .wineSweep,.workSlide .winePhaseBefore,.workSlide .winePhaseAfter,.workSlide .artistTrack{animation:none!important}.subDetailIntro{display:none!important}.subDetailPending>a,.subDetailPlaying>a{opacity:1;transform:none;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.w1 .subCardText,.w1 .workLabel,.w1 .workOpen,.workSlide .miniPhone,.workSlide .workGameVideo,.workSlide .wineAfter,.workSlide .wineSweep,.workSlide .winePhaseBefore,.workSlide .winePhaseAfter,.workSlide .artistTrack{animation:none!important}.subDetailIntro{display:none!important}.subDetailPending>a,.subDetailPlaying>a{opacity:1;transform:none;animation:none!important}}
 </style>
 </head>
 <body id="top"><header><a class="logo" href="#top">SEJIN <i>Park</i></a><button id="navBtn" aria-expanded="false" aria-controls="mainNav">메뉴</button><nav id="mainNav"><a href="#results">성과</a><a href="#profile">소개</a><a href="#projects">작품</a><a href="#story">이슬이</a><a href="#banners">배너</a><a href="#work">랜딩</a><a href="#details">상세페이지</a><a href="#news">카드뉴스</a><a href="#bomnal">공모전</a></nav><button id="motion">모션 끄기</button></header>
@@ -1324,6 +1330,6 @@ body.calm .subDetailPending>a,body.calm .subDetailPlaying>a{opacity:1;transform:
 <div class="outLinks"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com <small>클릭하면 복사돼요</small></button><span class="contactPhone">010-4475-6264</span><a href="https://github.com/tpwls4470" target="_blank" rel="noopener">GitHub　↗</a><a href="#profile">프로필 보기　↑</a></div>
 <div class="thanks">Thank you.</div></div>
 <div class="endLine"><b>SEJIN PARK</b><a href="#top">처음으로 ↑</a></div></footer><dialog><div class="bar"><b id="title"></b><button onclick="modal.close()">닫기 ×</button></div><div id="media"></div><div id="pager"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=46"></script><script src="art/bomnal/bomnal.js?v=2"></script><script src="brand-skills.js?v=8"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="portfolio.js?v=47"></script><script src="art/bomnal/bomnal.js?v=2"></script><script src="brand-skills.js?v=8"></script></body></html>
 
 
