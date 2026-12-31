@@ -418,7 +418,7 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
  const phone='<div class="miniPhone"><iframe tabindex="-1" loading="lazy" width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe></div>'
  let visual
  if(i===0)visual='<div class="miniBrand">'+brand+'</div>'+phone
- else if(i===1)visual='<div class="miniBrand">'+brand+'</div>'+phone
+ else if(i===1)visual=phone+'<div class="subCardText"><span>구독료와 AI 잔여량을</span><strong>한눈에</strong></div>'
  else if(i===2)visual='<div class="winePhase"><span class="winePhaseBefore">BEFORE</span><span class="winePhaseAfter">AFTER</span></div><div class="wineDemo"><div class="wineBrowser"><div class="wineChrome"><i></i><i></i><i></i></div><div class="wineScreen"><div class="wineLayer wineBefore"><iframe tabindex="-1" title="기존 서울와인 사이트" data-src="'+original[0]+'"></iframe></div><div class="wineLayer wineAfter"><iframe tabindex="-1" title="리디자인 서울와인 사이트" data-src="'+studies[0][6]+'"></iframe></div><div class="wineSweep"></div></div></div></div>'
  else if(i===3){
   const photos=[['original',100],['original',25],['original',50],['original',75],['singer',100],['original',0]]
@@ -427,7 +427,7 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
   const clip=['ocean','smash','tire'][i-4]
   visual='<video class="workGameVideo" muted playsinline loop preload="none" poster="preview/'+clip+'-gameplay-hd.jpg" data-src="preview/'+clip+'-gameplay-hd.mp4"></video>'
  }
- return '<a class="workSlide w'+i+'" href="#case'+i+'"><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3><p>'+caption+'</p></div><span class="workOpen">↗</span></a>'
+ return '<a class="workSlide w'+i+'" href="#case'+i+'"'+(i===1?' aria-label="서브체크 · 구독료와 AI 잔여량을 한눈에"':'')+'><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3>'+(i===1?'':'<p>'+caption+'</p>')+'</div><span class="workOpen">↗</span></a>'
 }).join('')
 all('.miniPhone').forEach(el=>observer.observe(el))
 const slides=all('.workSlide'),posters=all('.posterWall .post')
