@@ -255,7 +255,7 @@ function resetGames(){all('.backPlay').forEach(syncPlay)}
 document.addEventListener('visibilitychange',resetGames)
 function gameCase(box,i,d,order,action){
  box.classList.add('gameChapter')
- const n=i-4, clips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/tire-play-71067f3.webm'],posters=['art/deep.jpg','preview/s.jpg','preview/tire-play-71067f3.jpg']
+ const n=i-4, clips=['preview/ocean-gameplay-hd.mp4','preview/smash-gameplay-hd.mp4','preview/tire-gameplay-hd.mp4'],posters=['preview/ocean-gameplay-hd.jpg','preview/smash-gameplay-hd.jpg','preview/tire-gameplay-hd.jpg']
  const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
  const controls='<div class="gameControls">'+action+'<button type="button" class="pausePlay">Ⅱ　재생 멈춤</button></div>'
  box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+controls+'</div><button type="button" class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div>'+controls+'</div>'+gameNote(i,d,'')+'</div></div></div>' 
