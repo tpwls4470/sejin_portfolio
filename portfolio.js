@@ -439,7 +439,7 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
   const clip=['ocean','smash','tire'][i-4]
   visual='<video class="workGameVideo" muted playsinline loop preload="none" poster="preview/'+clip+'-gameplay-hd.jpg" data-src="preview/'+clip+'-gameplay-hd.mp4"></video>'
  }
- return '<a class="workSlide w'+i+'" href="#case'+i+'"'+(i===1?' aria-label="서브체크 · 구독료와 AI 잔여량을 한눈에"':'')+'><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3>'+(i===1?'':'<p>'+caption+'</p>')+'</div>'+(i===1?'<div class="subCardText" aria-hidden="true">구독료와 AI 잔여량을 한눈에</div>':'')+'<span class="workOpen">↗</span></a>'
+ return '<a class="workSlide w'+i+'" href="#case'+i+'"'+(i===1?' aria-label="서브체크 · 구독료와 AI 잔여량을 한눈에"':'')+'><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3>'+(i===1?'':'<p>'+caption+'</p>')+'</div>'+(i===1?'<div class="subCardText" aria-hidden="true">구독료와 AI 잔여량을 한눈에</div>':'')+'<span class="workOpen" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>'
 }).join('')
 all('.miniPhone').forEach(el=>observer.observe(el))
 const slides=all('.workSlide'),posters=all('.posterWall .post')
@@ -449,8 +449,7 @@ function sizeGameCards(){
  slides.slice(4).forEach(card=>{
   const video=card.querySelector('.workGameVideo'),ratio=video.videoWidth&&video.videoHeight?video.videoWidth/video.videoHeight:1600/758
   card.style.setProperty('--game-ratio',ratio)
-  const footer=parseFloat(getComputedStyle(card).paddingBottom)||0
-  card.style.setProperty('--game-card-cap',Math.max(100,(available-footer)*ratio)+'px')
+  card.style.setProperty('--game-card-cap',Math.max(100,available*ratio)+'px')
  })
 }
 new ResizeObserver(sizeGameCards).observe(strip)
