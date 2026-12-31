@@ -336,11 +336,29 @@ const liveObserver=new IntersectionObserver(entries=>entries.forEach(({target,is
  target.append(f);fit(target)
  }else if(!isIntersecting&&target.firstElementChild)target.replaceChildren()
 }),{rootMargin:'220px 0px'})
+const subIntroMarkup='<div class="subSequence"><div class="subBeat subFirst"><span>구독료</span><div class="subBars"><i></i><i></i><i></i></div></div><div class="subBeat subSecond"><span>AI 잔여량</span><div class="subMeter"><i></i></div></div><div class="subBeat subThird"><span>한눈에.</span></div></div>'
 function showLive(i){
  const el=$('#screen'+i),d=studies[i],mobile=i===3
  el.innerHTML='<a target="_blank" rel="noopener" href="'+d[6]+'" aria-label="'+d[0]+' 새 창에서 열기"><div class="device '+(mobile?'phone':'')+'" data-title="'+d[0]+'" data-url="'+(mobile?'preview/subcheck.html':i===6?'preview/tire-latest/index.html':d[6])+'" '+(mobile?'data-mobile="yes"':'')+'></div></a>'
  const container=el.querySelector('.device')
  observer.observe(container);liveObserver.observe(container)
+ if(mobile&&!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  el.insertAdjacentHTML('beforeend','<div class="subDetailIntro" aria-hidden="true">'+subIntroMarkup+'</div>')
+  const intro=el.querySelector('.subDetailIntro')
+  el.classList.add('subDetailPending')
+  const introObserver=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting||entry.intersectionRatio<.32)return
+   introObserver.disconnect()
+   el.classList.remove('subDetailPending')
+   if(calm){intro.remove();return}
+   el.classList.add('subDetailPlaying')
+   intro.addEventListener('animationend',event=>{
+    if(event.target!==intro)return
+    el.classList.remove('subDetailPlaying');intro.remove()
+   })
+  },{threshold:[0,.32]})
+  introObserver.observe(el)
+ }
 }
 const host=$('#about')
 const menu=document.createElement('div');menu.className='caseMenu';host.append(menu)
@@ -400,8 +418,8 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
  const phone='<div class="miniPhone"><iframe tabindex="-1" loading="lazy" width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe></div>'
  let visual
  if(i===0)visual='<div class="miniBrand">'+brand+'</div>'+phone
- else if(i===1)visual='<div class="miniBrand">'+brand+'</div>'+phone+'<div class="subSequence"><div class="subBeat subFirst"><span>구독료</span><div class="subBars"><i></i><i></i><i></i></div></div><div class="subBeat subSecond"><span>AI 잔여량</span><div class="subMeter"><i></i></div></div><div class="subBeat subThird"><span>한눈에.</span></div></div>'
- else if(i===2)visual='<div class="wineDemo"><div class="wineBrowser"><div class="wineChrome"><i></i><i></i><i></i></div><div class="wineScreen"><div class="wineLayer wineBefore"><iframe tabindex="-1" title="기존 서울와인 사이트" data-src="'+original[0]+'"></iframe><small>BEFORE</small></div><div class="wineLayer wineAfter"><iframe tabindex="-1" title="리디자인 서울와인 사이트" data-src="'+studies[0][6]+'"></iframe><small>AFTER</small></div><div class="wineSweep"></div></div></div></div>'
+ else if(i===1)visual='<div class="miniBrand">'+brand+'</div>'+phone
+ else if(i===2)visual='<div class="winePhase"><span class="winePhaseBefore">BEFORE</span><span class="winePhaseAfter">AFTER</span></div><div class="wineDemo"><div class="wineBrowser"><div class="wineChrome"><i></i><i></i><i></i></div><div class="wineScreen"><div class="wineLayer wineBefore"><iframe tabindex="-1" title="기존 서울와인 사이트" data-src="'+original[0]+'"></iframe></div><div class="wineLayer wineAfter"><iframe tabindex="-1" title="리디자인 서울와인 사이트" data-src="'+studies[0][6]+'"></iframe></div><div class="wineSweep"></div></div></div></div>'
  else if(i===3){
   const photos=[['original',100],['original',25],['original',50],['original',75],['singer',100],['original',0]]
   visual='<div class="artistStrip"><div class="artistTrack">'+[...photos,...photos].map(([file,pos])=>'<div class="artistShot"><img loading="lazy" decoding="async" src="https://tpwls4470.github.io/teamproject/assets/artists-'+file+'.webp" style="object-position:'+pos+'% center" alt=""></div>').join('')+'</div></div>'
@@ -430,7 +448,7 @@ const syncWorkPreviews=()=>{
     if(video.paused)video.play().catch(()=>{})
    }else if(!video.paused)video.pause()
   }
-  if(k===2&&k===workAt&&workVisible){
+  if(k===2&&workVisible){
    el.querySelectorAll('.wineLayer iframe').forEach(frame=>{
     if(!frame.hasAttribute('src'))frame.src=frame.dataset.src
    })
