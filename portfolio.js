@@ -263,6 +263,9 @@ function gameCase(box,i,d,order,action){
  box.innerHTML='<div class="gameStage gameSharedStage" style="--still:url('+posters[n]+')"><div class="gameOpening"><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p></div><button type="button" class="goNote">설계 노트 ↓</button></div><div class="gameStartSlot" aria-hidden="true"></div></div><div class="gameFinish"><div class="gameDock"><div class="gameFrameSlot"><div class="backPlay" data-game="'+n+'">'+video+'</div></div>'+controls+'</div>'+gameNote(i,d,'')+'</div></div>'
  const stage=box.querySelector('.gameStage'),back=box.querySelector('.backPlay'),intro=box.querySelector('.gameIntro'),memo=box.querySelector('.gameMemo'),control=box.querySelector('.gameControls'),buttons=[...control.children]
  gameScenes.push({box,stage,back,intro,memo,control,buttons,start:box.querySelector('.gameStartSlot'),dock:box.querySelector('.gameFrameSlot'),staticMode:null,initialized:false})
+ const gameVideo=back.querySelector('video')
+ const matchGameFrame=()=>{if(gameVideo.videoWidth&&gameVideo.videoHeight){stage.style.setProperty('--game-ratio',gameVideo.videoWidth+' / '+gameVideo.videoHeight);requestAnimationFrame(gameScroll)}}
+ gameVideo.addEventListener('loadedmetadata',matchGameFrame);matchGameFrame()
  playing.observe(back)
  const pause=box.querySelector('.pausePlay')
  pause.onclick=()=>{const stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.setAttribute('aria-pressed',String(stop));pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)}
@@ -440,6 +443,19 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
 }).join('')
 all('.miniPhone').forEach(el=>observer.observe(el))
 const slides=all('.workSlide'),posters=all('.posterWall .post')
+function sizeGameCards(){
+ const available=strip.clientHeight
+ if(!available)return
+ slides.slice(4).forEach(card=>{
+  const video=card.querySelector('.workGameVideo'),ratio=video.videoWidth&&video.videoHeight?video.videoWidth/video.videoHeight:1600/758
+  card.style.setProperty('--game-ratio',ratio)
+  const footer=parseFloat(getComputedStyle(card).paddingBottom)||0
+  card.style.setProperty('--game-card-cap',Math.max(100,(available-footer)*ratio)+'px')
+ })
+}
+new ResizeObserver(sizeGameCards).observe(strip)
+slides.slice(4).forEach(card=>card.querySelector('video').addEventListener('loadedmetadata',sizeGameCards))
+sizeGameCards()
 const bannerName=$('#bannerName'),range=$('#bannerRange'),keys=all('.railKeys button')
 $('.dots').innerHTML=slides.map((el,i)=>'<button aria-label="'+programs[i][0]+' 선택"></button>').join('')
 const marks=all('.dots button')
