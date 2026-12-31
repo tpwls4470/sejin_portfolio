@@ -423,7 +423,7 @@ const programs=[
 ]
 const strip=$('.strip')
 strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
- const frame='<iframe tabindex="-1" loading="lazy" '+(i===0?'scrolling="no" data-seongsu-preview="true" ':'')+'width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe>'
+ const frame='<iframe tabindex="-1" '+(i===0?'loading="eager" scrolling="no" data-seongsu-preview="true" data-src="'+src+'"':'loading="lazy" src="'+src+'"')+' width="390" height="820" title="'+name+' 홈"></iframe>'
  const phone='<div class="miniPhone">'+(i===0?'<div class="miniPhoneScreen">'+frame+'</div>':frame)+'</div>'
  let visual
  if(i===0)visual='<div class="miniBrand">'+brand+'</div>'+phone
@@ -455,6 +455,7 @@ const syncWorkPreviews=()=>{
    void el.offsetWidth
    el.classList.add('is-previewing')
   }else if(!active&&wasActive)el.classList.remove('is-previewing')
+  if(k===0&&active!==wasActive)el.dispatchEvent(new Event('seongsu-card-state'))
   const video=el.querySelector('.workGameVideo')
   if(video){
    if(active){
@@ -825,7 +826,16 @@ renderStats();refreshStats();setInterval(()=>{if(!document.hidden)refreshStats()
 const popPhotos=Array.from({length:6},(_,i)=>'folio/pop-'+i+'.webp')
 $('#screen2').innerHTML='<a href="'+studies[2][6]+'" target="_blank" rel="noopener" aria-label="성수팝 앱 열기"><div class="mobileHome"><div class="phoneViewport"></div></div><small>2026.11.25 기준 · 성수팝 열기 ↗</small></a>'
 const previews=all('.mobileHome,.miniPhone')
-const sendState=node=>node.querySelector('iframe')?.contentWindow?.postMessage({kind:'portfolio',play:node.dataset.visible==='true'&&!calm},location.origin)
+const sendState=node=>{
+ const frame=node.querySelector('iframe')
+ if(!frame?.contentWindow||!frame.hasAttribute('src'))return
+ const seongsu=frame.dataset.seongsuPreview==='true',card=node.closest('.w0')
+ if(seongsu&&!frame.dataset.warmState)return
+ const play=!calm&&!document.hidden&&(seongsu&&frame.dataset.warmState==='warming'||(card?card.classList.contains('is-previewing'):node.dataset.visible==='true'))
+ if(frame.dataset.portfolioPlay===String(play))return
+ frame.dataset.portfolioPlay=String(play)
+ frame.contentWindow.postMessage({kind:'portfolio',play},location.origin)
+}
 function prepareSeongsuFrame(frame){
  if(!frame)return
  frame.setAttribute('scrolling','no')
@@ -837,23 +847,65 @@ function prepareSeongsuFrame(frame){
   style.textContent='html,body{margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important}*{scrollbar-width:none!important}*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}'
  }catch{}
 }
+const waitFor=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+async function warmSeongsuFrame(frame,node){
+ if(frame.dataset.warmState)return
+ try{if(frame.contentDocument?.URL==='about:blank')return}catch{}
+ prepareSeongsuFrame(frame);fit(node)
+ frame.dataset.warmState='warming'
+ delete frame.dataset.portfolioPlay
+ sendState(node)
+ // The live canvas draws and rotates behind the bezel before being revealed.
+ let assets=Promise.resolve()
+ try{
+  const doc=frame.contentDocument
+  assets=Promise.allSettled([doc.fonts?.ready,...[...doc.images].slice(0,18).map(img=>img.decode?.())])
+ }catch{}
+ await Promise.all([waitFor(2000),Promise.race([assets,waitFor(1800)])])
+ if(!frame.isConnected)return
+ frame.dataset.warmState='ready'
+ fit(node)
+ sendState(node)
+ requestAnimationFrame(()=>{if(frame.isConnected)frame.classList.add('preview-ready')})
+}
+function ensureSeongsu(node){
+ const well=node.querySelector('.phoneViewport,.miniPhoneScreen')||node
+ let frame=well.querySelector('iframe')
+ if(!frame){
+  frame=document.createElement('iframe')
+  frame.width=390;frame.height=820
+  frame.title='성수팝 모바일 홈 · 2026.11.25'
+  frame.tabIndex=-1
+  frame.setAttribute('scrolling','no');frame.dataset.seongsuPreview='true'
+  frame.addEventListener('load',()=>warmSeongsuFrame(frame,node))
+  frame.src='preview/seongsu.html?v=12#home'
+  well.append(frame);fit(node)
+ }else if(frame.dataset.src&&!frame.hasAttribute('src'))frame.src=frame.dataset.src
+}
 const homeObserver=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
  target.dataset.visible=String(isIntersecting)
- const well=target.querySelector('.phoneViewport,.miniPhoneScreen')||target
- if(isIntersecting&&!well.querySelector('iframe')){
- const frame=document.createElement('iframe')
- frame.width=390;frame.height=820
- frame.title='성수팝 모바일 홈 · 2026.11.25'
- frame.tabIndex=-1
- frame.src='preview/seongsu.html?v=12#home'
- frame.setAttribute('scrolling','no');frame.dataset.seongsuPreview='true'
- frame.onload=()=>{prepareSeongsuFrame(frame);fit(target);sendState(target)}
- well.append(frame)
- fit(target)
- }
+ if(isIntersecting&&(target.matches('.mobileHome')||target.closest('.w0')))ensureSeongsu(target)
  sendState(target)
 }))
-previews.forEach(el=>{const frame=el.querySelector('iframe');if(frame){const onLoad=()=>{if(frame.dataset.seongsuPreview)prepareSeongsuFrame(frame);fit(el);sendState(el)};frame.addEventListener('load',onLoad);onLoad()}observer.observe(el);homeObserver.observe(el)})
+const seongsuPreloadObserver=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return
+ const node=target.matches('.mobileHome')?target:target.querySelector('.w0 .miniPhone')
+ if(node)ensureSeongsu(node)
+ seongsuPreloadObserver.unobserve(target)
+}),{rootMargin:'1600px 0px'})
+previews.forEach(el=>{
+ const frame=el.querySelector('iframe')
+ if(frame){
+  const onLoad=()=>{if(frame.dataset.seongsuPreview)warmSeongsuFrame(frame,el);else{fit(el);delete frame.dataset.portfolioPlay;sendState(el)}}
+  frame.addEventListener('load',onLoad)
+  if(frame.hasAttribute('src'))onLoad()
+ }
+ if(el.closest('.w0'))el.closest('.w0').addEventListener('seongsu-card-state',()=>sendState(el))
+ if(el.matches('.mobileHome'))seongsuPreloadObserver.observe(el)
+ observer.observe(el);homeObserver.observe(el)
+})
+seongsuPreloadObserver.observe($('#projects'))
+document.addEventListener('visibilitychange',()=>previews.forEach(sendState))
 let effects
 function motionDesign(){
  resetGames();previews.forEach(sendState);syncWorkPreviews()
