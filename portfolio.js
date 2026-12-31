@@ -305,7 +305,7 @@ function gameScroll(){
   g.initialized=true
  }
 }
-function fit(el){const f=el.querySelector('iframe');if(f){const parent=f.parentNode,compare=parent.classList.contains('compareViewport'),mini=parent.classList.contains('miniPhone'),scale=(compare||mini?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(scale>0&&(compare||mini||parent.classList.contains('phoneViewport')))f.style.height=(parent.clientHeight/scale)+'px';if(mini&&scale>0&&parent.closest('.w0')){const cs=getComputedStyle(parent),radius=Math.max(0,parseFloat(cs.borderTopLeftRadius)-parseFloat(cs.borderTopWidth))/scale;f.style.borderRadius=radius+'px';f.style.clipPath='inset(0 round '+radius+'px)'}f.style.transform='scale('+scale+')'}}
+function fit(el){const f=el.querySelector('iframe');if(!f)return;const parent=f.parentNode,compare=parent.classList.contains('compareViewport'),mini=parent.classList.contains('miniPhone'),seongsu=parent.classList.contains('miniPhoneScreen')||parent.classList.contains('phoneViewport'),scale=(compare||mini||seongsu?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(!(scale>0))return;if(compare||mini||seongsu)f.style.height=(parent.clientHeight/scale)+'px';if(seongsu){const cs=getComputedStyle(parent),radius=Math.max(0,parseFloat(cs.borderTopLeftRadius)-parseFloat(cs.borderTopWidth))/scale;f.style.setProperty('--inner-frame-radius',radius+'px')}f.style.transform='scale('+scale+')'}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
 studies[3][6]='https://subcheck-mobile-tpwls4470.satinyshark14.chatgpt.site/'
 studies[3][7]='모바일 웹앱 열기'
@@ -415,10 +415,11 @@ const programs=[
 ]
 const strip=$('.strip')
 strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
- const phone='<div class="miniPhone"><iframe tabindex="-1" loading="lazy" width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe></div>'
+ const frame='<iframe tabindex="-1" loading="lazy" '+(i===0?'scrolling="no" data-seongsu-preview="true" ':'')+'width="390" height="820" title="'+name+' 홈" src="'+src+'"></iframe>'
+ const phone='<div class="miniPhone">'+(i===0?'<div class="miniPhoneScreen">'+frame+'</div>':frame)+'</div>'
  let visual
  if(i===0)visual='<div class="miniBrand">'+brand+'</div>'+phone
- else if(i===1)visual=phone+'<div class="subCardText"><span>구독료와 AI 잔여량을</span><strong>한눈에</strong></div>'
+ else if(i===1)visual=phone
  else if(i===2)visual='<div class="winePhase"><span class="winePhaseBefore">BEFORE</span><span class="winePhaseAfter">AFTER</span></div><div class="wineDemo"><div class="wineBrowser"><div class="wineChrome"><i></i><i></i><i></i></div><div class="wineScreen"><div class="wineLayer wineBefore"><iframe tabindex="-1" title="기존 서울와인 사이트" data-src="'+original[0]+'"></iframe></div><div class="wineLayer wineAfter"><iframe tabindex="-1" title="리디자인 서울와인 사이트" data-src="'+studies[0][6]+'"></iframe></div><div class="wineSweep"></div></div></div></div>'
  else if(i===3){
   const photos=[['original',100],['original',25],['original',50],['original',75],['singer',100],['original',0]]
@@ -427,7 +428,7 @@ strip.innerHTML=programs.map(([name,type,caption,src,brand],i)=>{
   const clip=['ocean','smash','tire'][i-4]
   visual='<video class="workGameVideo" muted playsinline loop preload="none" poster="preview/'+clip+'-gameplay-hd.jpg" data-src="preview/'+clip+'-gameplay-hd.mp4"></video>'
  }
- return '<a class="workSlide w'+i+'" href="#case'+i+'"'+(i===1?' aria-label="서브체크 · 구독료와 AI 잔여량을 한눈에"':'')+'><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3>'+(i===1?'':'<p>'+caption+'</p>')+'</div><span class="workOpen">↗</span></a>'
+ return '<a class="workSlide w'+i+'" href="#case'+i+'"'+(i===1?' aria-label="서브체크 · 구독료와 AI 잔여량을 한눈에"':'')+'><div class="still" aria-hidden="true">'+visual+'</div><div class="workLabel"><small>'+type+'</small><h3>'+name+'</h3>'+(i===1?'':'<p>'+caption+'</p>')+'</div>'+(i===1?'<div class="subCardText" aria-hidden="true">구독료와 AI 잔여량을 한눈에</div>':'')+'<span class="workOpen">↗</span></a>'
 }).join('')
 all('.miniPhone').forEach(el=>observer.observe(el))
 const slides=all('.workSlide'),posters=all('.posterWall .post')
@@ -809,22 +810,34 @@ const popPhotos=Array.from({length:6},(_,i)=>'folio/pop-'+i+'.webp')
 $('#screen2').innerHTML='<a href="'+studies[2][6]+'" target="_blank" rel="noopener" aria-label="성수팝 앱 열기"><div class="mobileHome"><div class="phoneViewport"></div></div><small>2026.11.25 기준 · 성수팝 열기 ↗</small></a>'
 const previews=all('.mobileHome,.miniPhone')
 const sendState=node=>node.querySelector('iframe')?.contentWindow?.postMessage({kind:'portfolio',play:node.dataset.visible==='true'&&!calm},location.origin)
+function prepareSeongsuFrame(frame){
+ if(!frame)return
+ frame.setAttribute('scrolling','no')
+ try{
+  const doc=frame.contentDocument
+  if(!doc||!doc.head||doc.URL==='about:blank')return
+  let style=doc.getElementById('portfolio-frame-mask')
+  if(!style){style=doc.createElement('style');style.id='portfolio-frame-mask';doc.head.append(style)}
+  style.textContent='html,body{margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important}*{scrollbar-width:none!important}*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}'
+ }catch{}
+}
 const homeObserver=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
  target.dataset.visible=String(isIntersecting)
- const well=target.querySelector('.phoneViewport')||target
+ const well=target.querySelector('.phoneViewport,.miniPhoneScreen')||target
  if(isIntersecting&&!well.querySelector('iframe')){
  const frame=document.createElement('iframe')
  frame.width=390;frame.height=820
  frame.title='성수팝 모바일 홈 · 2026.11.25'
  frame.tabIndex=-1
  frame.src='preview/seongsu.html?v=12#home'
- frame.onload=()=>{sendState(target);try{const style=frame.contentDocument.createElement('style');style.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}html{border-radius:42px;overflow:hidden}body{border-radius:42px;overflow:hidden}';frame.contentDocument.head.append(style);const corners=frame.contentDocument.createElement('div');corners.setAttribute('aria-hidden','true');corners.style.cssText='position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:radial-gradient(circle at 100% 100%,transparent 41px,#102138 42px) top left/42px 42px no-repeat,radial-gradient(circle at 0 100%,transparent 41px,#102138 42px) top right/42px 42px no-repeat,radial-gradient(circle at 100% 0,transparent 41px,#102138 42px) bottom left/42px 42px no-repeat,radial-gradient(circle at 0 0,transparent 41px,#102138 42px) bottom right/42px 42px no-repeat';frame.contentDocument.body.append(corners)}catch{}}
+ frame.setAttribute('scrolling','no');frame.dataset.seongsuPreview='true'
+ frame.onload=()=>{prepareSeongsuFrame(frame);fit(target);sendState(target)}
  well.append(frame)
  fit(target)
  }
  sendState(target)
 }))
-previews.forEach(el=>{el.querySelector('iframe')?.addEventListener('load',()=>sendState(el));observer.observe(el);homeObserver.observe(el)})
+previews.forEach(el=>{const frame=el.querySelector('iframe');if(frame){const onLoad=()=>{if(frame.dataset.seongsuPreview)prepareSeongsuFrame(frame);fit(el);sendState(el)};frame.addEventListener('load',onLoad);onLoad()}observer.observe(el);homeObserver.observe(el)})
 let effects
 function motionDesign(){
  resetGames();previews.forEach(sendState);syncWorkPreviews()
