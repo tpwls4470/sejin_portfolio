@@ -748,6 +748,9 @@ const film=$('#popfilm'),cube=$('#cube'),faces=all('.facet'),phone=$('.handset')
 const stage=film.firstElementChild
 stage.insertAdjacentHTML('afterbegin','<div class="floorShadow"></div>')
 const ease=x=>x*x*(3-2*x),phase=(x,l,r)=>ease(clamp((x-l)/(r-l)))
+const popCaption=stage.querySelector('.popCaption'),popStep=stage.querySelector('#popStep')
+const popLabels=['브랜드마다 다른 성수의 풍경','여섯 장의 사진을 한 손으로 돌리면','팝업을 만나는 하나의 큐브','성수의 팝업이, 내 손안으로.']
+let popCaptionIndex=-1,popCaptionMotion
 function exhibit(){
  const narrow=innerWidth<761
  const r=film.getBoundingClientRect()
@@ -773,8 +776,15 @@ function exhibit(){
  phone.style.opacity=rise
  phone.firstElementChild.style.transform='scale('+(finish*.85)+')'
  const k=t<.22?0:t<.48?1:t<.79?2:3
- $('#popStep').textContent='0'+(k+1)+' / 04'
- $('.popCaption').textContent=['브랜드마다 다른 성수의 풍경','여섯 장의 사진을 한 손으로 돌리면','팝업을 만나는 하나의 큐브','성수의 팝업이, 내 손안으로.'][k]
+ if(k!==popCaptionIndex){
+  popCaptionIndex=k
+  popStep.textContent='0'+(k+1)+' / 04'
+  popCaption.textContent=popLabels[k]
+  popCaptionMotion?.cancel()
+  if(!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   popCaptionMotion=popCaption.animate([{opacity:0,transform:'translate3d(0,14px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:440,easing:'cubic-bezier(.22,.8,.25,1)'})
+  }
+ }else if(calm){popCaptionMotion?.cancel()}
  film.style.setProperty('--run',t*100+'%')
 }
 
