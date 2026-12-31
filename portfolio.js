@@ -253,15 +253,57 @@ function syncPlay(target){
 }
 function resetGames(){all('.backPlay').forEach(syncPlay)}
 document.addEventListener('visibilitychange',resetGames)
+const gameScenes=[]
+const gameStatic=()=>calm||innerWidth<=900||innerHeight<580
 function gameCase(box,i,d,order,action){
  box.classList.add('gameChapter')
  const n=i-4, clips=['preview/ocean-gameplay-hd.mp4','preview/smash-gameplay-hd.mp4','preview/tire-gameplay-hd.mp4'],posters=['preview/ocean-gameplay-hd.jpg','preview/smash-gameplay-hd.jpg','preview/tire-gameplay-hd.jpg']
- const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'"></video>'
- const controls='<div class="gameControls">'+action+'<button type="button" class="pausePlay">Ⅱ　재생 멈춤</button></div>'
- box.innerHTML='<div class="gameStage"><div class="gameStrip"><div class="gamePane gameScreen playcase" style="--still:url('+posters[n]+')"><div class="backPlay" data-game="'+n+'">'+video+'</div><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p>'+controls+'</div><button type="button" class="goNote">설계 노트 →</button></div></div><div class="gamePane gameExplain"><div class="gameClip"><div class="backPlay" data-game="'+n+'">'+video+'</div>'+controls+'</div>'+gameNote(i,d,'')+'</div></div></div>' 
- box.querySelectorAll('.backPlay').forEach(back=>playing.observe(back))
- box.querySelectorAll('.pausePlay').forEach(pause=>pause.onclick=()=>{const back=pause.closest('.gamePane').querySelector('.backPlay'),stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)})
- box.querySelector('.goNote').onclick=()=>{if(calm||innerWidth<=900)box.querySelector('.gameExplain').scrollIntoView({behavior:calm?'instant':'smooth'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-box.querySelector('.gameStage').offsetHeight-64,behavior:'smooth'})}
+ const video='<video muted playsinline preload="metadata" loop poster="'+posters[n]+'" src="'+clips[n]+'" aria-label="'+d[0]+' 실제 플레이 영상"></video>'
+ const controls='<div class="gameControls">'+action+'<button type="button" class="pausePlay" aria-pressed="false">Ⅱ　재생 멈춤</button></div>'
+ box.innerHTML='<div class="gameStage gameSharedStage" style="--still:url('+posters[n]+')"><div class="gameOpening"><div class="gameIntro"><div><small>0'+(order+1)+' / '+d[1]+' · 실제 플레이</small><h3>'+d[0]+'</h3><p>'+d[2]+'</p></div><button type="button" class="goNote">설계 노트 ↓</button></div><div class="gameStartSlot" aria-hidden="true"></div></div><div class="gameFinish"><div class="gameDock"><div class="gameFrameSlot"><div class="backPlay" data-game="'+n+'">'+video+'</div></div>'+controls+'</div>'+gameNote(i,d,'')+'</div></div>'
+ const stage=box.querySelector('.gameStage'),back=box.querySelector('.backPlay'),intro=box.querySelector('.gameIntro'),memo=box.querySelector('.gameMemo'),control=box.querySelector('.gameControls'),buttons=[...control.children]
+ gameScenes.push({box,stage,back,intro,memo,control,buttons,start:box.querySelector('.gameStartSlot'),dock:box.querySelector('.gameFrameSlot'),staticMode:null,initialized:false})
+ playing.observe(back)
+ const pause=box.querySelector('.pausePlay')
+ pause.onclick=()=>{const stop=back.dataset.paused!=='true';back.dataset.paused=String(stop);pause.setAttribute('aria-pressed',String(stop));pause.textContent=stop?'▶　다시 재생':'Ⅱ　재생 멈춤';syncPlay(back)}
+ box.querySelector('.goNote').onclick=()=>{if(gameStatic())memo.scrollIntoView({behavior:calm?'instant':'smooth',block:'start'});else scrollTo({top:scrollY+box.getBoundingClientRect().top+box.offsetHeight-stage.offsetHeight-parseFloat(getComputedStyle(stage).top),behavior:'smooth'})}
+}
+// Keep one persistent video: only transform it; don't clone, reparent, or seek.
+function gameScroll(){
+ const staticMode=gameStatic()
+ for(const g of gameScenes){
+  const {box,stage,back,intro,memo,control,buttons,start,dock}=g
+  if(staticMode){
+   if(g.staticMode!==true){
+    for(const node of [back,intro,memo,...buttons]){node.style.removeProperty('transform');node.style.removeProperty('opacity')}
+    intro.inert=false;memo.inert=false;control.inert=false;g.initialized=false
+   }
+   g.staticMode=true;continue
+  }
+  const bounds=box.getBoundingClientRect(),changed=g.staticMode!==false
+  g.staticMode=false
+  if(!changed&&g.initialized&&(bounds.bottom<-180||bounds.top>innerHeight+180))continue
+  const stickyTop=parseFloat(getComputedStyle(stage).top)||122
+  const raw=clamp((stickyTop-bounds.top)/Math.max(1,box.offsetHeight-stage.offsetHeight))
+  const move=phase(raw,.10,.80)
+  const a=start.getBoundingClientRect(),b=dock.getBoundingClientRect(),w=back.offsetWidth
+  if(w<=0)continue
+  const sx=a.width/w,ex=b.width/w
+  const dx=(a.left-b.left)*(1-move),dy=(a.top-b.top)*(1-move)
+  back.style.transform='translate3d('+dx.toFixed(3)+'px,'+dy.toFixed(3)+'px,0) scale('+(sx+(ex-sx)*move).toFixed(5)+')'
+  const introOut=phase(raw,.12,.38),noteIn=phase(raw,.48,.84)
+  intro.style.opacity=String(1-introOut);intro.style.transform='translate3d('+(-28*introOut)+'px,0,0)'
+  memo.style.opacity=String(noteIn);memo.style.transform='translate3d('+(42*(1-noteIn))+'px,0,0)'
+  intro.inert=introOut>.95;memo.inert=noteIn<.85
+  buttons.forEach((button,k)=>{
+   const p=clamp((raw-(.66+k*.045))/.23),fade=phase(p,0,.48)
+   const t=p-1,pop=1+2.15*t*t*t+1.15*t*t
+   button.style.opacity=String(fade)
+   button.style.transform='translate3d(0,'+(18*(1-pop)).toFixed(2)+'px,0) scale('+(.88+.12*pop).toFixed(4)+')'
+  })
+  control.inert=raw<.89
+  g.initialized=true
+ }
 }
 function fit(el){const f=el.querySelector('iframe');if(f){const parent=f.parentNode,compare=parent.classList.contains('compareViewport');const scale=(compare?parent.clientWidth:parseFloat(getComputedStyle(parent).width))/Number(f.width);if(compare&&scale>0)f.style.height=(parent.clientHeight/scale)+'px';if(parent.classList.contains('phoneViewport')&&scale>0)f.style.height=(f.parentNode.clientHeight/scale)+'px';f.style.transform='scale('+scale+')'}}
 const observer=new ResizeObserver(rows=>rows.forEach(r=>fit(r.target)))
@@ -727,7 +769,7 @@ function motionDesign(){
  if(calm)return
  effects=gsap.context(()=>{
  gsap.from('.catalog h2',{x:65,opacity:0,duration:.75,scrollTrigger:{trigger:'.catalog',start:'top 86%'}})
- for(const el of all('.remakeInner,.gameIntro'))gsap.from(el.children,{y:36,opacity:0,duration:.82,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}})
+ for(const el of all('.remakeInner'))gsap.from(el.children,{y:36,opacity:0,duration:.82,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}})
  gsap.from('#channelMetrics .total',{scale:.7,xPercent:-5,opacity:0,transformOrigin:'left',scrollTrigger:{trigger:'#channelMetrics',start:'top 92%',end:'top 28%',scrub:.35}})
  for(const group of all('.studyBody')){
  gsap.from(group.querySelectorAll('.visualPlans'),{y:18,opacity:0,duration:.52,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 94%',once:true}})
@@ -1025,11 +1067,7 @@ function draw(){
  collections()
  exhibit()
  landingScroll()
- for(const chapter of all('.gameChapter')){
-  const stage=chapter.querySelector('.gameStage'),strip=chapter.querySelector('.gameStrip')
-  const x=calm||innerWidth<=900?0:phase(clamp((64-chapter.getBoundingClientRect().top)/Math.max(1,chapter.offsetHeight-stage.offsetHeight)),.22,.9)
-  strip.style.transform=x?'translate3d('+(-50*x)+'%,0,0)':'none'
- }
+ gameScroll()
 
  const s=calm?0:clamp((progress(story)-.09)/.82)*2
  story.style.setProperty("--chapter",s*50+"%")
