@@ -413,7 +413,7 @@ posterOrder.forEach((key,i)=>{
 })
 // Gallery and cover flow use native vertical scroll and the same keyboard controls.
 const programs=[
- ['성수팝','APP · 01','손끝으로 돌려보는 성수동 팝업','preview/seongsu.html?v=13#home','SEONGSU<br>POP'],
+ ['성수팝','APP · 01','손끝으로 돌려보는 성수동 팝업','preview/seongsu-lite.html?v=1','SEONGSU<br>POP'],
  ['서브체크','APP · 02','구독료와 남은 사용량을 한눈에','preview/subcheck.html','Subcheck'],
  ['서울와인','WEB · 03','용도와 예산으로 찾는 와인 · 납품 완료','https://tpwls4470.github.io/wine/assets/purpose-2.png'],
  ['예술인경력정보시스템','WEB · 04','홈페이지 리디자인','https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'],
@@ -831,7 +831,7 @@ const sendState=node=>{
  if(!frame?.contentWindow||!frame.hasAttribute('src'))return
  const seongsu=frame.dataset.seongsuPreview==='true',card=node.closest('.w0')
  if(seongsu&&!frame.dataset.warmState)return
- const play=!calm&&!document.hidden&&(seongsu&&frame.dataset.warmState==='warming'||(card?card.classList.contains('is-previewing'):node.dataset.visible==='true'))
+ const play=!calm&&!document.hidden&&(card?card.classList.contains('is-previewing'):node.dataset.visible==='true')
  if(frame.dataset.portfolioPlay===String(play))return
  frame.dataset.portfolioPlay=String(play)
  frame.contentWindow.postMessage({kind:'portfolio',play},location.origin)
@@ -847,26 +847,14 @@ function prepareSeongsuFrame(frame){
   style.textContent='html,body{margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important}*{scrollbar-width:none!important}*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}'
  }catch{}
 }
-const waitFor=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-async function warmSeongsuFrame(frame,node){
+function warmSeongsuFrame(frame,node){
  if(frame.dataset.warmState)return
  try{if(frame.contentDocument?.URL==='about:blank')return}catch{}
  prepareSeongsuFrame(frame);fit(node)
- frame.dataset.warmState='warming'
- delete frame.dataset.portfolioPlay
- sendState(node)
- // Warm live cube textures early without hiding the actual app screen.
- let assets=Promise.resolve()
- try{
-  const doc=frame.contentDocument
-  assets=Promise.allSettled([doc.fonts?.ready,...[...doc.images].slice(0,18).map(img=>img.decode?.())])
- }catch{}
- await Promise.all([waitFor(2000),Promise.race([assets,waitFor(1800)])])
- if(!frame.isConnected)return
  frame.dataset.warmState='ready'
- fit(node)
- sendState(node)
+ delete frame.dataset.portfolioPlay
  frame.classList.add('preview-ready')
+ sendState(node)
 }
 function ensureSeongsu(node){
  const well=node.querySelector('.phoneViewport,.miniPhoneScreen')||node
@@ -878,7 +866,7 @@ function ensureSeongsu(node){
   frame.tabIndex=-1
   frame.setAttribute('scrolling','no');frame.dataset.seongsuPreview='true'
   frame.addEventListener('load',()=>warmSeongsuFrame(frame,node))
-  frame.src='preview/seongsu.html?v=13#home'
+  frame.src='preview/seongsu-lite.html?v=1'
   well.append(frame);fit(node)
  }else if(frame.dataset.src&&!frame.hasAttribute('src'))frame.src=frame.dataset.src
 }
@@ -892,7 +880,7 @@ const seongsuPreloadObserver=new IntersectionObserver(items=>items.forEach(({tar
  const node=target.matches('.mobileHome')?target:target.querySelector('.w0 .miniPhone')
  if(node)ensureSeongsu(node)
  seongsuPreloadObserver.unobserve(target)
-}),{rootMargin:'2800px 0px'})
+}),{rootMargin:'1600px 0px'})
 previews.forEach(el=>{
  const frame=el.querySelector('iframe')
  if(frame){
